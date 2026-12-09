@@ -16,6 +16,8 @@ public sealed class ApplicationDbContext(
 
     public DbSet<User> Users => Set<User>();
 
+   public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<User>(entity =>
@@ -92,5 +94,24 @@ public sealed class ApplicationDbContext(
             entity.Navigation(collection => collection.Items)
                 .UsePropertyAccessMode(PropertyAccessMode.Field);
         });
+	modelBuilder.Entity<RefreshToken>(entity =>
+{
+    entity.HasKey(token => token.Id);
+
+    entity.Property(token => token.Token)
+        .HasMaxLength(128)
+        .IsRequired();
+
+    entity.HasIndex(token => token.Token).IsUnique();
+    entity.HasIndex(token => token.FamilyId);
+
+    entity.Property(token => token.ReplacedByToken)
+        .HasMaxLength(128);
+
+    entity.HasOne(token => token.User)
+        .WithMany()
+        .HasForeignKey(token => token.UserId)
+        .OnDelete(DeleteBehavior.Cascade);
+   });
     }
 }

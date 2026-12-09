@@ -5,6 +5,9 @@ using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using QuotesApi.Data;
+using QuotesApi.Auth;
+using QuotesApi.Models;
+
 
 namespace QuotesApi.Tests;
 
@@ -195,4 +198,46 @@ public class AuthEndpointTests
         AssertBearerChallenge(response);
         Assert.Contains("error=\"invalid_token\"", response.Headers.WwwAuthenticate.Single().Parameter);
     }
+
+	private async Task<(string AccessToken, string RefreshToken)> LoginWithTokensAsync()
+{
+    var response = await _anonymousClient.PostAsJsonAsync(
+        "/api/auth/login",
+        new
+        {
+            email = AuthTestHelpers.TestEmail,
+            password = AuthTestHelpers.TestPassword
+        });
+
+    response.EnsureSuccessStatusCode();
+
+    using var body = JsonDocument.Parse(
+        await response.Content.ReadAsStringAsync());
+
+    return (
+        body.RootElement.GetProperty("access_token").GetString()!,
+        body.RootElement.GetProperty("refresh_token").GetString()!
+    );
+}
+[Fact]
+public async Task Login_StoresHashedRefreshTokenInDatabase()
+{
+    var tokens = await LoginWithTokensAsync();
+
+    await using var scope = _factory.Services.CreateAsyncScope();
+    var dbContext = scope.ServiceProvider
+        .GetRequiredService<ApplicationDbContext>();
+
+    var storedToken = await dbContext.RefreshTokens
+        .SingleAsync(token =>
+            token.Token == TokenService.HashRefreshToken(tokens.RefreshToken));
+
+    Assert.NotEqual(tokens.RefreshToken, storedToken.Token);
+    Assert.Equal(
+        TokenService.HashRefreshToken(tokens.RefreshToken),
+        storedToken.Token);
+
+    Assert.True(storedToken.ExpiresAt > DateTime.UtcNow);
+    Assert.Null(storedToken.RevokedAt);
+}
 }
