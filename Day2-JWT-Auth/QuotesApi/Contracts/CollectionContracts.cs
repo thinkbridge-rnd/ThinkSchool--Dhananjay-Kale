@@ -1,8 +1,11 @@
 namespace QuotesApi.Contracts;
 
+// public sealed record CreateCollectionRequest(
+//     string Name,
+//     int OwnerId
+// );
 public sealed record CreateCollectionRequest(
-    string Name,
-    int OwnerId
+    string Name
 );
 
 public sealed record AddCollectionItemRequest(

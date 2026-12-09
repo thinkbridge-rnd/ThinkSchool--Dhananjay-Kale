@@ -15,19 +15,20 @@ public class CollectionEndpointTests
         CustomWebApplicationFactory factory)
     {
         _factory = factory;
-        _client = factory.CreateClient();
+        // _client = factory.CreateClient();
     }
 
     [Fact]
     public async Task AddDuplicateQuote_ShouldReturn400ProblemDetails()
     {
+        using var _client = await _factory.CreateAuthenticatedClientAsync();
         // Arrange: Create collection
         var createResponse = await _client.PostAsJsonAsync(
             "/api/collections",
             new
             {
                 name = "My Favorites",
-                ownerId = 1
+                
             });
 
         Assert.Equal(HttpStatusCode.Created, createResponse.StatusCode);
@@ -83,13 +84,14 @@ public class CollectionEndpointTests
     [Fact]
     public async Task AddItem_ShouldUseFakeClockTimestamp()
     {
+        using var _client = await _factory.CreateAuthenticatedClientAsync();
         // Arrange
         var createResponse = await _client.PostAsJsonAsync(
             "/api/collections",
             new
             {
                 name = "My Favorites",
-                ownerId = 1
+                
             });
 
         var responseBody = await createResponse.Content.ReadAsStringAsync();
@@ -124,7 +126,7 @@ public class CollectionEndpointTests
     public async Task AddItem_WhenRequestIsCancelled_CancelsRepositoryOperation()
     {
         await using var factory = new CancellationWebApplicationFactory(CancellationPoint.GetById);
-        using var client = factory.CreateClient();
+        using var client = await factory.CreateAuthenticatedClientAsync();
         using var cancellationTokenSource = new CancellationTokenSource();
 
         var requestTask = client.PostAsJsonAsync(

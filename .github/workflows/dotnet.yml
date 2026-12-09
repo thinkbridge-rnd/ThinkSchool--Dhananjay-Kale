@@ -22,3 +22,6 @@ jobs:
 
       - name: Run tests
         run: dotnet test "Day1/Refactor a god/OrderRefactoring_1.Tests/OrderRefactoring_1.Tests.csproj" --configuration Release
+
+      - name: Run Quotes API integration tests
+        run: dotnet test "Day2-JWT-Auth/QuotesApi.Tests/QuotesApi.Tests.csproj" --configuration Release

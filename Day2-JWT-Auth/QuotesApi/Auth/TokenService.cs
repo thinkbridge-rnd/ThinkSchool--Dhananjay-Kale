@@ -37,7 +37,9 @@ public sealed class TokenService(IOptions<JwtOptions> options)
             [
                 new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
                 new Claim(JwtRegisteredClaimNames.Email, user.Email),
-                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+                new Claim("scope", "quotes.write"),
+                new Claim("scope", "collections.write")
             ]),
             IssuedAt = now,
             NotBefore = now,

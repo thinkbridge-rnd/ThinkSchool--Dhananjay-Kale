@@ -40,7 +40,16 @@ public static class AuthenticationExtensions
                 };
             });
 
-        builder.Services.AddAuthorization();
+        builder.Services.AddAuthorization(options =>
+        {
+            options.AddPolicy(ApiPolicies.QuotesWrite, policy =>
+                policy.RequireAuthenticatedUser()
+                    .RequireClaim("scope", ApiPolicies.QuotesWriteScope));
+
+            options.AddPolicy(ApiPolicies.CollectionsWrite, policy =>
+                policy.RequireAuthenticatedUser()
+                    .RequireClaim("scope", ApiPolicies.CollectionsWriteScope));
+        });
 
         return builder;
     }

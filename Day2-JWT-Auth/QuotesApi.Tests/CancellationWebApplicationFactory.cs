@@ -38,6 +38,7 @@ public sealed class CancellationWebApplicationFactory
                     ["ConnectionStrings:Quotes"] = _connectionString
                 });
             configuration.AddInMemoryCollection(AuthTestHelpers.JwtSettings);
+            configuration.AddInMemoryCollection(AuthTestHelpers.SeedUserSettings);
         });
 
         builder.ConfigureTestServices(services =>

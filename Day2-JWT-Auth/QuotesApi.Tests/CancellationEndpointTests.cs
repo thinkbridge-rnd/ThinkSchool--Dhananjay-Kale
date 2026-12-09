@@ -11,13 +11,14 @@ public class CancellationEndpointTests
         using var factory = new CancellationWebApplicationFactory(
             CancellationPoint.Add);
 
-        using var client = factory.CreateClient();
+        using var client = await factory.CreateAuthenticatedClientAsync();
+    
 
         await AssertCancellationAsync(
             factory.Repository,
             token => client.PostAsJsonAsync(
                 "/api/collections",
-                new { Name = "Test Collection", OwnerId = 1 },
+                new { Name = "Test Collection" },
                 token));
     }
 
@@ -27,7 +28,7 @@ public class CancellationEndpointTests
         using var factory = new CancellationWebApplicationFactory(
             CancellationPoint.GetById);
 
-        using var client = factory.CreateClient();
+        using var client = await factory.CreateAuthenticatedClientAsync();
 
         await AssertCancellationAsync(
             factory.Repository,
@@ -43,7 +44,7 @@ public class CancellationEndpointTests
         using var factory = new CancellationWebApplicationFactory(
             CancellationPoint.Update);
 
-        using var client = factory.CreateClient();
+        using var client = await factory.CreateAuthenticatedClientAsync();
 
         await AssertCancellationAsync(
             factory.Repository,
@@ -59,7 +60,7 @@ public class CancellationEndpointTests
         using var factory = new CancellationWebApplicationFactory(
             CancellationPoint.GetById);
 
-        using var client = factory.CreateClient();
+        using var client = await factory.CreateAuthenticatedClientAsync();
 
         await AssertCancellationAsync(
             factory.Repository,
@@ -74,7 +75,7 @@ public class CancellationEndpointTests
         using var factory = new CancellationWebApplicationFactory(
             CancellationPoint.Update);
 
-        using var client = factory.CreateClient();
+        using var client = await factory.CreateAuthenticatedClientAsync();
 
         await AssertCancellationAsync(
             factory.Repository,
