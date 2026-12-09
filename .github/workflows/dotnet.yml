@@ -28,3 +28,5 @@ jobs:
 
       - name: Run Quotes unit tests
         run: dotnet test "Day2-JWT-Auth/Quotes.Tests.Unit/Quotes.Tests.Unit.csproj" --configuration Release
+      - name: Run dedicated Quotes integration tests
+        run: dotnet test "Day2-JWT-Auth/Quotes.Tests.Integration/Quotes.Tests.Integration.csproj" --configuration Release
