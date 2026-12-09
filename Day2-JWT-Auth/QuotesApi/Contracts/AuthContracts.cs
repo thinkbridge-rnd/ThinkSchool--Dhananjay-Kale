@@ -1,9 +1,9 @@
+
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
 namespace QuotesApi.Contracts;
 
-/// <summary>Payload for logging in.</summary>
 public sealed record LoginRequest
 {
     [Required, EmailAddress, StringLength(256)]
@@ -13,10 +13,24 @@ public sealed record LoginRequest
     public required string Password { get; init; }
 }
 
-/// <summary>Tokens returned after a successful login.</summary>
 public sealed record LoginResponse(
     [property: JsonPropertyName("access_token")] string AccessToken,
-    // Random value only: not stored and not redeemable (there is no refresh endpoint).
     [property: JsonPropertyName("refresh_token")] string RefreshToken,
-    // Access-token lifetime in seconds.
     [property: JsonPropertyName("expires_in")] int ExpiresIn);
+
+public sealed record RefreshRequest
+{
+    [Required]
+    public required string RefreshToken { get; init; }
+}
+
+public sealed record RefreshResponse(
+    [property: JsonPropertyName("access_token")] string AccessToken,
+    [property: JsonPropertyName("refresh_token")] string RefreshToken,
+    [property: JsonPropertyName("expires_in")] int ExpiresIn);
+
+public sealed record LogoutRequest
+{
+    [Required]
+    public required string RefreshToken { get; init; }
+}

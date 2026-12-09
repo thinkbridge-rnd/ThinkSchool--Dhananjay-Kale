@@ -1,3 +1,4 @@
+
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
@@ -8,16 +9,23 @@ using QuotesApi.Models;
 
 namespace QuotesApi.Auth;
 
-public sealed record IssuedTokens(string AccessToken, string RefreshToken, int ExpiresInSeconds);
+public sealed record IssuedTokens(
+    string AccessToken,
+    string RefreshToken,
+    string RefreshTokenHash,
+    Guid FamilyId,
+    int ExpiresInSeconds);
 
 public sealed class TokenService(IOptions<JwtOptions> options)
 {
     private readonly JwtOptions _options = options.Value;
     private readonly JsonWebTokenHandler _handler = new();
 
-    public IssuedTokens Issue(User user)
+    public static readonly TimeSpan RefreshTokenLifetime =
+        TimeSpan.FromDays(7);
+
+    public IssuedTokens Issue(User user, Guid? familyId = null)
     {
-        // Real UTC time, not IClock: JwtBearer validates expiry against the real clock.
         var now = DateTime.UtcNow;
         var lifetime = TimeSpan.FromMinutes(_options.AccessTokenMinutes);
 
@@ -35,20 +43,29 @@ public sealed class TokenService(IOptions<JwtOptions> options)
             NotBefore = now,
             Expires = now.Add(lifetime),
             SigningCredentials = new SigningCredentials(
-                CreateSigningKey(_options.Key), SecurityAlgorithms.HmacSha256)
+                CreateSigningKey(_options.Key),
+                SecurityAlgorithms.HmacSha256)
         };
+
+        var refreshToken = CreateRefreshToken();
 
         return new IssuedTokens(
             _handler.CreateToken(descriptor),
-            CreateRefreshToken(),
+            refreshToken,
+            HashRefreshToken(refreshToken),
+            familyId ?? Guid.NewGuid(),
             (int)lifetime.TotalSeconds);
+    }
+
+    public static string HashRefreshToken(string token)
+    {
+        var hash = SHA256.HashData(Encoding.UTF8.GetBytes(token));
+        return Convert.ToHexString(hash);
     }
 
     public static SymmetricSecurityKey CreateSigningKey(string key) =>
         new(Encoding.UTF8.GetBytes(key));
 
-    // A cryptographically random value. It is NOT stored and there is no refresh endpoint,
-    // so it cannot be redeemed yet.
     private static string CreateRefreshToken() =>
         Base64UrlEncoder.Encode(RandomNumberGenerator.GetBytes(64));
 }
