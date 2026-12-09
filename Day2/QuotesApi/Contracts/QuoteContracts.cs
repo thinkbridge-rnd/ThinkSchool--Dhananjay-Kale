@@ -6,22 +6,18 @@ namespace QuotesApi.Contracts;
 public sealed record CreateQuoteRequest
 {
     /// <summary>The person who said the quote.</summary>
-    [Required, StringLength(100)]
-    public required string Author { get; init; }
+    [StringLength(200)]
+    public string? Author { get; init; }
 
     /// <summary>The quote text.</summary>
-    [Required, StringLength(2000)]
-    public required string Text { get; init; }
+    [StringLength(1000)]
+    public string? Text { get; init; }
 }
 public sealed record UpdateQuoteRequest
 {
     /// <summary>The person who said the quote.</summary>
-    [Required, StringLength(100)]
-    public required string Author { get; init; }
-
-    /// <summary>The quote text.</summary>
-    [Required, StringLength(2000)]
-    public required string Text { get; init; }
+    [StringLength(200)]
+    public string? Author { get; init; }
 }
 
 /// <summary>A quote returned by the API.</summary>

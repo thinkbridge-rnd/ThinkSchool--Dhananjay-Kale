@@ -10,5 +10,8 @@ public interface IQuoteRepository
     Task<Quote?> GetByIdAsync(int id, CancellationToken cancellationToken);
     Task<Quote> CreateAsync(Quote quote, CancellationToken cancellationToken);
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken);
-    Task<bool> UpdateByIdAsync(int id, Quote quote, CancellationToken cancellationToken);
+    Task<bool> UpdateAuthorByIdAsync(
+        int id,
+        string author,
+        CancellationToken cancellationToken);
 }

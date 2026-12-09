@@ -40,19 +40,21 @@ public static class QuoteEndpointExtensions
         .Produces<QuotePageResponse>();
 
         quotes.MapPut("/{id:int}",
-        async Task<Results<NoContent, NotFound>> (
+        async Task<Results<NoContent, NotFound, ValidationProblem>> (
             int id,
             UpdateQuoteRequest request,
             IQuoteRepository repository,
             CancellationToken cancellationToken) =>
         {
-            var updated = await repository.UpdateByIdAsync(
+            var authorError = Quote.ValidateAuthor(request.Author);
+            if (authorError is not null)
+            {
+                return ToValidationProblem(authorError);
+            }
+
+            var updated = await repository.UpdateAuthorByIdAsync(
                 id,
-                new Quote
-                {
-                    Author = request.Author,
-                    Text = request.Text
-                },
+                request.Author!,
                 cancellationToken
             );
 
@@ -63,14 +65,17 @@ public static class QuoteEndpointExtensions
         .WithName("UpdateQuote")
         .WithSummary("Update a quote by ID");
 
-        quotes.MapPost("", async Task<Created<QuoteResponse>> (
+        quotes.MapPost("", async Task<Results<Created<QuoteResponse>, ValidationProblem>> (
             CreateQuoteRequest request, IQuoteRepository repository, CancellationToken cancellationToken) =>
         {
-            var quote = await repository.CreateAsync(new Quote
+            var creation = Quote.Create(request.Author, request.Text);
+            if (creation is QuoteCreationResult.Failure failure)
             {
-                Author = request.Author,
-                Text = request.Text
-            }, cancellationToken);
+                return ToValidationProblem(failure.Error);
+            }
+
+            var quote = ((QuoteCreationResult.Success)creation).Quote;
+            quote = await repository.CreateAsync(quote, cancellationToken);
             var response = ToResponse(quote);
             return TypedResults.Created($"/api/quotes/{quote.Id}", response);
         })
@@ -103,4 +108,10 @@ public static class QuoteEndpointExtensions
 
     private static QuoteResponse ToResponse(Quote quote) =>
         new(quote.Id, quote.Author, quote.Text);
+
+    private static ValidationProblem ToValidationProblem(QuoteError error) =>
+        TypedResults.ValidationProblem(new Dictionary<string, string[]>
+        {
+            [error.Field] = [error.Message]
+        });
 }
