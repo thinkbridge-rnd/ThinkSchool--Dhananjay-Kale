@@ -3,7 +3,7 @@ name: .NET Tests
 
 on:
   push:
-    branches: [ "practice" ]
+    branches: [ "practice", "day3-lockdown-api" ]
   pull_request:
     branches: [ "practice" ]
 
@@ -20,5 +20,14 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Run tests
+      - name: Run Day 1 tests
         run: dotnet test "Day1/Refactor a god/OrderRefactoring_1.Tests/OrderRefactoring_1.Tests.csproj" --configuration Release
+
+      - name: Run Quotes API tests
+        run: dotnet test "Day2-JWT-Auth/QuotesApi.Tests/QuotesApi.Tests.csproj" --configuration Release
+
+      - name: Run Quotes unit tests
+        run: dotnet test "Day2-JWT-Auth/Quotes.Tests.Unit/Quotes.Tests.Unit.csproj" --configuration Release
+
+      - name: Run Quotes integration tests (SQLite and SQL Server)
+        run: dotnet test "Day2-JWT-Auth/Quotes.Tests.Integration/Quotes.Tests.Integration.csproj" --configuration Release

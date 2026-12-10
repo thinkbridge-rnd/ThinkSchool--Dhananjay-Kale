@@ -8,7 +8,6 @@ using Microsoft.IdentityModel.Tokens;
 using QuotesApi.Auth;
 
 namespace QuotesApi.Tests;
-
 public static class AuthTestHelpers
 {
     // Test-only settings, injected through in-memory configuration by the test factories.
@@ -27,6 +26,33 @@ public static class AuthTestHelpers
         ["Jwt:AccessTokenMinutes"] = "15"
     };
 
+public static string CreateTokenWithScopes(params string[] scopes)
+{
+    var claims = new List<Claim>
+    {
+        new Claim(JwtRegisteredClaimNames.Sub, "1"),
+        new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+    };
+
+    claims.AddRange(scopes.Select(
+        scope => new Claim("scope", scope)));
+
+    var now = DateTime.UtcNow;
+
+    return new JsonWebTokenHandler().CreateToken(
+        new SecurityTokenDescriptor
+        {
+            Issuer = Issuer,
+            Audience = Audience,
+            Subject = new ClaimsIdentity(claims),
+            IssuedAt = now,
+            NotBefore = now,
+            Expires = now.AddMinutes(15),
+            SigningCredentials = new SigningCredentials(
+                TokenService.CreateSigningKey(Key),
+                SecurityAlgorithms.HmacSha256)
+        });
+}
     // The app's DevelopmentUserSeeder creates this user (BCrypt-hashed) at startup.
     // WebApplicationFactory runs in the Development environment by default.
     public static Dictionary<string, string?> SeedUserSettings => new()

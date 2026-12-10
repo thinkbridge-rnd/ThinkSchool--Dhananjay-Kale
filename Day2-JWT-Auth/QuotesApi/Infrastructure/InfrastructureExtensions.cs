@@ -1,9 +1,9 @@
+
 using Microsoft.EntityFrameworkCore;
 using QuotesApi.Data;
 using QuotesApi.Middleware;
 using QuotesApi.Repositories;
 using QuotesApi.Abstractions;
-
 
 namespace QuotesApi.Infrastructure;
 
@@ -14,8 +14,22 @@ public static class InfrastructureExtensions
         var connectionString = builder.Configuration.GetConnectionString("Quotes")
             ?? "Data Source=quotes.db";
 
+        var databaseProvider = builder.Configuration["DatabaseProvider"] ?? "Sqlite";
+
         builder.Services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlite(connectionString));
+        {
+            if (databaseProvider.Equals("SqlServer", StringComparison.OrdinalIgnoreCase))
+            {
+                options.UseSqlServer(
+                    connectionString,
+                    sql => sql.MigrationsAssembly("QuotesApi.SqlServerMigrations"));
+            }
+            else
+            {
+                options.UseSqlite(connectionString);
+            }
+        });
+
         builder.Services.AddSingleton<IClock, SystemClock>();
         builder.Services.AddScoped<IQuoteRepository, QuoteRepository>();
         builder.Services.AddScoped<ICollectionRepository, CollectionRepository>();
@@ -23,12 +37,13 @@ public static class InfrastructureExtensions
         builder.Services.AddValidation();
         builder.Services.AddExceptionHandler<ApiExceptionHandler>();
         builder.Services.AddProblemDetails();
+
         return builder;
     }
 
     public static async Task ApplyDatabaseMigrationsAsync(
-    this WebApplication app,
-    CancellationToken cancellationToken)
+        this WebApplication app,
+        CancellationToken cancellationToken)
     {
         await using var scope = app.Services.CreateAsyncScope();
 

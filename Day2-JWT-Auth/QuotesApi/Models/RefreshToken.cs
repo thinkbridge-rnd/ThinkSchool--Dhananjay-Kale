@@ -25,6 +25,8 @@ public sealed class RefreshToken
 
     public bool IsRevoked => RevokedAt.HasValue;
 
+    public bool WasRotated => IsRevoked && ReplacedByToken is not null;
+
     public void Revoke(DateTime now, string? replacedByToken = null)
     {
         RevokedAt ??= now;

@@ -82,7 +82,7 @@ public static class AuthEndpointExtensions
             // Detect reuse of a previously rotated token.
             if (oldToken.IsRevoked)
             {
-                if (oldToken.ReplacedByToken is not null)
+                if (oldToken.WasRotated)
                 {
                     await using var transaction =
                         await dbContext.Database.BeginTransactionAsync(cancellationToken);

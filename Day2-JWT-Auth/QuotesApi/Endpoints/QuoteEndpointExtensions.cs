@@ -2,6 +2,8 @@ using QuotesApi.Contracts;
 using Microsoft.AspNetCore.Http.HttpResults;
 using QuotesApi.Models;
 using QuotesApi.Repositories;
+using QuotesApi.Auth;
+
 
 namespace QuotesApi.Endpoints;
 
@@ -62,7 +64,7 @@ public static class QuoteEndpointExtensions
         })
         .WithName("UpdateQuote")
         .WithSummary("Update a quote's author by ID (Text cannot be changed)")
-        .RequireAuthorization();
+        .RequireAuthorization(ApiPolicies.QuotesWrite);
 
         quotes.MapPost("", async Task<Results<Created<QuoteResponse>, ValidationProblem>> (
             CreateQuoteRequest request, IQuoteRepository repository, CancellationToken cancellationToken) =>
@@ -80,7 +82,7 @@ public static class QuoteEndpointExtensions
         .WithName("CreateQuote")
         .WithSummary("Create a quote")
         .ProducesValidationProblem()
-        .RequireAuthorization();
+        .RequireAuthorization(ApiPolicies.QuotesWrite);
 
         quotes.MapGet("/{id:int}", async Task<Results<Ok<QuoteResponse>, NotFound>> (
             int id, IQuoteRepository repository, CancellationToken cancellationToken) =>
@@ -101,7 +103,7 @@ public static class QuoteEndpointExtensions
         })
         .WithName("DeleteQuote")
         .WithSummary("Soft-delete a quote by ID")
-        .RequireAuthorization();
+        .RequireAuthorization(ApiPolicies.QuotesWrite);
 
         return app;
     }

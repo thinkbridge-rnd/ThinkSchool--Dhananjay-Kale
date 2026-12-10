@@ -184,7 +184,30 @@ public class AuthEndpointTests
         Assert.Contains("error=\"invalid_token\"", parameter);
         Assert.Contains("expired", parameter);
     }
+    [Fact]
+    
+    public async Task Refresh_WithValidToken_RotatesRefreshToken()
+    {
+        var client = _factory.CreateClient();
 
+        var originalTokens = await LoginWithTokensAsync();
+
+        var response = await client.PostAsJsonAsync(
+            "/api/auth/refresh",
+            new { refreshToken = originalTokens.RefreshToken });
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        using var body = JsonDocument.Parse(
+            await response.Content.ReadAsStringAsync());
+
+        var newRefreshToken = body.RootElement
+            .GetProperty("refresh_token")
+            .GetString();
+
+        Assert.False(string.IsNullOrWhiteSpace(newRefreshToken));
+        Assert.NotEqual(originalTokens.RefreshToken, newRefreshToken);
+    }
     [Fact]
     public async Task DeleteQuote_WithExpiredToken_Returns401()
     {
@@ -239,5 +262,56 @@ public async Task Login_StoresHashedRefreshTokenInDatabase()
 
     Assert.True(storedToken.ExpiresAt > DateTime.UtcNow);
     Assert.Null(storedToken.RevokedAt);
+}
+    [Fact]
+    public async Task CreateQuote_WithWrongScope_Returns403()
+    {
+        var client = _factory.CreateClient();
+
+        var token = AuthTestHelpers.CreateTokenWithScopes(
+            "collections.write");
+
+        client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+
+        var response = await client.PostAsJsonAsync(
+            "/api/quotes", ValidQuote);
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
+    [Fact]
+public async Task Refresh_WhenOldTokenIsReused_RevokesTokenFamily()
+{
+    var client = _factory.CreateClient();
+
+    var originalTokens = await LoginWithTokensAsync();
+
+    // First refresh: original token is rotated.
+    var firstResponse = await client.PostAsJsonAsync(
+        "/api/auth/refresh",
+        new { refreshToken = originalTokens.RefreshToken });
+
+    Assert.Equal(HttpStatusCode.OK, firstResponse.StatusCode);
+
+    // Reuse the old token: this should revoke the entire family.
+    var reuseResponse = await client.PostAsJsonAsync(
+        "/api/auth/refresh",
+        new { refreshToken = originalTokens.RefreshToken });
+
+    Assert.Equal(HttpStatusCode.Unauthorized, reuseResponse.StatusCode);
+
+    // The replacement token should now also be rejected.
+    using var body = JsonDocument.Parse(
+        await firstResponse.Content.ReadAsStringAsync());
+
+    var replacementToken = body.RootElement
+        .GetProperty("refresh_token")
+        .GetString()!;
+
+    var revokedResponse = await client.PostAsJsonAsync(
+        "/api/auth/refresh",
+        new { refreshToken = replacementToken });
+
+    Assert.Equal(HttpStatusCode.Unauthorized, revokedResponse.StatusCode);
 }
 }
