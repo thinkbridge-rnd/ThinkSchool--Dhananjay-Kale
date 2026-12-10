@@ -3,10 +3,13 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using QuotesApi.Abstractions;
+using QuotesApi.Data;
 
 namespace QuotesApi.Tests;
 
@@ -20,6 +23,8 @@ public sealed class CustomWebApplicationFactory
 
     public FakeClock Clock { get; } =
         new(new DateTimeOffset(2026, 12, 8, 12, 0, 0, TimeSpan.Zero));
+
+    public DbCommandInterceptor? CommandInterceptor { get; set; }
 
     public CustomWebApplicationFactory()
     {
@@ -44,6 +49,13 @@ public sealed class CustomWebApplicationFactory
         {
             services.RemoveAll<IClock>();
             services.AddSingleton<IClock>(Clock);
+
+            var commandInterceptor = CommandInterceptor;
+            if (commandInterceptor is not null)
+            {
+                services.AddDbContext<ApplicationDbContext>(
+                    options => options.AddInterceptors(commandInterceptor));
+            }
         });
     }
 

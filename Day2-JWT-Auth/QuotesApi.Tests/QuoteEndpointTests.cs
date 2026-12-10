@@ -89,6 +89,61 @@ public class QuoteEndpointTests
         await AssertValidationErrorAsync(response, "Text");
     }
 
+    [Theory]
+    [InlineData('\n')]
+    [InlineData('\r')]
+    [InlineData('\t')]
+    public async Task CreateQuote_WithAllowedLineBreakInText_Returns201(char lineBreak)
+    {
+        var text = $"First{lineBreak}Second";
+
+        var response = await _client.PostAsJsonAsync(
+            "/api/quotes",
+            new { author = "Valid author", text });
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal(text, body.RootElement.GetProperty("text").GetString());
+    }
+
+    [Fact]
+    public async Task CreateQuote_WithDisallowedControlCharacter_Returns400()
+    {
+        var response = await _client.PostAsJsonAsync(
+            "/api/quotes",
+            new { author = "Valid author", text = "First\u0001Second" });
+
+        await AssertValidationErrorAsync(response, "Text");
+    }
+
+    [Fact]
+    public async Task CreateQuote_WithControlCharacterInAuthor_Returns400()
+    {
+        var response = await _client.PostAsJsonAsync(
+            "/api/quotes",
+            new { author = "First\u0001Second", text = "Valid text" });
+
+        await AssertValidationErrorAsync(response, "Author");
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(101)]
+    public async Task GetQuotes_WithOutOfRangePageSize_Returns400(int size)
+    {
+        var response = await _client.GetAsync($"/api/quotes?page=1&size={size}");
+
+        await AssertValidationErrorAsync(response, "size");
+    }
+
+    [Fact]
+    public async Task GetQuotes_WithNonPositivePage_Returns400()
+    {
+        var response = await _client.GetAsync("/api/quotes?page=0&size=20");
+
+        await AssertValidationErrorAsync(response, "page");
+    }
+
     // Immutable Text
 
     [Fact]
@@ -175,5 +230,25 @@ public class QuoteEndpointTests
         Assert.Null(await repository.GetByIdAsync(id, CancellationToken.None));
         Assert.Null(await repository.UpdateAuthorAsync(id, "New Author", CancellationToken.None));
         Assert.False(await repository.DeleteAsync(id, CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task Repository_InvalidAuthorUpdateReturnsFailureWithoutChangingSavedAuthor()
+    {
+        var id = await CreateQuoteAsync("Original Author", "Original text");
+
+        await using var scope = _factory.Services.CreateAsyncScope();
+        var repository = scope.ServiceProvider.GetRequiredService<IQuoteRepository>();
+
+        var result = await repository.UpdateAuthorAsync(
+            id,
+            new string('A', 201),
+            CancellationToken.None);
+
+        Assert.NotNull(result);
+        Assert.False(result.IsSuccess);
+        Assert.Equal(
+            "Original Author",
+            (await repository.GetByIdAsync(id, CancellationToken.None))?.Author);
     }
 }

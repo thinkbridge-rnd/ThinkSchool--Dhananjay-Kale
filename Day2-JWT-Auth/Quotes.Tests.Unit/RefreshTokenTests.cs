@@ -122,6 +122,15 @@ public class RefreshTokenTests
     }
 
     [Fact]
+    public void WasRotated_ActiveToken_ReturnsFalse()
+    {
+        var token = new RefreshToken(
+            "active-token", 1, Guid.NewGuid(), DateTime.UtcNow.AddDays(1));
+
+        token.WasRotated.Should().BeFalse();
+    }
+
+    [Fact]
     public void WasRotated_RevokedWithoutReplacement_ReturnsFalse()
     {
         // Arrange

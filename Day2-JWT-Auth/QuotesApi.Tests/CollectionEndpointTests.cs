@@ -1,7 +1,12 @@
 
 using System.Net;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using QuotesApi.Data;
+using QuotesApi.Auth;
 
 namespace QuotesApi.Tests;
 
@@ -146,4 +151,94 @@ public class CollectionEndpointTests
             TimeSpan.FromSeconds(5));
     }
 
+    [Theory]
+    [InlineData("not-an-integer")]
+    [InlineData("0")]
+    public async Task CreateCollection_WithInvalidSubject_Returns403(string subject)
+    {
+        using var client = CreateAuthenticatedClient(subject);
+
+        var response = await client.PostAsJsonAsync(
+            "/api/collections",
+            new { name = "Invalid Owner" });
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task AddOrRemoveItem_WhenCollectionDoesNotExist_Returns404()
+    {
+        using var client = await _factory.CreateAuthenticatedClientAsync();
+
+        var addResponse = await client.PostAsJsonAsync(
+            "/api/collections/999/items",
+            new { quoteId = 42 });
+        var removeResponse = await client.DeleteAsync(
+            "/api/collections/999/items/42");
+
+        Assert.Equal(HttpStatusCode.NotFound, addResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, removeResponse.StatusCode);
+    }
+
+    [Fact]
+    public async Task AddOrRemoveItem_ByDifferentUser_Returns403()
+    {
+        using var ownerClient = await _factory.CreateAuthenticatedClientAsync();
+        var collectionId = await CreateCollectionAsync(ownerClient);
+        using var otherUserClient = CreateAuthenticatedClient("2");
+
+        var addResponse = await otherUserClient.PostAsJsonAsync(
+            $"/api/collections/{collectionId}/items",
+            new { quoteId = 42 });
+        var removeResponse = await otherUserClient.DeleteAsync(
+            $"/api/collections/{collectionId}/items/42");
+
+        Assert.Equal(HttpStatusCode.Forbidden, addResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, removeResponse.StatusCode);
+    }
+
+    [Fact]
+    public async Task RemoveItem_ByOwner_Returns204AndRemovesItem()
+    {
+        using var client = await _factory.CreateAuthenticatedClientAsync();
+        var collectionId = await CreateCollectionAsync(client);
+        var addResponse = await client.PostAsJsonAsync(
+            $"/api/collections/{collectionId}/items",
+            new { quoteId = 42 });
+        Assert.Equal(HttpStatusCode.OK, addResponse.StatusCode);
+
+        var removeResponse = await client.DeleteAsync(
+            $"/api/collections/{collectionId}/items/42");
+
+        Assert.Equal(HttpStatusCode.NoContent, removeResponse.StatusCode);
+
+        await using var scope = _factory.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var collection = await dbContext.Collections
+            .SingleAsync(item => item.Id == collectionId);
+        Assert.Empty(collection.Items);
+    }
+
+    private HttpClient CreateAuthenticatedClient(string subject)
+    {
+        var client = _factory.CreateClient();
+        var token = AuthTestHelpers.CreateTokenWithSubject(
+            subject,
+            ApiPolicies.CollectionsWriteScope);
+        client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+        return client;
+    }
+
+    private static async Task<int> CreateCollectionAsync(HttpClient client)
+    {
+        var response = await client.PostAsJsonAsync(
+            "/api/collections",
+            new { name = "My Favorites" });
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+
+        using var body = JsonDocument.Parse(
+            await response.Content.ReadAsStringAsync());
+        return body.RootElement.GetProperty("id").GetInt32();
+    }
 }

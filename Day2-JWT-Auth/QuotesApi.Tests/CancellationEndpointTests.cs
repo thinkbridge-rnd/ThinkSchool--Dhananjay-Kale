@@ -11,7 +11,12 @@ public class CancellationEndpointTests
         using var factory = new CancellationWebApplicationFactory(
             CancellationPoint.Add);
 
-        using var client = await factory.CreateAuthenticatedClientAsync();
+        using var client = factory.CreateClient();
+
+            client.DefaultRequestHeaders.Authorization =
+                new System.Net.Http.Headers.AuthenticationHeaderValue(
+                    "Bearer",
+                    AuthTestHelpers.CreateTokenWithScopes("collections.write"));
     
 
         await AssertCancellationAsync(
@@ -28,7 +33,12 @@ public class CancellationEndpointTests
         using var factory = new CancellationWebApplicationFactory(
             CancellationPoint.GetById);
 
-        using var client = await factory.CreateAuthenticatedClientAsync();
+        using var client = factory.CreateClient();
+
+        client.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue(
+                "Bearer",
+                AuthTestHelpers.CreateTokenWithScopes("collections.write"));
 
         await AssertCancellationAsync(
             factory.Repository,
@@ -44,7 +54,12 @@ public class CancellationEndpointTests
         using var factory = new CancellationWebApplicationFactory(
             CancellationPoint.Update);
 
-        using var client = await factory.CreateAuthenticatedClientAsync();
+        using var client = factory.CreateClient();
+
+        client.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue(
+                "Bearer",
+                AuthTestHelpers.CreateTokenWithScopes("collections.write"));
 
         await AssertCancellationAsync(
             factory.Repository,
@@ -60,7 +75,12 @@ public class CancellationEndpointTests
         using var factory = new CancellationWebApplicationFactory(
             CancellationPoint.GetById);
 
-        using var client = await factory.CreateAuthenticatedClientAsync();
+        using var client = factory.CreateClient();
+
+        client.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue(
+                "Bearer",
+                AuthTestHelpers.CreateTokenWithScopes("collections.write"));
 
         await AssertCancellationAsync(
             factory.Repository,
@@ -75,7 +95,12 @@ public class CancellationEndpointTests
         using var factory = new CancellationWebApplicationFactory(
             CancellationPoint.Update);
 
-        using var client = await factory.CreateAuthenticatedClientAsync();
+        using var client = factory.CreateClient();
+
+        client.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue(
+                "Bearer",
+                AuthTestHelpers.CreateTokenWithScopes("collections.write"));
 
         await AssertCancellationAsync(
             factory.Repository,
@@ -92,8 +117,27 @@ public class CancellationEndpointTests
 
         var requestTask = sendRequest(cancellationTokenSource.Token);
 
-        await repository.RequestStarted.Task.WaitAsync(
-            TimeSpan.FromSeconds(5));
+        var completedTask = await Task.WhenAny(
+                repository.RequestStarted.Task,
+                requestTask,
+                Task.Delay(TimeSpan.FromSeconds(5)));
+
+            if (completedTask == requestTask)
+            {
+                using var response = await requestTask;
+                var body = await response.Content.ReadAsStringAsync();
+
+                Assert.Fail(
+                    $"Request completed before UpdateAsync was reached. " +
+                    $"Status: {(int)response.StatusCode} {response.StatusCode}. " +
+                    $"Body: {body}");
+            }
+
+            if (completedTask != repository.RequestStarted.Task)
+            {
+                Assert.Fail(
+                    "Request did not reach the repository cancellation point within 5 seconds.");
+            }
 
         cancellationTokenSource.Cancel();
 
