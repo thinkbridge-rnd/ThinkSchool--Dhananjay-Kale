@@ -55,10 +55,32 @@ public sealed class AuthorizationPolicyTests(
     }
 
     [Fact]
+    public async Task DeleteCollection_WithMalformedUserId_Returns403()
+    {
+        var request = new HttpRequestMessage(HttpMethod.Delete, "/collections/2");
+        request.Headers.Add("X-Test-User", "not-an-integer");
+
+        var response = await _client.SendAsync(request);
+
+        Assert.Equal(System.Net.HttpStatusCode.Forbidden, response.StatusCode);
+    }
+
+    [Fact]
     public async Task DeleteCollection_WithoutAuthentication_Returns401()
     {
         var response = await _client.DeleteAsync("/collections/1");
 
         Assert.Equal(System.Net.HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task DeleteCollection_WhenCollectionDoesNotExist_Returns404()
+    {
+        var request = new HttpRequestMessage(HttpMethod.Delete, "/collections/999");
+        request.Headers.Add("X-Test-User", "101");
+
+        var response = await _client.SendAsync(request);
+
+        Assert.Equal(System.Net.HttpStatusCode.NotFound, response.StatusCode);
     }
 }

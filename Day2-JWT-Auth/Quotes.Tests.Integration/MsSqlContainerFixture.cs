@@ -5,8 +5,8 @@ namespace Quotes.Tests.Integration;
 
 public sealed class MsSqlContainerFixture : IAsyncLifetime
 {
-    public MsSqlContainer Container { get; } = new MsSqlBuilder()
-        .WithImage("mcr.microsoft.com/mssql/server:2022-latest")
+    public MsSqlContainer Container { get; } = new MsSqlBuilder(
+        "mcr.microsoft.com/mssql/server:2022-latest")
         .WithPassword("Strong_Test_Password123!")
         .Build();
 

@@ -1,4 +1,4 @@
-﻿name: Day 4 CI
+name: Day 4 CI
 
 on:
   push:
@@ -63,7 +63,7 @@ jobs:
             "-targetdir:coverage-report" \
             "-reporttypes:Cobertura"
 
-      - name: Enforce 70 percent line coverage
+      - name: Enforce 80 percent line coverage
         if: success()
         run: |
           python3 - <<'PY'
@@ -74,8 +74,8 @@ jobs:
 
           print(f"Total line coverage: {coverage:.2f}%")
 
-          if coverage < 70:
-              raise SystemExit("Coverage is below the required 70% threshold.")
+          if coverage < 80:
+              raise SystemExit("Coverage is below the required 80% threshold.")
 
           print("Coverage requirement passed.")
           PY

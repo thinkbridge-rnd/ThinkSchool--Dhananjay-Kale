@@ -208,6 +208,78 @@ public class AuthEndpointTests
         Assert.False(string.IsNullOrWhiteSpace(newRefreshToken));
         Assert.NotEqual(originalTokens.RefreshToken, newRefreshToken);
     }
+
+    [Fact]
+    public async Task Refresh_WithUnknownToken_Returns401WithoutCreatingToken()
+    {
+        var client = _factory.CreateClient();
+        var refreshToken = $"unknown-{Guid.NewGuid()}";
+        int tokenCountBefore;
+
+        await using (var scope = _factory.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            tokenCountBefore = await dbContext.RefreshTokens.CountAsync();
+        }
+
+        var response = await client.PostAsJsonAsync(
+            "/api/auth/refresh",
+            new { refreshToken });
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+
+        await using var verifyScope = _factory.Services.CreateAsyncScope();
+        var verifyDbContext = verifyScope.ServiceProvider
+            .GetRequiredService<ApplicationDbContext>();
+        Assert.Equal(tokenCountBefore, await verifyDbContext.RefreshTokens.CountAsync());
+        Assert.False(await verifyDbContext.RefreshTokens.AnyAsync(
+            token => token.Token == TokenService.HashRefreshToken(refreshToken)));
+    }
+
+    [Fact]
+    public async Task Refresh_WithExpiredPersistedToken_Returns401WithoutReplacement()
+    {
+        var client = _factory.CreateClient();
+        var refreshToken = $"expired-{Guid.NewGuid()}";
+        var tokenHash = TokenService.HashRefreshToken(refreshToken);
+        var familyId = Guid.NewGuid();
+        var now = DateTimeOffset.UtcNow;
+        _factory.Clock.UtcNow = now;
+
+        await using (var scope = _factory.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var user = await dbContext.Users.SingleAsync(
+                item => item.Email == AuthTestHelpers.TestEmail);
+
+            dbContext.RefreshTokens.Add(new RefreshToken(
+                tokenHash,
+                user.Id,
+                familyId,
+                now.UtcDateTime.AddMinutes(-1)));
+            await dbContext.SaveChangesAsync();
+        }
+
+        var response = await client.PostAsJsonAsync(
+            "/api/auth/refresh",
+            new { refreshToken });
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+
+        await using var verifyScope = _factory.Services.CreateAsyncScope();
+        var verifyDbContext = verifyScope.ServiceProvider
+            .GetRequiredService<ApplicationDbContext>();
+        var familyTokens = await verifyDbContext.RefreshTokens
+            .AsNoTracking()
+            .Where(token => token.FamilyId == familyId)
+            .ToListAsync();
+
+        var persistedToken = Assert.Single(familyTokens);
+        Assert.Equal(tokenHash, persistedToken.Token);
+        Assert.Null(persistedToken.RevokedAt);
+        Assert.Null(persistedToken.ReplacedByToken);
+    }
+
     [Fact]
     public async Task DeleteQuote_WithExpiredToken_Returns401()
     {
@@ -313,5 +385,116 @@ public async Task Refresh_WhenOldTokenIsReused_RevokesTokenFamily()
         new { refreshToken = replacementToken });
 
     Assert.Equal(HttpStatusCode.Unauthorized, revokedResponse.StatusCode);
+}
+
+[Fact]
+public async Task Logout_WithUnknownToken_Returns401WithoutCreatingToken()
+{
+    var client = _factory.CreateClient();
+    var refreshToken = $"unknown-{Guid.NewGuid()}";
+    int tokenCountBefore;
+
+    await using (var scope = _factory.Services.CreateAsyncScope())
+    {
+        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        tokenCountBefore = await dbContext.RefreshTokens.CountAsync();
+    }
+
+    var response = await client.PostAsJsonAsync(
+        "/api/auth/logout",
+        new { refreshToken });
+
+    Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+
+    await using var verifyScope = _factory.Services.CreateAsyncScope();
+    var verifyDbContext = verifyScope.ServiceProvider
+        .GetRequiredService<ApplicationDbContext>();
+    Assert.Equal(tokenCountBefore, await verifyDbContext.RefreshTokens.CountAsync());
+    Assert.False(await verifyDbContext.RefreshTokens.AnyAsync(
+        token => token.Token == TokenService.HashRefreshToken(refreshToken)));
+}
+
+[Fact]
+public async Task Logout_WithValidToken_RevokesTokenAndRejectsReplay()
+{
+    var client = _factory.CreateClient();
+    var tokens = await LoginWithTokensAsync();
+    var tokenHash = TokenService.HashRefreshToken(tokens.RefreshToken);
+    Guid familyId;
+
+    await using (var scope = _factory.Services.CreateAsyncScope())
+    {
+        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var persistedToken = await dbContext.RefreshTokens
+            .AsNoTracking()
+            .SingleAsync(token => token.Token == tokenHash);
+        familyId = persistedToken.FamilyId;
+    }
+
+    var logoutResponse = await client.PostAsJsonAsync(
+        "/api/auth/logout",
+        new { refreshToken = tokens.RefreshToken });
+
+    Assert.Equal(HttpStatusCode.OK, logoutResponse.StatusCode);
+
+    await using (var scope = _factory.Services.CreateAsyncScope())
+    {
+        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var revokedToken = await dbContext.RefreshTokens
+            .AsNoTracking()
+            .SingleAsync(token => token.Token == tokenHash);
+
+        Assert.NotNull(revokedToken.RevokedAt);
+        Assert.Null(revokedToken.ReplacedByToken);
+        Assert.Equal(1, await dbContext.RefreshTokens.CountAsync(
+            token => token.FamilyId == familyId));
+    }
+
+    var replayResponse = await client.PostAsJsonAsync(
+        "/api/auth/logout",
+        new { refreshToken = tokens.RefreshToken });
+
+    Assert.Equal(HttpStatusCode.Unauthorized, replayResponse.StatusCode);
+
+    await using var verifyScope = _factory.Services.CreateAsyncScope();
+    var verifyDbContext = verifyScope.ServiceProvider
+        .GetRequiredService<ApplicationDbContext>();
+    var replayedToken = await verifyDbContext.RefreshTokens
+        .AsNoTracking()
+        .SingleAsync(token => token.Token == tokenHash);
+
+    Assert.NotNull(replayedToken.RevokedAt);
+    Assert.Equal(1, await verifyDbContext.RefreshTokens.CountAsync(
+        token => token.FamilyId == familyId));
+}
+
+[Fact]
+public async Task Refresh_WithLoggedOutToken_Returns401WithoutReplacement()
+{
+    var client = _factory.CreateClient();
+    var tokens = await LoginWithTokensAsync();
+    var tokenHash = TokenService.HashRefreshToken(tokens.RefreshToken);
+
+    var logoutResponse = await client.PostAsJsonAsync(
+        "/api/auth/logout",
+        new { refreshToken = tokens.RefreshToken });
+    Assert.Equal(HttpStatusCode.OK, logoutResponse.StatusCode);
+
+    var refreshResponse = await client.PostAsJsonAsync(
+        "/api/auth/refresh",
+        new { refreshToken = tokens.RefreshToken });
+
+    Assert.Equal(HttpStatusCode.Unauthorized, refreshResponse.StatusCode);
+
+    await using var scope = _factory.Services.CreateAsyncScope();
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    var persistedToken = await dbContext.RefreshTokens
+        .AsNoTracking()
+        .SingleAsync(token => token.Token == tokenHash);
+
+    Assert.NotNull(persistedToken.RevokedAt);
+    Assert.Null(persistedToken.ReplacedByToken);
+    Assert.Equal(1, await dbContext.RefreshTokens.CountAsync(
+        token => token.FamilyId == persistedToken.FamilyId));
 }
 }

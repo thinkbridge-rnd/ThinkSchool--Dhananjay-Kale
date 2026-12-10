@@ -1,4 +1,5 @@
 using System.Text;
+using AuthorizationApi;
 using AuthorizationApi.Authorization;
 using AuthorizationApi.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -8,14 +9,10 @@ using Microsoft.IdentityModel.Tokens;
 var builder = WebApplication.CreateBuilder(args);
 
 // JWT authentication
-var jwtKey = builder.Configuration["Jwt:Key"]
-    ?? throw new InvalidOperationException("JWT key is missing.");
-
-var jwtIssuer = builder.Configuration["Jwt:Issuer"]
-    ?? throw new InvalidOperationException("JWT issuer is missing.");
-
-var jwtAudience = builder.Configuration["Jwt:Audience"]
-    ?? throw new InvalidOperationException("JWT audience is missing.");
+var jwtConfiguration = JwtConfiguration.ReadRequired(builder.Configuration);
+var jwtKey = jwtConfiguration.Key;
+var jwtIssuer = jwtConfiguration.Issuer;
+var jwtAudience = jwtConfiguration.Audience;
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

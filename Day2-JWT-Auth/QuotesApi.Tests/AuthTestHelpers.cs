@@ -27,10 +27,15 @@ public static class AuthTestHelpers
     };
 
 public static string CreateTokenWithScopes(params string[] scopes)
+    => CreateTokenWithSubject("1", scopes);
+
+public static string CreateTokenWithSubject(
+    string subject,
+    params string[] scopes)
 {
     var claims = new List<Claim>
     {
-        new Claim(JwtRegisteredClaimNames.Sub, "1"),
+        new Claim(JwtRegisteredClaimNames.Sub, subject),
         new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
     };
 
