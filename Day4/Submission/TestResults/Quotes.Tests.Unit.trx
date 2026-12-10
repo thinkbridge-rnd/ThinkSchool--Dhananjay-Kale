@@ -1,0 +1,262 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="039535c0-2a13-4e75-aeb3-9d06eb10c460" name="HP@DESKTOP-NQ14IO1 2026-12-10 12:14:19" runUser="DESKTOP-NQ14IO1\HP" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T12:14:19.6083741+05:30" queuing="2026-12-10T12:14:19.6083753+05:30" start="2026-12-10T12:14:15.0020743+05:30" finish="2026-12-10T12:14:20.6985856+05:30" />
+  <TestSettings name="default" id="5d64c043-6cfd-4e1b-9947-a232c7cf47c1">
+    <Deployment runDeploymentRoot="HP_DESKTOP-NQ14IO1_2026-12-10_12_14_19" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="6aa82b2c-e382-4423-a9d1-e46b1b4835c1" testId="06c996fe-3e19-f535-db60-85e464d08438" testName="Quotes.Tests.Unit.CollectionNameFormatterTests.Format_NameWithWhitespace_ReturnsTrimmedName" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002216" startTime="2026-12-10T12:14:19.5546095+05:30" endTime="2026-12-10T12:14:19.5555494+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6aa82b2c-e382-4423-a9d1-e46b1b4835c1" />
+    <UnitTestResult executionId="f2ae4a50-d547-4a9f-9918-b82060cc528c" testId="2c993db4-e862-5b17-98c0-a9d28f33f77d" testName="Quotes.Tests.Unit.QuoteTests.Delete_QuoteIsDeleted_SetsIsDeletedTrue" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0003662" startTime="2026-12-10T12:14:19.6184697+05:30" endTime="2026-12-10T12:14:19.6185791+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f2ae4a50-d547-4a9f-9918-b82060cc528c" />
+    <UnitTestResult executionId="584adcf6-fae9-4f5b-9375-fce60d922f81" testId="570bbd2b-ec6d-fc05-e6e7-a681ebf78a06" testName="Quotes.Tests.Unit.QuoteTests.Create_TextContainsLineBreaks_AllowsLineBreaks" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002478" startTime="2026-12-10T12:14:19.6307159+05:30" endTime="2026-12-10T12:14:19.6315289+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="584adcf6-fae9-4f5b-9375-fce60d922f81" />
+    <UnitTestResult executionId="9c4e9c91-4dc5-4bde-8ca3-b59d6873110a" testId="0cc07d26-4feb-e3f6-fd33-66ecd852ee1a" testName="Quotes.Tests.Unit.QuoteTests.Create_TextHasExtraWhitespace_TrimsText" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0001965" startTime="2026-12-10T12:14:19.6427235+05:30" endTime="2026-12-10T12:14:19.6428377+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9c4e9c91-4dc5-4bde-8ca3-b59d6873110a" />
+    <UnitTestResult executionId="8963f11c-0e5b-473c-abef-583654a1e5bd" testId="40a20f38-ec65-0322-d97f-41c6a3eb52a0" testName="Quotes.Tests.Unit.RefreshTokenTests.Revoke_ActiveToken_SetsRevokedAt" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0010510" startTime="2026-12-10T12:14:19.4752230+05:30" endTime="2026-12-10T12:14:19.4754116+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8963f11c-0e5b-473c-abef-583654a1e5bd" />
+    <UnitTestResult executionId="01fabd7d-7426-405e-819c-af1889c6bd50" testId="d725f7e0-8e55-0d1b-c83d-2823355e4ad8" testName="Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: &quot;\x01&quot;)" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0001789" startTime="2026-12-10T12:14:19.6196048+05:30" endTime="2026-12-10T12:14:19.6211748+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="01fabd7d-7426-405e-819c-af1889c6bd50" />
+    <UnitTestResult executionId="e305fea1-d53a-466d-8d2e-02b633ee1f91" testId="733f4225-3c1a-4295-f9bd-504e4ec4f526" testName="Quotes.Tests.Unit.RefreshTokenTests.IsExpired_TokenExpiredInPast_ReturnsTrue" computerName="DESKTOP-NQ14IO1" duration="00:00:00.3795514" startTime="2026-12-10T12:14:19.0684288+05:30" endTime="2026-12-10T12:14:19.4287121+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e305fea1-d53a-466d-8d2e-02b633ee1f91" />
+    <UnitTestResult executionId="3c028cfe-0f99-4219-9a44-d9d72ee73785" testId="6bf177b5-b01b-f37d-c921-497a43daf607" testName="Quotes.Tests.Unit.QuoteTests.Create_BothAuthorAndTextInvalid_ReturnsAuthorErrorFirst" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0001576" startTime="2026-12-10T12:14:19.6400616+05:30" endTime="2026-12-10T12:14:19.6401876+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c028cfe-0f99-4219-9a44-d9d72ee73785" />
+    <UnitTestResult executionId="f9ac9ebb-cf90-4eb9-bc81-050b3294d95e" testId="4d940140-8c75-8990-b28a-597dafcacd8a" testName="Quotes.Tests.Unit.RefreshTokenTests.IsRevoked_NewToken_ReturnsFalse" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0022153" startTime="2026-12-10T12:14:19.4768787+05:30" endTime="2026-12-10T12:14:19.4769762+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9ac9ebb-cf90-4eb9-bc81-050b3294d95e" />
+    <UnitTestResult executionId="1bad662e-e789-4590-8406-f24bd671cfc6" testId="55bba626-c1b4-8024-a947-979b0c675565" testName="Quotes.Tests.Unit.QuoteTests.Create_ValidInput_ReturnsSuccess" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002536" startTime="2026-12-10T12:14:19.6338324+05:30" endTime="2026-12-10T12:14:19.6339531+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1bad662e-e789-4590-8406-f24bd671cfc6" />
+    <UnitTestResult executionId="af7dc225-fc80-46f7-8de3-b562088c29fa" testId="590b4db3-4e8e-6e5e-6833-ca15be4b1364" testName="Quotes.Tests.Unit.RefreshTokenTests.IsExpired_TokenExpiresInFuture_ReturnsFalse" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0028237" startTime="2026-12-10T12:14:19.4348620+05:30" endTime="2026-12-10T12:14:19.4362281+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af7dc225-fc80-46f7-8de3-b562088c29fa" />
+    <UnitTestResult executionId="ab172d81-7a27-48f1-9fa1-3786ec5e9320" testId="7242a078-08f0-992c-f5ef-c70fff283b3f" testName="Quotes.Tests.Unit.QuoteTests.Create_AuthorHasExtraWhitespace_NormalizesAuthor" computerName="DESKTOP-NQ14IO1" duration="00:00:00.3971022" startTime="2026-12-10T12:14:19.0647797+05:30" endTime="2026-12-10T12:14:19.5506524+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ab172d81-7a27-48f1-9fa1-3786ec5e9320" />
+    <UnitTestResult executionId="166f32fd-8b80-4fda-b717-b5cd233dd532" testId="8e06673f-0572-4390-eeef-eff9b4f60e85" testName="Quotes.Tests.Unit.CollectionNameFormatterTests.Format_NameWithoutWhitespace_ReturnsSameName" computerName="DESKTOP-NQ14IO1" duration="00:00:00.3969548" startTime="2026-12-10T12:14:19.0684647+05:30" endTime="2026-12-10T12:14:19.5505637+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="166f32fd-8b80-4fda-b717-b5cd233dd532" />
+    <UnitTestResult executionId="bd701ad0-df02-43d7-a422-dcfefc9d20ad" testId="9d90019c-a1cd-826f-70e7-e901aed4cc9d" testName="Quotes.Tests.Unit.RefreshTokenTests.Revoke_WithReplacementToken_StoresReplacement" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002145" startTime="2026-12-10T12:14:19.6245239+05:30" endTime="2026-12-10T12:14:19.6257797+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bd701ad0-df02-43d7-a422-dcfefc9d20ad" />
+    <UnitTestResult executionId="e22a4f5d-84b8-4a52-8139-452c2cdc0339" testId="622ccd9d-f4ed-6735-9f5a-d104b2788afb" testName="Quotes.Tests.Unit.RefreshTokenTests.IsExpired_TokenExpiresExactlyNow_ReturnsTrue" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0001506" startTime="2026-12-10T12:14:19.6271009+05:30" endTime="2026-12-10T12:14:19.6308211+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e22a4f5d-84b8-4a52-8139-452c2cdc0339" />
+    <UnitTestResult executionId="6f3db819-f101-4bd7-8223-156449c8088f" testId="142fb0eb-e90d-aa6a-0142-fd70ec6af121" testName="Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: null)" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0004699" startTime="2026-12-10T12:14:19.5547955+05:30" endTime="2026-12-10T12:14:19.5686807+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6f3db819-f101-4bd7-8223-156449c8088f" />
+    <UnitTestResult executionId="744f65f8-c9d7-4b94-96ca-6633c52b81d9" testId="6c6d35a6-c2a2-857f-256f-1f95520ce699" testName="Quotes.Tests.Unit.SystemClockTests.UtcNow_ReturnsCurrentUtcTime" computerName="DESKTOP-NQ14IO1" duration="00:00:00.3791096" startTime="2026-12-10T12:14:19.0683173+05:30" endTime="2026-12-10T12:14:19.4053958+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="744f65f8-c9d7-4b94-96ca-6633c52b81d9" />
+    <UnitTestResult executionId="c5387334-df40-4d54-bd18-abbba4ba4932" testId="fcf084be-68d5-3678-252f-81ee34533f0b" testName="Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: &quot;   &quot;)" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002992" startTime="2026-12-10T12:14:19.5708585+05:30" endTime="2026-12-10T12:14:19.6140422+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c5387334-df40-4d54-bd18-abbba4ba4932" />
+    <UnitTestResult executionId="ba5d2cfb-1303-45d8-aacf-a87e6a9fc8bc" testId="56c8cd73-e3be-c84d-934b-199077f7e943" testName="Quotes.Tests.Unit.RefreshTokenTests.WasRotated_RevokedWithoutReplacement_ReturnsFalse" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002498" startTime="2026-12-10T12:14:19.5481741+05:30" endTime="2026-12-10T12:14:19.5483741+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba5d2cfb-1303-45d8-aacf-a87e6a9fc8bc" />
+    <UnitTestResult executionId="ca13de1b-04ba-4149-a2ad-f770c0f0877c" testId="f0995945-564b-6e53-6ee4-6bf8d00849ad" testName="Quotes.Tests.Unit.QuoteTests.Create_TextExceedsMaximumLength_ReturnsFailure" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002084" startTime="2026-12-10T12:14:19.6379175+05:30" endTime="2026-12-10T12:14:19.6380056+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ca13de1b-04ba-4149-a2ad-f770c0f0877c" />
+    <UnitTestResult executionId="ff08c589-1ec0-4d0c-b209-92a7015f2d94" testId="d7da2b8c-f515-44a3-5f3a-15017305f363" testName="Quotes.Tests.Unit.RefreshTokenTests.WasRotated_RevokedWithReplacement_ReturnsTrue" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0051567" startTime="2026-12-10T12:14:19.4377874+05:30" endTime="2026-12-10T12:14:19.4726062+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ff08c589-1ec0-4d0c-b209-92a7015f2d94" />
+    <UnitTestResult executionId="55b9bf25-0a58-4045-b01d-3967f0f3dbe4" testId="f803ed89-228d-ec5a-59b8-d856b95734a3" testName="Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: null)" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0000113" startTime="2026-12-10T12:14:19.6294635+05:30" endTime="2026-12-10T12:14:19.6295661+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="55b9bf25-0a58-4045-b01d-3967f0f3dbe4" />
+    <UnitTestResult executionId="fce06c16-f337-4836-900f-99ca64d34566" testId="6781dd80-6364-3ac0-43ae-060b91fca198" testName="Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: &quot;&quot;)" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0000286" startTime="2026-12-10T12:14:19.6150885+05:30" endTime="2026-12-10T12:14:19.6151888+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fce06c16-f337-4836-900f-99ca64d34566" />
+    <UnitTestResult executionId="3220f1c4-5768-4b88-9cfd-4b901f71e286" testId="4a8f7dd7-8d1c-8f77-ccdf-bb3a99fe492c" testName="Quotes.Tests.Unit.RefreshTokenTests.Revoke_AlreadyRevokedToken_PreservesOriginalRevocation" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0024042" startTime="2026-12-10T12:14:19.5499486+05:30" endTime="2026-12-10T12:14:19.6197093+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3220f1c4-5768-4b88-9cfd-4b901f71e286" />
+    <UnitTestResult executionId="4f82276a-4082-44a1-a718-9d72ad126fa6" testId="1534542d-1760-d395-f3f8-347b0246d5fe" testName="Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: &quot;...&quot;)" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0000139" startTime="2026-12-10T12:14:19.6173109+05:30" endTime="2026-12-10T12:14:19.6174099+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f82276a-4082-44a1-a718-9d72ad126fa6" />
+    <UnitTestResult executionId="8d65cc4e-5ad8-418e-b3fa-fa997a8e9ced" testId="67be7688-f93b-e99b-58b3-85d1d27019ec" testName="Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: &quot;...&quot;)" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0000181" startTime="2026-12-10T12:14:19.6265208+05:30" endTime="2026-12-10T12:14:19.6271691+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8d65cc4e-5ad8-418e-b3fa-fa997a8e9ced" />
+    <UnitTestResult executionId="e37e6e9a-0e33-45cb-927f-13ac3e6ac95f" testId="687f2e6d-df20-e73b-fc93-5e0ce337a4ec" testName="Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: &quot;\x01&quot;)" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0000172" startTime="2026-12-10T12:14:19.6162292+05:30" endTime="2026-12-10T12:14:19.6163375+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e37e6e9a-0e33-45cb-927f-13ac3e6ac95f" />
+    <UnitTestResult executionId="bf336c28-474e-4ea4-9a97-44b67ca098d0" testId="8582b409-9018-89d6-8cfb-9bdad87836fc" testName="Quotes.Tests.Unit.ResultTests.Failure_ValidError_ReturnsFailedResult" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0025756" startTime="2026-12-10T12:14:19.6442300+05:30" endTime="2026-12-10T12:14:19.6443091+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf336c28-474e-4ea4-9a97-44b67ca098d0" />
+    <UnitTestResult executionId="7584dbce-f743-4c73-8ce4-538d9c114f72" testId="fa634b89-f86d-e29b-500b-907b6e714388" testName="Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: &quot;   &quot;)" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0000137" startTime="2026-12-10T12:14:19.6282919+05:30" endTime="2026-12-10T12:14:19.6283992+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7584dbce-f743-4c73-8ce4-538d9c114f72" />
+    <UnitTestResult executionId="e4cd6e5a-4342-43b2-a00e-0183ddffbbcb" testId="ef086b64-64c4-536c-6a4d-38d048668c2c" testName="Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: &quot;&quot;)" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002186" startTime="2026-12-10T12:14:19.6243855+05:30" endTime="2026-12-10T12:14:19.6246133+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e4cd6e5a-4342-43b2-a00e-0183ddffbbcb" />
+    <UnitTestResult executionId="94409507-585e-4090-84e2-76a735249994" testId="e14f18fd-d146-8104-fdbf-70e334ab2f55" testName="Quotes.Tests.Unit.ResultTests.Success_ValidValue_ReturnsSuccessfulResult" computerName="DESKTOP-NQ14IO1" duration="00:00:00.3971067" startTime="2026-12-10T12:14:19.0684944+05:30" endTime="2026-12-10T12:14:19.5694931+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="94409507-585e-4090-84e2-76a735249994" />
+    <UnitTestResult executionId="9babcddd-0b6d-4a45-a02e-5a97ffa940db" testId="d8fffa83-3b09-ffec-5f87-7fc3ce802398" testName="Quotes.Tests.Unit.QuoteTests.Create_AuthorExceedsMaximumLength_ReturnsFailure" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0001783" startTime="2026-12-10T12:14:19.6414894+05:30" endTime="2026-12-10T12:14:19.6415922+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9babcddd-0b6d-4a45-a02e-5a97ffa940db" />
+    <UnitTestResult executionId="15bc3594-fe87-4d2b-a886-335d61bf9ce9" testId="1aa96f5b-02d3-f71c-83aa-73d9c4161d7b" testName="Quotes.Tests.Unit.QuoteTests.ChangeAuthor_InvalidAuthor_KeepsOriginalAuthor" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0003100" startTime="2026-12-10T12:14:19.6326018+05:30" endTime="2026-12-10T12:14:19.6327003+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="15bc3594-fe87-4d2b-a886-335d61bf9ce9" />
+    <UnitTestResult executionId="ea41ef0f-7b66-461f-846c-c21e7655186d" testId="17fce94a-0563-fa7a-6541-6a05e1f41b03" testName="Quotes.Tests.Unit.CollectionNameFormatterTests.Format_EmptyName_ReturnsEmptyName" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0003318" startTime="2026-12-10T12:14:19.5684747+05:30" endTime="2026-12-10T12:14:19.6131643+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ea41ef0f-7b66-461f-846c-c21e7655186d" />
+    <UnitTestResult executionId="4a88be37-967b-4f89-9bc7-119ae4299d1a" testId="1ff9e1ec-bef4-ece2-d96c-2654d1ea9a15" testName="Quotes.Tests.Unit.ResultTests.Value_FailedResult_ThrowsInvalidOperationException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0428553" startTime="2026-12-10T12:14:19.6130571+05:30" endTime="2026-12-10T12:14:19.6434188+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4a88be37-967b-4f89-9bc7-119ae4299d1a" />
+    <UnitTestResult executionId="3f97bd37-0330-4668-a7a0-5bd64aa2dcbe" testId="deae25d8-0d97-ddcf-b5ad-c7f14b1fe3fa" testName="Quotes.Tests.Unit.QuoteTests.ChangeAuthor_ValidAuthor_UpdatesAuthor" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0001813" startTime="2026-12-10T12:14:19.6363601+05:30" endTime="2026-12-10T12:14:19.6365150+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3f97bd37-0330-4668-a7a0-5bd64aa2dcbe" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_TextContainsLineBreaks_AllowsLineBreaks" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="570bbd2b-ec6d-fc05-e6e7-a681ebf78a06">
+      <Execution id="584adcf6-fae9-4f5b-9375-fce60d922f81" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_TextContainsLineBreaks_AllowsLineBreaks" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.RefreshTokenTests.Revoke_AlreadyRevokedToken_PreservesOriginalRevocation" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="4a8f7dd7-8d1c-8f77-ccdf-bb3a99fe492c">
+      <Execution id="3220f1c4-5768-4b88-9cfd-4b901f71e286" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.RefreshTokenTests" name="Revoke_AlreadyRevokedToken_PreservesOriginalRevocation" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.RefreshTokenTests.IsExpired_TokenExpiredInPast_ReturnsTrue" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="733f4225-3c1a-4295-f9bd-504e4ec4f526">
+      <Execution id="e305fea1-d53a-466d-8d2e-02b633ee1f91" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.RefreshTokenTests" name="IsExpired_TokenExpiredInPast_ReturnsTrue" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_AuthorHasExtraWhitespace_NormalizesAuthor" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="7242a078-08f0-992c-f5ef-c70fff283b3f">
+      <Execution id="ab172d81-7a27-48f1-9fa1-3786ec5e9320" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_AuthorHasExtraWhitespace_NormalizesAuthor" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.CollectionNameFormatterTests.Format_NameWithWhitespace_ReturnsTrimmedName" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="06c996fe-3e19-f535-db60-85e464d08438">
+      <Execution id="6aa82b2c-e382-4423-a9d1-e46b1b4835c1" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.CollectionNameFormatterTests" name="Format_NameWithWhitespace_ReturnsTrimmedName" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: &quot;   &quot;)" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="fcf084be-68d5-3678-252f-81ee34533f0b">
+      <Execution id="c5387334-df40-4d54-bd18-abbba4ba4932" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_InvalidAuthor_ReturnsAuthorError" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.ChangeAuthor_ValidAuthor_UpdatesAuthor" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="deae25d8-0d97-ddcf-b5ad-c7f14b1fe3fa">
+      <Execution id="3f97bd37-0330-4668-a7a0-5bd64aa2dcbe" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="ChangeAuthor_ValidAuthor_UpdatesAuthor" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: null)" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="142fb0eb-e90d-aa6a-0142-fd70ec6af121">
+      <Execution id="6f3db819-f101-4bd7-8223-156449c8088f" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_InvalidAuthor_ReturnsAuthorError" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: &quot;\x01&quot;)" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="d725f7e0-8e55-0d1b-c83d-2823355e4ad8">
+      <Execution id="01fabd7d-7426-405e-819c-af1889c6bd50" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_InvalidText_ReturnsTextError" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.RefreshTokenTests.IsRevoked_NewToken_ReturnsFalse" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="4d940140-8c75-8990-b28a-597dafcacd8a">
+      <Execution id="f9ac9ebb-cf90-4eb9-bc81-050b3294d95e" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.RefreshTokenTests" name="IsRevoked_NewToken_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_ValidInput_ReturnsSuccess" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="55bba626-c1b4-8024-a947-979b0c675565">
+      <Execution id="1bad662e-e789-4590-8406-f24bd671cfc6" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_ValidInput_ReturnsSuccess" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.RefreshTokenTests.WasRotated_RevokedWithReplacement_ReturnsTrue" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="d7da2b8c-f515-44a3-5f3a-15017305f363">
+      <Execution id="ff08c589-1ec0-4d0c-b209-92a7015f2d94" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.RefreshTokenTests" name="WasRotated_RevokedWithReplacement_ReturnsTrue" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.RefreshTokenTests.Revoke_ActiveToken_SetsRevokedAt" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="40a20f38-ec65-0322-d97f-41c6a3eb52a0">
+      <Execution id="8963f11c-0e5b-473c-abef-583654a1e5bd" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.RefreshTokenTests" name="Revoke_ActiveToken_SetsRevokedAt" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.CollectionNameFormatterTests.Format_EmptyName_ReturnsEmptyName" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="17fce94a-0563-fa7a-6541-6a05e1f41b03">
+      <Execution id="ea41ef0f-7b66-461f-846c-c21e7655186d" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.CollectionNameFormatterTests" name="Format_EmptyName_ReturnsEmptyName" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: &quot;&quot;)" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="6781dd80-6364-3ac0-43ae-060b91fca198">
+      <Execution id="fce06c16-f337-4836-900f-99ca64d34566" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_InvalidAuthor_ReturnsAuthorError" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.ResultTests.Value_FailedResult_ThrowsInvalidOperationException" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="1ff9e1ec-bef4-ece2-d96c-2654d1ea9a15">
+      <Execution id="4a88be37-967b-4f89-9bc7-119ae4299d1a" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.ResultTests" name="Value_FailedResult_ThrowsInvalidOperationException" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_TextExceedsMaximumLength_ReturnsFailure" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="f0995945-564b-6e53-6ee4-6bf8d00849ad">
+      <Execution id="ca13de1b-04ba-4149-a2ad-f770c0f0877c" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_TextExceedsMaximumLength_ReturnsFailure" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.ResultTests.Failure_ValidError_ReturnsFailedResult" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="8582b409-9018-89d6-8cfb-9bdad87836fc">
+      <Execution id="bf336c28-474e-4ea4-9a97-44b67ca098d0" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.ResultTests" name="Failure_ValidError_ReturnsFailedResult" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_BothAuthorAndTextInvalid_ReturnsAuthorErrorFirst" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="6bf177b5-b01b-f37d-c921-497a43daf607">
+      <Execution id="3c028cfe-0f99-4219-9a44-d9d72ee73785" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_BothAuthorAndTextInvalid_ReturnsAuthorErrorFirst" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: &quot;   &quot;)" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="fa634b89-f86d-e29b-500b-907b6e714388">
+      <Execution id="7584dbce-f743-4c73-8ce4-538d9c114f72" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_InvalidText_ReturnsTextError" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.RefreshTokenTests.IsExpired_TokenExpiresExactlyNow_ReturnsTrue" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="622ccd9d-f4ed-6735-9f5a-d104b2788afb">
+      <Execution id="e22a4f5d-84b8-4a52-8139-452c2cdc0339" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.RefreshTokenTests" name="IsExpired_TokenExpiresExactlyNow_ReturnsTrue" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: &quot;&quot;)" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="ef086b64-64c4-536c-6a4d-38d048668c2c">
+      <Execution id="e4cd6e5a-4342-43b2-a00e-0183ddffbbcb" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_InvalidText_ReturnsTextError" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.RefreshTokenTests.Revoke_WithReplacementToken_StoresReplacement" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="9d90019c-a1cd-826f-70e7-e901aed4cc9d">
+      <Execution id="bd701ad0-df02-43d7-a422-dcfefc9d20ad" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.RefreshTokenTests" name="Revoke_WithReplacementToken_StoresReplacement" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: &quot;\x01&quot;)" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="687f2e6d-df20-e73b-fc93-5e0ce337a4ec">
+      <Execution id="e37e6e9a-0e33-45cb-927f-13ac3e6ac95f" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_InvalidAuthor_ReturnsAuthorError" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.ResultTests.Success_ValidValue_ReturnsSuccessfulResult" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="e14f18fd-d146-8104-fdbf-70e334ab2f55">
+      <Execution id="94409507-585e-4090-84e2-76a735249994" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.ResultTests" name="Success_ValidValue_ReturnsSuccessfulResult" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_TextHasExtraWhitespace_TrimsText" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="0cc07d26-4feb-e3f6-fd33-66ecd852ee1a">
+      <Execution id="9c4e9c91-4dc5-4bde-8ca3-b59d6873110a" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_TextHasExtraWhitespace_TrimsText" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.ChangeAuthor_InvalidAuthor_KeepsOriginalAuthor" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="1aa96f5b-02d3-f71c-83aa-73d9c4161d7b">
+      <Execution id="15bc3594-fe87-4d2b-a886-335d61bf9ce9" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="ChangeAuthor_InvalidAuthor_KeepsOriginalAuthor" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.SystemClockTests.UtcNow_ReturnsCurrentUtcTime" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="6c6d35a6-c2a2-857f-256f-1f95520ce699">
+      <Execution id="744f65f8-c9d7-4b94-96ca-6633c52b81d9" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.SystemClockTests" name="UtcNow_ReturnsCurrentUtcTime" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.CollectionNameFormatterTests.Format_NameWithoutWhitespace_ReturnsSameName" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="8e06673f-0572-4390-eeef-eff9b4f60e85">
+      <Execution id="166f32fd-8b80-4fda-b717-b5cd233dd532" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.CollectionNameFormatterTests" name="Format_NameWithoutWhitespace_ReturnsSameName" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: null)" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="f803ed89-228d-ec5a-59b8-d856b95734a3">
+      <Execution id="55b9bf25-0a58-4045-b01d-3967f0f3dbe4" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_InvalidText_ReturnsTextError" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_AuthorExceedsMaximumLength_ReturnsFailure" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="d8fffa83-3b09-ffec-5f87-7fc3ce802398">
+      <Execution id="9babcddd-0b6d-4a45-a02e-5a97ffa940db" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_AuthorExceedsMaximumLength_ReturnsFailure" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: &quot;...&quot;)" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="67be7688-f93b-e99b-58b3-85d1d27019ec">
+      <Execution id="8d65cc4e-5ad8-418e-b3fa-fa997a8e9ced" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_InvalidText_ReturnsTextError" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: &quot;...&quot;)" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="1534542d-1760-d395-f3f8-347b0246d5fe">
+      <Execution id="4f82276a-4082-44a1-a718-9d72ad126fa6" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Create_InvalidAuthor_ReturnsAuthorError" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.RefreshTokenTests.IsExpired_TokenExpiresInFuture_ReturnsFalse" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="590b4db3-4e8e-6e5e-6833-ca15be4b1364">
+      <Execution id="af7dc225-fc80-46f7-8de3-b562088c29fa" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.RefreshTokenTests" name="IsExpired_TokenExpiresInFuture_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.RefreshTokenTests.WasRotated_RevokedWithoutReplacement_ReturnsFalse" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="56c8cd73-e3be-c84d-934b-199077f7e943">
+      <Execution id="ba5d2cfb-1303-45d8-aacf-a87e6a9fc8bc" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.RefreshTokenTests" name="WasRotated_RevokedWithoutReplacement_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Unit.QuoteTests.Delete_QuoteIsDeleted_SetsIsDeletedTrue" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.unit\bin\release\net10.0\quotes.tests.unit.dll" id="2c993db4-e862-5b17-98c0-a9d28f33f77d">
+      <Execution id="f2ae4a50-d547-4a9f-9918-b82060cc528c" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Unit.QuoteTests" name="Delete_QuoteIsDeleted_SetsIsDeletedTrue" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="06c996fe-3e19-f535-db60-85e464d08438" executionId="6aa82b2c-e382-4423-a9d1-e46b1b4835c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2c993db4-e862-5b17-98c0-a9d28f33f77d" executionId="f2ae4a50-d547-4a9f-9918-b82060cc528c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="570bbd2b-ec6d-fc05-e6e7-a681ebf78a06" executionId="584adcf6-fae9-4f5b-9375-fce60d922f81" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0cc07d26-4feb-e3f6-fd33-66ecd852ee1a" executionId="9c4e9c91-4dc5-4bde-8ca3-b59d6873110a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="40a20f38-ec65-0322-d97f-41c6a3eb52a0" executionId="8963f11c-0e5b-473c-abef-583654a1e5bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d725f7e0-8e55-0d1b-c83d-2823355e4ad8" executionId="01fabd7d-7426-405e-819c-af1889c6bd50" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="733f4225-3c1a-4295-f9bd-504e4ec4f526" executionId="e305fea1-d53a-466d-8d2e-02b633ee1f91" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6bf177b5-b01b-f37d-c921-497a43daf607" executionId="3c028cfe-0f99-4219-9a44-d9d72ee73785" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4d940140-8c75-8990-b28a-597dafcacd8a" executionId="f9ac9ebb-cf90-4eb9-bc81-050b3294d95e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="55bba626-c1b4-8024-a947-979b0c675565" executionId="1bad662e-e789-4590-8406-f24bd671cfc6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="590b4db3-4e8e-6e5e-6833-ca15be4b1364" executionId="af7dc225-fc80-46f7-8de3-b562088c29fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7242a078-08f0-992c-f5ef-c70fff283b3f" executionId="ab172d81-7a27-48f1-9fa1-3786ec5e9320" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8e06673f-0572-4390-eeef-eff9b4f60e85" executionId="166f32fd-8b80-4fda-b717-b5cd233dd532" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9d90019c-a1cd-826f-70e7-e901aed4cc9d" executionId="bd701ad0-df02-43d7-a422-dcfefc9d20ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="622ccd9d-f4ed-6735-9f5a-d104b2788afb" executionId="e22a4f5d-84b8-4a52-8139-452c2cdc0339" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="142fb0eb-e90d-aa6a-0142-fd70ec6af121" executionId="6f3db819-f101-4bd7-8223-156449c8088f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c6d35a6-c2a2-857f-256f-1f95520ce699" executionId="744f65f8-c9d7-4b94-96ca-6633c52b81d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fcf084be-68d5-3678-252f-81ee34533f0b" executionId="c5387334-df40-4d54-bd18-abbba4ba4932" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="56c8cd73-e3be-c84d-934b-199077f7e943" executionId="ba5d2cfb-1303-45d8-aacf-a87e6a9fc8bc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f0995945-564b-6e53-6ee4-6bf8d00849ad" executionId="ca13de1b-04ba-4149-a2ad-f770c0f0877c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d7da2b8c-f515-44a3-5f3a-15017305f363" executionId="ff08c589-1ec0-4d0c-b209-92a7015f2d94" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f803ed89-228d-ec5a-59b8-d856b95734a3" executionId="55b9bf25-0a58-4045-b01d-3967f0f3dbe4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6781dd80-6364-3ac0-43ae-060b91fca198" executionId="fce06c16-f337-4836-900f-99ca64d34566" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4a8f7dd7-8d1c-8f77-ccdf-bb3a99fe492c" executionId="3220f1c4-5768-4b88-9cfd-4b901f71e286" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1534542d-1760-d395-f3f8-347b0246d5fe" executionId="4f82276a-4082-44a1-a718-9d72ad126fa6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="67be7688-f93b-e99b-58b3-85d1d27019ec" executionId="8d65cc4e-5ad8-418e-b3fa-fa997a8e9ced" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="687f2e6d-df20-e73b-fc93-5e0ce337a4ec" executionId="e37e6e9a-0e33-45cb-927f-13ac3e6ac95f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8582b409-9018-89d6-8cfb-9bdad87836fc" executionId="bf336c28-474e-4ea4-9a97-44b67ca098d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fa634b89-f86d-e29b-500b-907b6e714388" executionId="7584dbce-f743-4c73-8ce4-538d9c114f72" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ef086b64-64c4-536c-6a4d-38d048668c2c" executionId="e4cd6e5a-4342-43b2-a00e-0183ddffbbcb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e14f18fd-d146-8104-fdbf-70e334ab2f55" executionId="94409507-585e-4090-84e2-76a735249994" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d8fffa83-3b09-ffec-5f87-7fc3ce802398" executionId="9babcddd-0b6d-4a45-a02e-5a97ffa940db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1aa96f5b-02d3-f71c-83aa-73d9c4161d7b" executionId="15bc3594-fe87-4d2b-a886-335d61bf9ce9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17fce94a-0563-fa7a-6541-6a05e1f41b03" executionId="ea41ef0f-7b66-461f-846c-c21e7655186d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ff9e1ec-bef4-ece2-d96c-2654d1ea9a15" executionId="4a88be37-967b-4f89-9bc7-119ae4299d1a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="deae25d8-0d97-ddcf-b5ad-c7f14b1fe3fa" executionId="3f97bd37-0330-4668-a7a0-5bd64aa2dcbe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="36" executed="36" passed="36" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.21]   Discovering: Quotes.Tests.Unit&#xD;
+[xUnit.net 00:00:00.46]   Discovered:  Quotes.Tests.Unit&#xD;
+[xUnit.net 00:00:00.61]   Starting:    Quotes.Tests.Unit&#xD;
+     Warning:&#xD;
+     The component "Fluent Assertions" is governed by the rules defined in the Xceed License Agreement and&#xD;
+     the Xceed Fluent Assertions Community License. You may use Fluent Assertions free of charge for&#xD;
+     non-commercial use only. An active subscription is required to use Fluent Assertions for commercial use.&#xD;
+     Please contact Xceed Sales mailto:sales@xceed.com to acquire a subscription at a very low cost.&#xD;
+     A paid commercial license supports the development and continued increasing support of&#xD;
+     Fluent Assertions users under both commercial and community licenses. Help us&#xD;
+     keep Fluent Assertions at the forefront of unit testing.&#xD;
+     For more information, visit https://xceed.com/products/unit-testing/fluent-assertions/&#xD;
+[xUnit.net 00:00:01.33]   Finished:    Quotes.Tests.Unit&#xD;
+</StdOut>
+    </Output>
+    <CollectorDataEntries>
+      <Collector agentName="DESKTOP-NQ14IO1" uri="datacollector://microsoft/CoverletCodeCoverage/1.0" collectorDisplayName="XPlat code coverage">
+        <UriAttachments>
+          <UriAttachment>
+            <A href="DESKTOP-NQ14IO1\coverage.cobertura.xml"></A>
+          </UriAttachment>
+        </UriAttachments>
+      </Collector>
+    </CollectorDataEntries>
+  </ResultSummary>
+</TestRun>

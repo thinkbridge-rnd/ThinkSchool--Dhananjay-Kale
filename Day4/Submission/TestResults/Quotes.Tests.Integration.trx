@@ -1,0 +1,1046 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="bd24d849-29e8-4e34-b4e6-75a989d7a1ee" name="HP@DESKTOP-NQ14IO1 2026-12-10 12:14:19" runUser="DESKTOP-NQ14IO1\HP" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T12:14:20.0016489+05:30" queuing="2026-12-10T12:14:20.0016495+05:30" start="2026-12-10T12:14:15.0197560+05:30" finish="2026-12-10T12:14:46.2744916+05:30" />
+  <TestSettings name="default" id="18412f2a-b48f-4708-a6d5-c236c87c966f">
+    <Deployment runDeploymentRoot="HP_DESKTOP-NQ14IO1_2026-12-10_12_14_19" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="62d96dc5-a9f9-4700-a9b4-fd55d085cb16" testId="0188004a-04eb-2970-3061-8c1cdbc634c0" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.CreateCollection_WithValidToken_Returns201" computerName="DESKTOP-NQ14IO1" duration="00:00:01.1763626" startTime="2026-12-10T12:14:32.9200495+05:30" endTime="2026-12-10T12:14:34.0974523+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62d96dc5-a9f9-4700-a9b4-fd55d085cb16" />
+    <UnitTestResult executionId="be8dc938-c458-4440-83d4-b3fc43390159" testId="e09edfe3-c920-dce1-7976-d8de8a1b9827" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.GetQuoteById_WithExistingQuote_Returns200" computerName="DESKTOP-NQ14IO1" duration="00:00:00.9705351" startTime="2026-12-10T12:14:25.8366733+05:30" endTime="2026-12-10T12:14:26.8244998+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be8dc938-c458-4440-83d4-b3fc43390159" />
+    <UnitTestResult executionId="d7c1118b-063a-4c03-984f-95e28a425660" testId="5a89fa59-c1f7-e235-cbca-fc8dd4917af2" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.DeleteQuote_WithValidToken_SoftDeletesQuote" computerName="DESKTOP-NQ14IO1" duration="00:00:01.0500651" startTime="2026-12-10T12:14:29.5463123+05:30" endTime="2026-12-10T12:14:30.5964678+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d7c1118b-063a-4c03-984f-95e28a425660" />
+    <UnitTestResult executionId="ac7a00ed-e889-423c-a881-7133240a08c4" testId="0b36a23f-1e62-9302-4bcf-38e706e8722b" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.GetQuoteById_WithMissingId_Returns404" computerName="DESKTOP-NQ14IO1" duration="00:00:00.3001509" startTime="2026-12-10T12:14:28.7017190+05:30" endTime="2026-12-10T12:14:29.0151255+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac7a00ed-e889-423c-a881-7133240a08c4" />
+    <UnitTestResult executionId="57d93d2b-ecf5-4b22-bc31-62a509899124" testId="5d6d5d44-cf9a-9060-e6fe-a6de206ff2cf" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.DeleteQuote_WithoutToken_Returns401" computerName="DESKTOP-NQ14IO1" duration="00:00:00.2517137" startTime="2026-12-10T12:14:30.5993614+05:30" endTime="2026-12-10T12:14:30.8591691+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57d93d2b-ecf5-4b22-bc31-62a509899124" />
+    <UnitTestResult executionId="a12e570c-c6e4-415e-b13e-d389778f60fb" testId="c3ca7560-b0c2-65fe-ced2-ca50509bee39" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.CreateQuote_WithValidData_Returns201Created" computerName="DESKTOP-NQ14IO1" duration="00:00:00.8134053" startTime="2026-12-10T12:14:26.8273600+05:30" endTime="2026-12-10T12:14:27.6414183+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a12e570c-c6e4-415e-b13e-d389778f60fb" />
+    <UnitTestResult executionId="6a516a31-259c-4cb8-8cb8-b3c9387c3551" testId="e2bb8bd0-e948-51c3-d9bc-d091ed399ac8" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.GetQuotes_WithInvalidPage_Returns400" computerName="DESKTOP-NQ14IO1" duration="00:00:00.5625743" startTime="2026-12-10T12:14:24.8788321+05:30" endTime="2026-12-10T12:14:25.4482435+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6a516a31-259c-4cb8-8cb8-b3c9387c3551" />
+    <UnitTestResult executionId="c8f500c6-42d9-4bd3-8f9b-e30471807d75" testId="3678ab56-d867-300a-fe77-0afd5210f9bf" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.AddItem_UsesFakeClockTimestamp" computerName="DESKTOP-NQ14IO1" duration="00:00:04.6826124" startTime="2026-12-10T12:14:19.6196233+05:30" endTime="2026-12-10T12:14:24.2872465+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c8f500c6-42d9-4bd3-8f9b-e30471807d75" />
+    <UnitTestResult executionId="c8f95ffc-82b3-4b7f-81d0-7027e4949deb" testId="655e9d58-2627-f02e-58ea-d2ceecec5d18" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.CreateQuote_WithoutToken_Returns401" computerName="DESKTOP-NQ14IO1" duration="00:00:00.3221565" startTime="2026-12-10T12:14:29.0175243+05:30" endTime="2026-12-10T12:14:29.3380245+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c8f95ffc-82b3-4b7f-81d0-7027e4949deb" />
+    <UnitTestResult executionId="4be1c8c7-3143-42f6-a5f5-f43ef761cedd" testId="5b9b0586-df7b-6cbb-0df4-9b9ceb74c500" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.UpdateQuote_WithValidToken_ChangesAuthor" computerName="DESKTOP-NQ14IO1" duration="00:00:01.0587267" startTime="2026-12-10T12:14:27.6467226+05:30" endTime="2026-12-10T12:14:28.7000543+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4be1c8c7-3143-42f6-a5f5-f43ef761cedd" />
+    <UnitTestResult executionId="02dc8e22-cca5-42c2-8a04-7ab0e21a0181" testId="1aae06d5-96f6-c620-ed31-fe6350f83cdc" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.CreateQuote_WithInvalidAuthor_Returns400ProblemDetails" computerName="DESKTOP-NQ14IO1" duration="00:00:01.7496617" startTime="2026-12-10T12:14:31.1047989+05:30" endTime="2026-12-10T12:14:32.9183680+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="02dc8e22-cca5-42c2-8a04-7ab0e21a0181" />
+    <UnitTestResult executionId="2c1b39ea-7f12-4388-b763-e43806e37a8e" testId="875ab1d0-7b66-f218-ab15-44724f82e587" testName="Quotes.Tests.Integration.UnitTest1.Test1" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0048193" startTime="2026-12-10T12:14:19.6222876+05:30" endTime="2026-12-10T12:14:19.6249592+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2c1b39ea-7f12-4388-b763-e43806e37a8e" />
+    <UnitTestResult executionId="7ddbc7ac-f5c4-45a0-859f-6d68bf7d98ba" testId="91cfaa5c-8ef1-765d-143b-2ae61337040b" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.GetQuotes_WithoutToken_Returns200" computerName="DESKTOP-NQ14IO1" duration="00:00:00.5839478" startTime="2026-12-10T12:14:24.2940914+05:30" endTime="2026-12-10T12:14:24.8772461+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7ddbc7ac-f5c4-45a0-859f-6d68bf7d98ba" />
+    <UnitTestResult executionId="a42c8f31-df10-4533-b6b8-9d991dcf45ea" testId="34f43c9e-f31c-aa68-1fb3-009a99b61b88" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.UpdateQuote_WithoutToken_Returns401" computerName="DESKTOP-NQ14IO1" duration="00:00:00.2426151" startTime="2026-12-10T12:14:30.8619031+05:30" endTime="2026-12-10T12:14:31.1028751+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a42c8f31-df10-4533-b6b8-9d991dcf45ea" />
+    <UnitTestResult executionId="03fe8777-164a-454a-a632-dde626a12a25" testId="e27d85b7-cfa1-cb61-f241-6b78bf3cc705" testName="Quotes.Tests.Integration.SqlServerIntegrationTests.SqlServerStartup_AppliesMigrations" computerName="DESKTOP-NQ14IO1" duration="00:00:00.5959002" startTime="2026-12-10T12:14:44.4909948+05:30" endTime="2026-12-10T12:14:45.0846094+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="03fe8777-164a-454a-a632-dde626a12a25" />
+    <UnitTestResult executionId="d2209155-c281-4085-9476-22b5619ef982" testId="effd18e0-d792-409a-7f64-10b6e9c83a8c" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.DatabaseStartup_AppliesEfCoreMigrations" computerName="DESKTOP-NQ14IO1" duration="00:00:00.2065178" startTime="2026-12-10T12:14:29.3429775+05:30" endTime="2026-12-10T12:14:29.5448196+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d2209155-c281-4085-9476-22b5619ef982" />
+    <UnitTestResult executionId="c3d04ab2-3996-4d6b-bdef-0e97e02b52b9" testId="50889645-48b1-0ce8-e532-c2b10e274e68" testName="Quotes.Tests.Integration.QuoteApiIntegrationTests.CreateCollection_WithoutToken_Returns401" computerName="DESKTOP-NQ14IO1" duration="00:00:00.3474298" startTime="2026-12-10T12:14:25.4498903+05:30" endTime="2026-12-10T12:14:25.8346198+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c3d04ab2-3996-4d6b-bdef-0e97e02b52b9" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.GetQuotes_WithoutToken_Returns200" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="91cfaa5c-8ef1-765d-143b-2ae61337040b">
+      <Execution id="7ddbc7ac-f5c4-45a0-859f-6d68bf7d98ba" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="GetQuotes_WithoutToken_Returns200" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.CreateCollection_WithoutToken_Returns401" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="50889645-48b1-0ce8-e532-c2b10e274e68">
+      <Execution id="c3d04ab2-3996-4d6b-bdef-0e97e02b52b9" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="CreateCollection_WithoutToken_Returns401" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.GetQuoteById_WithMissingId_Returns404" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="0b36a23f-1e62-9302-4bcf-38e706e8722b">
+      <Execution id="ac7a00ed-e889-423c-a881-7133240a08c4" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="GetQuoteById_WithMissingId_Returns404" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.UpdateQuote_WithValidToken_ChangesAuthor" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="5b9b0586-df7b-6cbb-0df4-9b9ceb74c500">
+      <Execution id="4be1c8c7-3143-42f6-a5f5-f43ef761cedd" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="UpdateQuote_WithValidToken_ChangesAuthor" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.SqlServerIntegrationTests.SqlServerStartup_AppliesMigrations" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="e27d85b7-cfa1-cb61-f241-6b78bf3cc705">
+      <Execution id="03fe8777-164a-454a-a632-dde626a12a25" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.SqlServerIntegrationTests" name="SqlServerStartup_AppliesMigrations" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.CreateQuote_WithValidData_Returns201Created" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="c3ca7560-b0c2-65fe-ced2-ca50509bee39">
+      <Execution id="a12e570c-c6e4-415e-b13e-d389778f60fb" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="CreateQuote_WithValidData_Returns201Created" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.CreateQuote_WithInvalidAuthor_Returns400ProblemDetails" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="1aae06d5-96f6-c620-ed31-fe6350f83cdc">
+      <Execution id="02dc8e22-cca5-42c2-8a04-7ab0e21a0181" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="CreateQuote_WithInvalidAuthor_Returns400ProblemDetails" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.CreateQuote_WithoutToken_Returns401" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="655e9d58-2627-f02e-58ea-d2ceecec5d18">
+      <Execution id="c8f95ffc-82b3-4b7f-81d0-7027e4949deb" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="CreateQuote_WithoutToken_Returns401" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.CreateCollection_WithValidToken_Returns201" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="0188004a-04eb-2970-3061-8c1cdbc634c0">
+      <Execution id="62d96dc5-a9f9-4700-a9b4-fd55d085cb16" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="CreateCollection_WithValidToken_Returns201" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.DatabaseStartup_AppliesEfCoreMigrations" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="effd18e0-d792-409a-7f64-10b6e9c83a8c">
+      <Execution id="d2209155-c281-4085-9476-22b5619ef982" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="DatabaseStartup_AppliesEfCoreMigrations" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.AddItem_UsesFakeClockTimestamp" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="3678ab56-d867-300a-fe77-0afd5210f9bf">
+      <Execution id="c8f500c6-42d9-4bd3-8f9b-e30471807d75" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="AddItem_UsesFakeClockTimestamp" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.DeleteQuote_WithoutToken_Returns401" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="5d6d5d44-cf9a-9060-e6fe-a6de206ff2cf">
+      <Execution id="57d93d2b-ecf5-4b22-bc31-62a509899124" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="DeleteQuote_WithoutToken_Returns401" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.UnitTest1.Test1" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="875ab1d0-7b66-f218-ab15-44724f82e587">
+      <Execution id="2c1b39ea-7f12-4388-b763-e43806e37a8e" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.UnitTest1" name="Test1" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.GetQuoteById_WithExistingQuote_Returns200" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="e09edfe3-c920-dce1-7976-d8de8a1b9827">
+      <Execution id="be8dc938-c458-4440-83d4-b3fc43390159" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="GetQuoteById_WithExistingQuote_Returns200" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.GetQuotes_WithInvalidPage_Returns400" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="e2bb8bd0-e948-51c3-d9bc-d091ed399ac8">
+      <Execution id="6a516a31-259c-4cb8-8cb8-b3c9387c3551" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="GetQuotes_WithInvalidPage_Returns400" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.UpdateQuote_WithoutToken_Returns401" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="34f43c9e-f31c-aa68-1fb3-009a99b61b88">
+      <Execution id="a42c8f31-df10-4533-b6b8-9d991dcf45ea" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="UpdateQuote_WithoutToken_Returns401" />
+    </UnitTest>
+    <UnitTest name="Quotes.Tests.Integration.QuoteApiIntegrationTests.DeleteQuote_WithValidToken_SoftDeletesQuote" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotes.tests.integration\bin\release\net10.0\quotes.tests.integration.dll" id="5a89fa59-c1f7-e235-cbca-fc8dd4917af2">
+      <Execution id="d7c1118b-063a-4c03-984f-95e28a425660" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Integration\bin\Release\net10.0\Quotes.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Quotes.Tests.Integration.QuoteApiIntegrationTests" name="DeleteQuote_WithValidToken_SoftDeletesQuote" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="0188004a-04eb-2970-3061-8c1cdbc634c0" executionId="62d96dc5-a9f9-4700-a9b4-fd55d085cb16" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e09edfe3-c920-dce1-7976-d8de8a1b9827" executionId="be8dc938-c458-4440-83d4-b3fc43390159" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5a89fa59-c1f7-e235-cbca-fc8dd4917af2" executionId="d7c1118b-063a-4c03-984f-95e28a425660" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b36a23f-1e62-9302-4bcf-38e706e8722b" executionId="ac7a00ed-e889-423c-a881-7133240a08c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5d6d5d44-cf9a-9060-e6fe-a6de206ff2cf" executionId="57d93d2b-ecf5-4b22-bc31-62a509899124" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c3ca7560-b0c2-65fe-ced2-ca50509bee39" executionId="a12e570c-c6e4-415e-b13e-d389778f60fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2bb8bd0-e948-51c3-d9bc-d091ed399ac8" executionId="6a516a31-259c-4cb8-8cb8-b3c9387c3551" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3678ab56-d867-300a-fe77-0afd5210f9bf" executionId="c8f500c6-42d9-4bd3-8f9b-e30471807d75" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="655e9d58-2627-f02e-58ea-d2ceecec5d18" executionId="c8f95ffc-82b3-4b7f-81d0-7027e4949deb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b9b0586-df7b-6cbb-0df4-9b9ceb74c500" executionId="4be1c8c7-3143-42f6-a5f5-f43ef761cedd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1aae06d5-96f6-c620-ed31-fe6350f83cdc" executionId="02dc8e22-cca5-42c2-8a04-7ab0e21a0181" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="875ab1d0-7b66-f218-ab15-44724f82e587" executionId="2c1b39ea-7f12-4388-b763-e43806e37a8e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="91cfaa5c-8ef1-765d-143b-2ae61337040b" executionId="7ddbc7ac-f5c4-45a0-859f-6d68bf7d98ba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="34f43c9e-f31c-aa68-1fb3-009a99b61b88" executionId="a42c8f31-df10-4533-b6b8-9d991dcf45ea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e27d85b7-cfa1-cb61-f241-6b78bf3cc705" executionId="03fe8777-164a-454a-a632-dde626a12a25" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="effd18e0-d792-409a-7f64-10b6e9c83a8c" executionId="d2209155-c281-4085-9476-22b5619ef982" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="50889645-48b1-0ce8-e532-c2b10e274e68" executionId="c3d04ab2-3996-4d6b-bdef-0e97e02b52b9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="17" executed="17" passed="17" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.01] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.65]   Discovering: Quotes.Tests.Integration&#xD;
+[xUnit.net 00:00:00.85]   Discovered:  Quotes.Tests.Integration&#xD;
+[xUnit.net 00:00:01.02]   Starting:    Quotes.Tests.Integration&#xD;
+[testcontainers.org 00:00:01.05] Connected to Docker:&#xD;
+  Host: npipe://./pipe/docker_engine&#xD;
+  Server Version: 29.10.1&#xD;
+  Kernel Version: 7.0.14-linuxkit&#xD;
+  API Version: 1.57&#xD;
+  Operating System: Docker Desktop&#xD;
+  Total Memory: 1.92 GB&#xD;
+  Labels: &#xD;
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (18ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:21.6683769+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+[testcontainers.org 00:00:01.63] Docker container 70db352afb3c created&#xD;
+[testcontainers.org 00:00:01.77] Start Docker container 70db352afb3c&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (5ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+[testcontainers.org 00:00:03.43] Wait for Docker container 70db352afb3c to complete readiness checks&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (Size = 10), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Collections" ("Name", "OwnerId")&#xD;
+      VALUES (@p0, @p1)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.CollectionRepository[0]&#xD;
+      Created collection 7&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "c1"."Id", "c1"."Name", "c1"."OwnerId", "c0"."CollectionId", "c0"."QuoteId", "c0"."AddedAt"&#xD;
+      FROM (&#xD;
+          SELECT "c"."Id", "c"."Name", "c"."OwnerId"&#xD;
+          FROM "Collections" AS "c"&#xD;
+          WHERE "c"."Id" = @id&#xD;
+          LIMIT 1&#xD;
+      ) AS "c1"&#xD;
+      LEFT JOIN "CollectionItems" AS "c0" ON "c1"."Id" = "c0"."CollectionId"&#xD;
+      ORDER BY "c1"."Id", "c0"."CollectionId"&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "CollectionItems" ("CollectionId", "QuoteId", "AddedAt")&#xD;
+      VALUES (@p0, @p1, @p2);&#xD;
+info: QuotesApi.Repositories.CollectionRepository[0]&#xD;
+      Updated collection 7&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:24.3415905+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*)&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted")&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (77ms) [Parameters=[@p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted")&#xD;
+      ORDER BY "q"."Id"&#xD;
+      LIMIT @p0 OFFSET @p&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (187ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:24.9151457+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+[testcontainers.org 00:00:04.91] Docker container 70db352afb3c ready&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:25.5560427+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:25.8775755+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+[testcontainers.org 00:00:05.64] Docker container 46a7f6030c62 created&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+[testcontainers.org 00:00:05.75] Start Docker container 46a7f6030c62&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+[testcontainers.org 00:00:06.34] Wait for Docker container 46a7f6030c62 to complete readiness checks&#xD;
+[testcontainers.org 00:00:06.39] Execute "/bin/sh -c find /opt/mssql-tools*/bin/sqlcmd -type f -print -quit" at Docker container 46a7f6030c62&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 18), @p1='?' (DbType = Boolean), @p2='?' (Size = 54)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 13 by Integration Author&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:26.8596344+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+[testcontainers.org 00:00:06.69] Execute "/opt/mssql-tools18/bin/sqlcmd -C -b -r 1 -d master -Q SELECT 1;" at Docker container 46a7f6030c62&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 23), @p1='?' (DbType = Boolean), @p2='?' (Size = 54)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 14 by Integration Test Author&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:27.6897732+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 18), @p1='?' (DbType = Boolean), @p2='?' (Size = 54)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 15 by Integration Author&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (4ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (Size = 14)], CommandType='Text', CommandTimeout='30']&#xD;
+      UPDATE "Quotes" SET "Author" = @p0&#xD;
+      WHERE "Id" = @p1&#xD;
+      RETURNING 1;&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Updated quote 15&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:28.7461861+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:29.0941385+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:29.381151+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:29.6018637+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 18), @p1='?' (DbType = Boolean), @p2='?' (Size = 54)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 16 by Integration Author&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Boolean)], CommandType='Text', CommandTimeout='30']&#xD;
+      UPDATE "Quotes" SET "IsDeleted" = @p0&#xD;
+      WHERE "Id" = @p1&#xD;
+      RETURNING 1;&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Soft-deleted quote 16&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:30.6353728+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:30.9002339+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:31.1439274+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:33.0358506+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Collections" ("Name", "OwnerId")&#xD;
+      VALUES (@p0, @p1)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.CollectionRepository[0]&#xD;
+      Created collection 8&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[testcontainers.org 00:00:16.16] Execute "/opt/mssql-tools18/bin/sqlcmd -C -b -r 1 -d master -Q SELECT 1;" at Docker container 46a7f6030c62&#xD;
+[testcontainers.org 00:00:24.21] Docker container 46a7f6030c62 ready&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:44.9665816+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[testcontainers.org 00:00:24.83] Delete Docker container 46a7f6030c62&#xD;
+[xUnit.net 00:00:27.04]   Finished:    Quotes.Tests.Integration&#xD;
+</StdOut>
+    </Output>
+    <CollectorDataEntries>
+      <Collector agentName="DESKTOP-NQ14IO1" uri="datacollector://microsoft/CoverletCodeCoverage/1.0" collectorDisplayName="XPlat code coverage">
+        <UriAttachments>
+          <UriAttachment>
+            <A href="DESKTOP-NQ14IO1\coverage.cobertura.xml"></A>
+          </UriAttachment>
+        </UriAttachments>
+      </Collector>
+    </CollectorDataEntries>
+  </ResultSummary>
+</TestRun>

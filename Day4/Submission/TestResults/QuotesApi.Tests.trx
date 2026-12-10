@@ -1,0 +1,1489 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="9d9cef9f-908e-4145-8fba-a0e956f6045b" name="HP@DESKTOP-NQ14IO1 2026-12-10 12:14:19" runUser="DESKTOP-NQ14IO1\HP" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T12:14:19.9336972+05:30" queuing="2026-12-10T12:14:19.9336978+05:30" start="2026-12-10T12:14:15.1760696+05:30" finish="2026-12-10T12:14:37.3033320+05:30" />
+  <TestSettings name="default" id="d7f6b303-0aff-4913-b143-bbe27593b1e5">
+    <Deployment runDeploymentRoot="HP_DESKTOP-NQ14IO1_2026-12-10_12_14_19" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="1cab593e-ef01-4fcb-a1df-97bf8baa6787" testId="a01121cf-1bdb-3152-9d47-65bc380830ad" testName="QuotesApi.Tests.CancellationEndpointTests.DeleteItem_WhenLookupIsCancelled_CancelsGetByIdOperation" computerName="DESKTOP-NQ14IO1" duration="00:00:01.1654145" startTime="2026-12-10T12:14:23.9367936+05:30" endTime="2026-12-10T12:14:25.1189976+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1cab593e-ef01-4fcb-a1df-97bf8baa6787" />
+    <UnitTestResult executionId="b3d13141-28c7-4e41-8408-0b241e0c771e" testId="662e40f7-33da-3f9f-7a00-478e1bf94223" testName="QuotesApi.Tests.CollectionTests.CreateCollection_WithSpaces_ShouldTrimName" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0008473" startTime="2026-12-10T12:14:19.8844914+05:30" endTime="2026-12-10T12:14:19.8845815+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b3d13141-28c7-4e41-8408-0b241e0c771e" />
+    <UnitTestResult executionId="dc5f6f65-5055-4b35-9ed6-2f1f964bfc19" testId="da6be198-c6db-1167-af8a-02df9cabdc12" testName="QuotesApi.Tests.CancellationEndpointTests.DeleteItem_WhenUpdateIsCancelled_CancelsUpdateOperation" computerName="DESKTOP-NQ14IO1" duration="00:00:00.8250809" startTime="2026-12-10T12:14:26.9375193+05:30" endTime="2026-12-10T12:14:27.7618839+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dc5f6f65-5055-4b35-9ed6-2f1f964bfc19" />
+    <UnitTestResult executionId="3d98fb82-2b31-487f-a8ef-5fc174cf0b7e" testId="64f9e6ac-7b7b-cf11-9b66-c30ad4ea95f9" testName="QuotesApi.Tests.CollectionTests.RemoveItem_ShouldPreserveOtherQuotes" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0065788" startTime="2026-12-10T12:14:19.7536694+05:30" endTime="2026-12-10T12:14:19.7537886+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d98fb82-2b31-487f-a8ef-5fc174cf0b7e" />
+    <UnitTestResult executionId="3397908f-2e2f-426a-ae2d-e6118d986bc9" testId="c9712afa-7b9c-c8ec-ee08-79d9340d3ed2" testName="QuotesApi.Tests.CollectionTests.RemoveItem_WithExistingQuote_ShouldRemoveItem" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0014254" startTime="2026-12-10T12:14:19.7576281+05:30" endTime="2026-12-10T12:14:19.7579437+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3397908f-2e2f-426a-ae2d-e6118d986bc9" />
+    <UnitTestResult executionId="1703c100-0543-43e3-b245-71d2c2e93288" testId="b026cb57-53e9-4691-954a-cb163e73aff1" testName="QuotesApi.Tests.QuoteEndpointTests.CreateQuote_WithTextLongerThan1000Characters_Returns400" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0119811" startTime="2026-12-10T12:14:26.7401465+05:30" endTime="2026-12-10T12:14:27.3440599+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1703c100-0543-43e3-b245-71d2c2e93288" />
+    <UnitTestResult executionId="53d588e2-f66f-441c-8c42-be61ac7680ef" testId="5b7b18bb-afb9-a0fb-ee1f-d105b18d9e3e" testName="QuotesApi.Tests.CollectionTests.CreateCollection_WithValidDetails_ShouldSucceed" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0004902" startTime="2026-12-10T12:14:19.9202307+05:30" endTime="2026-12-10T12:14:19.9203135+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="53d588e2-f66f-441c-8c42-be61ac7680ef" />
+    <UnitTestResult executionId="ba8f2b4d-19d9-455d-a028-74c52440aa38" testId="101ace3b-34db-3937-52f6-aac8ce1cbebd" testName="QuotesApi.Tests.QuoteEndpointTests.Repository_IgnoresSoftDeletedQuotes" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0834632" startTime="2026-12-10T12:14:28.1343417+05:30" endTime="2026-12-10T12:14:28.9699059+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba8f2b4d-19d9-455d-a028-74c52440aa38" />
+    <UnitTestResult executionId="b8d462e0-e9f2-418a-8b91-450eac26b623" testId="0737673d-ee3a-77ca-2898-52ea4847a703" testName="QuotesApi.Tests.AuthEndpointTests.CreateQuote_WithValidToken_Returns201" computerName="DESKTOP-NQ14IO1" duration="00:00:00.6336246" startTime="2026-12-10T12:14:27.0128984+05:30" endTime="2026-12-10T12:14:27.6468278+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b8d462e0-e9f2-418a-8b91-450eac26b623" />
+    <UnitTestResult executionId="385139a5-b6c4-42c3-ac85-eec249fc8877" testId="ba5922a5-fc96-0124-036d-d66240f45517" testName="QuotesApi.Tests.CollectionEndpointTests.AddItem_ShouldUseFakeClockTimestamp" computerName="DESKTOP-NQ14IO1" duration="00:00:02.5727989" startTime="2026-12-10T12:14:23.9773617+05:30" endTime="2026-12-10T12:14:26.5809587+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="385139a5-b6c4-42c3-ac85-eec249fc8877" />
+    <UnitTestResult executionId="f2f3d9e0-7de8-4e2e-a327-5573cd6f1f5d" testId="687d73c3-d056-94dd-3848-a61baa724184" testName="QuotesApi.Tests.CollectionTests.AddItem_AfterLimitExceeded_ShouldKeepCountAtFifty" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0003033" startTime="2026-12-10T12:14:19.8895032+05:30" endTime="2026-12-10T12:14:19.8896122+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f2f3d9e0-7de8-4e2e-a327-5573cd6f1f5d" />
+    <UnitTestResult executionId="ce050778-6e97-45b6-a752-bdf2606d1384" testId="444d0423-1621-cc86-a361-e6cb291a9171" testName="QuotesApi.Tests.QuoteEndpointTests.CreateQuote_WithWhitespaceAuthor_Returns400" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0571512" startTime="2026-12-10T12:14:19.9316211+05:30" endTime="2026-12-10T12:14:24.1546934+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce050778-6e97-45b6-a752-bdf2606d1384" />
+    <UnitTestResult executionId="636afa8a-e7a5-4a02-8bdb-a636c7a6f3c7" testId="042da299-1435-df82-eaff-aeae5e497d3c" testName="QuotesApi.Tests.AuthEndpointTests.Refresh_WithValidToken_RotatesRefreshToken" computerName="DESKTOP-NQ14IO1" duration="00:00:00.7437910" startTime="2026-12-10T12:14:27.6483955+05:30" endTime="2026-12-10T12:14:28.4395967+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="636afa8a-e7a5-4a02-8bdb-a636c7a6f3c7" />
+    <UnitTestResult executionId="e7963944-95c3-44f4-a13f-aefdd82fda75" testId="49706b45-351b-2d4a-7f07-2731e1bbb2d2" testName="QuotesApi.Tests.CollectionEndpointTests.AddItem_WhenRequestIsCancelled_CancelsRepositoryOperation" computerName="DESKTOP-NQ14IO1" duration="00:00:04.2725285" startTime="2026-12-10T12:14:19.9298598+05:30" endTime="2026-12-10T12:14:23.9753659+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e7963944-95c3-44f4-a13f-aefdd82fda75" />
+    <UnitTestResult executionId="8a080b73-0ff2-4d3d-9352-f421a269f5f2" testId="9b791e2e-aa1a-a110-4d20-f349f06abd99" testName="QuotesApi.Tests.QuoteEndpointTests.DeleteQuote_SoftDeletesAndHidesQuoteFromAllEndpoints" computerName="DESKTOP-NQ14IO1" duration="00:00:00.2020064" startTime="2026-12-10T12:14:27.3452161+05:30" endTime="2026-12-10T12:14:28.1330166+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8a080b73-0ff2-4d3d-9352-f421a269f5f2" />
+    <UnitTestResult executionId="48513122-34f5-4a6d-89fd-e640111824a4" testId="1118efc3-cbea-7f90-d962-ec6ffdcac33f" testName="QuotesApi.Tests.CancellationEndpointTests.AddItem_WhenUpdateIsCancelled_CancelsUpdateOperation" computerName="DESKTOP-NQ14IO1" duration="00:00:00.9748775" startTime="2026-12-10T12:14:25.1243764+05:30" endTime="2026-12-10T12:14:26.0950425+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="48513122-34f5-4a6d-89fd-e640111824a4" />
+    <UnitTestResult executionId="1cd31fc4-b009-41ee-bedb-f8f15f73633c" testId="1805c52d-9c1e-bc42-8983-7d848e4e3e5b" testName="QuotesApi.Tests.CollectionTests.CreateCollection_WithEightyCharacterName_ShouldSucceed" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0001444" startTime="2026-12-10T12:14:19.8867946+05:30" endTime="2026-12-10T12:14:19.8868895+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1cd31fc4-b009-41ee-bedb-f8f15f73633c" />
+    <UnitTestResult executionId="c5b449cd-2674-43ba-bd0a-42e0d0c1117e" testId="e00f6af4-d76c-4696-e136-fa98742e11ad" testName="QuotesApi.Tests.CancellationEndpointTests.AddItem_WhenLookupIsCancelled_CancelsGetByIdOperation" computerName="DESKTOP-NQ14IO1" duration="00:00:00.8377942" startTime="2026-12-10T12:14:26.0981149+05:30" endTime="2026-12-10T12:14:26.9359896+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c5b449cd-2674-43ba-bd0a-42e0d0c1117e" />
+    <UnitTestResult executionId="bb357e1e-5290-485f-a2e0-af187c299e9e" testId="f06d2b11-e128-b815-5051-544ad7f6563b" testName="QuotesApi.Tests.CollectionTests.AddItem_WithValidQuoteId_ShouldAddItem" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0004615" startTime="2026-12-10T12:14:19.9189723+05:30" endTime="2026-12-10T12:14:19.9190778+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb357e1e-5290-485f-a2e0-af187c299e9e" />
+    <UnitTestResult executionId="228f0272-8231-4095-ae4e-9e91274e6b70" testId="69e844ae-e58d-c391-d2d3-0f0f7e662ce4" testName="QuotesApi.Tests.CollectionTests.CreateCollection_WithThreeCharacterName_ShouldSucceed" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0001092" startTime="2026-12-10T12:14:19.8878887+05:30" endTime="2026-12-10T12:14:19.8879793+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="228f0272-8231-4095-ae4e-9e91274e6b70" />
+    <UnitTestResult executionId="d44d73e2-fe0f-401f-bd79-1d61eb88027b" testId="a7dbc557-a38e-8f33-a04d-1e3a8d95c19b" testName="QuotesApi.Tests.CollectionTests.CreateCollection_WithZeroOwnerId_ShouldThrowException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002784" startTime="2026-12-10T12:14:19.9215646+05:30" endTime="2026-12-10T12:14:19.9223079+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d44d73e2-fe0f-401f-bd79-1d61eb88027b" />
+    <UnitTestResult executionId="32dd76a5-8187-439f-a63a-3ebb8de93dd4" testId="720d5bed-b9e4-df3c-ebd4-b616b4e1284a" testName="QuotesApi.Tests.CollectionTests.CreateCollection_WithNullName_ShouldThrowException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002203" startTime="2026-12-10T12:14:19.8855560+05:30" endTime="2026-12-10T12:14:19.8856450+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="32dd76a5-8187-439f-a63a-3ebb8de93dd4" />
+    <UnitTestResult executionId="f439c683-1b12-4d59-a614-7b7fe745cb9a" testId="90a25839-4afb-e25b-8c18-738ecc391ebb" testName="QuotesApi.Tests.CollectionTests.CreateCollection_WithEightyOneCharacterName_ShouldThrowException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002833" startTime="2026-12-10T12:14:19.8833793+05:30" endTime="2026-12-10T12:14:19.8834747+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f439c683-1b12-4d59-a614-7b7fe745cb9a" />
+    <UnitTestResult executionId="781d590f-587d-4cef-8fa7-262c455632dc" testId="3d2c62e1-1fd5-d28b-5f75-268d9cd5bcfa" testName="QuotesApi.Tests.CollectionTests.CreateCollection_WithNegativeOwnerId_ShouldThrowException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0005211" startTime="2026-12-10T12:14:19.7612993+05:30" endTime="2026-12-10T12:14:19.7613861+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="781d590f-587d-4cef-8fa7-262c455632dc" />
+    <UnitTestResult executionId="d5dd96fb-0d16-4096-8a02-eef2a41e8b72" testId="1b6b6e40-d486-8074-39ee-d70248c3bace" testName="QuotesApi.Tests.CancellationEndpointTests.CreateCollection_WhenCancelled_CancelsAddOperation" computerName="DESKTOP-NQ14IO1" duration="00:00:04.1986171" startTime="2026-12-10T12:14:19.9322929+05:30" endTime="2026-12-10T12:14:23.9324863+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d5dd96fb-0d16-4096-8a02-eef2a41e8b72" />
+    <UnitTestResult executionId="2f5e0fd1-ea70-44e0-8684-03ab9f1df8af" testId="010a9525-3a4b-6397-0dbe-46b02e2e8496" testName="QuotesApi.Tests.CollectionTests.CreateCollection_WithTwoCharacterName_ShouldThrowException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0003636" startTime="2026-12-10T12:14:19.9252953+05:30" endTime="2026-12-10T12:14:19.9253802+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f5e0fd1-ea70-44e0-8684-03ab9f1df8af" />
+    <UnitTestResult executionId="1551fbb3-8518-4d9c-9bcc-795318cfe581" testId="eb494a95-0f54-a845-0136-52f0dceedef6" testName="QuotesApi.Tests.CollectionTests.RemoveItem_ShouldDecreaseCollectionCount" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0263543" startTime="2026-12-10T12:14:19.6962615+05:30" endTime="2026-12-10T12:14:19.7024879+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1551fbb3-8518-4d9c-9bcc-795318cfe581" />
+    <UnitTestResult executionId="98620469-2d81-4195-aa99-c627d433e3aa" testId="8dfa8aad-328a-1692-a712-faff8281b8c2" testName="QuotesApi.Tests.QuoteEndpointTests.CreateQuote_WithAuthorLongerThan200Characters_Returns400" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0181135" startTime="2026-12-10T12:14:26.0981650+05:30" endTime="2026-12-10T12:14:26.7387784+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="98620469-2d81-4195-aa99-c627d433e3aa" />
+    <UnitTestResult executionId="de925d3e-e96c-43d8-9999-f6dc704ce27c" testId="5074d957-d674-e6be-4414-29fb2d6901f0" testName="QuotesApi.Tests.CollectionTests.AddItem_WithFiftyFirstQuote_ShouldThrowException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0005298" startTime="2026-12-10T12:14:19.7525415+05:30" endTime="2026-12-10T12:14:19.7526155+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="de925d3e-e96c-43d8-9999-f6dc704ce27c" />
+    <UnitTestResult executionId="cc3a1e9d-32ae-4d3c-9c22-6b094856864e" testId="0ba4286a-73ab-a933-85eb-1538e0d99807" testName="QuotesApi.Tests.QuoteEndpointTests.UpdateQuote_WithInvalidAuthor_Returns400" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0890263" startTime="2026-12-10T12:14:28.9714665+05:30" endTime="2026-12-10T12:14:29.8499858+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cc3a1e9d-32ae-4d3c-9c22-6b094856864e" />
+    <UnitTestResult executionId="02250fd0-fc83-4442-b141-ff440af79430" testId="579798cf-3eff-06f0-17a1-6768f3540f34" testName="QuotesApi.Tests.QuoteEndpointTests.CreateQuote_WithValidData_Returns201AndCanBeReadBack" computerName="DESKTOP-NQ14IO1" duration="00:00:00.1469340" startTime="2026-12-10T12:14:24.1576290+05:30" endTime="2026-12-10T12:14:25.3335681+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="02250fd0-fc83-4442-b141-ff440af79430" />
+    <UnitTestResult executionId="77fe1e68-77d4-4c85-a2a9-68eb75ee44dd" testId="fae667e1-dc2a-0eed-be39-84add9e55429" testName="QuotesApi.Tests.AuthEndpointTests.DeleteQuote_WithExpiredToken_Returns401" computerName="DESKTOP-NQ14IO1" duration="00:00:00.6846719" startTime="2026-12-10T12:14:30.1567842+05:30" endTime="2026-12-10T12:14:30.8423189+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="77fe1e68-77d4-4c85-a2a9-68eb75ee44dd" />
+    <UnitTestResult executionId="007f794f-51fe-4489-b172-263a7d9f2688" testId="2bc6d9cf-2fcd-accc-2be4-bb56b96d0c26" testName="QuotesApi.Tests.AuthEndpointTests.GetQuotes_WithoutToken_Returns200" computerName="DESKTOP-NQ14IO1" duration="00:00:00.8915414" startTime="2026-12-10T12:14:29.2518405+05:30" endTime="2026-12-10T12:14:30.1537426+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="007f794f-51fe-4489-b172-263a7d9f2688" />
+    <UnitTestResult executionId="80e6c692-576e-4c86-be43-c6954db276b9" testId="25aad9a2-2fac-1ab7-a9b0-53323d9a27c9" testName="QuotesApi.Tests.QuoteEndpointTests.ModifyingTextOfSavedQuote_ThroughEfCore_Throws" computerName="DESKTOP-NQ14IO1" duration="00:00:00.1039843" startTime="2026-12-10T12:14:29.8514797+05:30" endTime="2026-12-10T12:14:30.6697245+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="80e6c692-576e-4c86-be43-c6954db276b9" />
+    <UnitTestResult executionId="3de02b00-6206-4a10-a24a-2478041e23e7" testId="371328f6-ff38-bb01-8291-641aece5372e" testName="QuotesApi.Tests.AuthEndpointTests.UpdateQuote_WithoutToken_Returns401WithBearerChallenge" computerName="DESKTOP-NQ14IO1" duration="00:00:00.6619568" startTime="2026-12-10T12:14:26.3501152+05:30" endTime="2026-12-10T12:14:27.0117212+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3de02b00-6206-4a10-a24a-2478041e23e7" />
+    <UnitTestResult executionId="c561201c-441b-4314-9633-4057b8220089" testId="303a5e9e-7107-0f27-472d-15822dfe1c69" testName="QuotesApi.Tests.AuthEndpointTests.Login_StoresHashedRefreshTokenInDatabase" computerName="DESKTOP-NQ14IO1" duration="00:00:00.8103241" startTime="2026-12-10T12:14:28.4411854+05:30" endTime="2026-12-10T12:14:29.2501202+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c561201c-441b-4314-9633-4057b8220089" />
+    <UnitTestResult executionId="f167cb77-a50c-4d2f-9c40-5cb7c463d3b1" testId="2ab24e26-7b53-730c-2acd-7d9923a66253" testName="QuotesApi.Tests.AuthEndpointTests.Refresh_WhenOldTokenIsReused_RevokesTokenFamily" computerName="DESKTOP-NQ14IO1" duration="00:00:04.5522677" startTime="2026-12-10T12:14:19.9298055+05:30" endTime="2026-12-10T12:14:24.2517712+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f167cb77-a50c-4d2f-9c40-5cb7c463d3b1" />
+    <UnitTestResult executionId="2791dccb-c83c-4e35-9c65-86ac76a41a19" testId="bbc8e1d2-aceb-e120-58a0-12f88ffb8444" testName="QuotesApi.Tests.CollectionTests.AddItem_WithMultipleUniqueQuotes_ShouldSucceed" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0001513" startTime="2026-12-10T12:14:19.8914462+05:30" endTime="2026-12-10T12:14:19.8917277+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2791dccb-c83c-4e35-9c65-86ac76a41a19" />
+    <UnitTestResult executionId="d08a56ec-e3c9-4160-bd6f-8a2c18840c5b" testId="4be1fc33-2a11-90b4-1d61-bbb79cd2ff39" testName="QuotesApi.Tests.AuthEndpointTests.DeleteQuote_WithValidToken_Returns204" computerName="DESKTOP-NQ14IO1" duration="00:00:01.3066798" startTime="2026-12-10T12:14:34.7390911+05:30" endTime="2026-12-10T12:14:36.0443912+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d08a56ec-e3c9-4160-bd6f-8a2c18840c5b" />
+    <UnitTestResult executionId="3513002b-0dee-4f98-83c6-8d481c858a36" testId="3cbe9994-a7b8-4551-5ecd-92f77786f619" testName="QuotesApi.Tests.AuthEndpointTests.SeededUser_PasswordIsStoredAsBCryptHash" computerName="DESKTOP-NQ14IO1" duration="00:00:01.2739612" startTime="2026-12-10T12:14:31.6330941+05:30" endTime="2026-12-10T12:14:32.9042999+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3513002b-0dee-4f98-83c6-8d481c858a36" />
+    <UnitTestResult executionId="36717aeb-b384-40bf-830a-39671e174a1d" testId="0a80d5d6-b350-9b11-5ad0-3f26b9d84409" testName="QuotesApi.Tests.CollectionTests.RemoveItem_WithMissingQuote_ShouldThrowException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0012225" startTime="2026-12-10T12:14:19.7502663+05:30" endTime="2026-12-10T12:14:19.7504131+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="36717aeb-b384-40bf-830a-39671e174a1d" />
+    <UnitTestResult executionId="42bb92bb-1248-4495-a097-6f7564e2c2bc" testId="2a3e39a6-d451-a5ea-b259-f484742fd3dd" testName="QuotesApi.Tests.CollectionTests.AddItem_AfterRemovingQuote_ShouldAllowSameQuoteAgain" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0025241" startTime="2026-12-10T12:14:19.9171952+05:30" endTime="2026-12-10T12:14:19.9173897+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="42bb92bb-1248-4495-a097-6f7564e2c2bc" />
+    <UnitTestResult executionId="23280c0d-84e5-4fcc-b425-37e21497bb61" testId="0f317088-7997-f19c-2d89-24525233e2d6" testName="QuotesApi.Tests.CollectionTests.CreateCollection_WithEmptyName_ShouldThrowException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002321" startTime="2026-12-10T12:14:19.8819712+05:30" endTime="2026-12-10T12:14:19.8820933+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="23280c0d-84e5-4fcc-b425-37e21497bb61" />
+    <UnitTestResult executionId="fe041d31-1662-464c-b7f0-f3605d4eadf3" testId="0bdd7c3c-5620-254f-1b52-edd4a4e434cf" testName="QuotesApi.Tests.AuthEndpointTests.CreateQuote_WithoutToken_Returns401WithBearerChallenge" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0476375" startTime="2026-12-10T12:14:26.2520561+05:30" endTime="2026-12-10T12:14:26.3488116+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe041d31-1662-464c-b7f0-f3605d4eadf3" />
+    <UnitTestResult executionId="cd16651c-c79d-4edd-a5f3-0cb7dcd81d29" testId="8e2c9510-4d34-90f9-c1fe-b66673755f16" testName="QuotesApi.Tests.CollectionEndpointTests.AddDuplicateQuote_ShouldReturn400ProblemDetails" computerName="DESKTOP-NQ14IO1" duration="00:00:00.6944638" startTime="2026-12-10T12:14:26.5831319+05:30" endTime="2026-12-10T12:14:27.2772497+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cd16651c-c79d-4edd-a5f3-0cb7dcd81d29" />
+    <UnitTestResult executionId="aea85910-2d79-40e4-ba86-57b989f17070" testId="e3cf7096-26fa-e6f7-c867-9858693bf933" testName="QuotesApi.Tests.QuoteEndpointTests.UpdateQuote_ChangesAuthorButNeverText" computerName="DESKTOP-NQ14IO1" duration="00:00:00.1009063" startTime="2026-12-10T12:14:25.3374254+05:30" endTime="2026-12-10T12:14:26.0963573+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aea85910-2d79-40e4-ba86-57b989f17070" />
+    <UnitTestResult executionId="d43efe29-286c-4355-9a7e-6c8ec00bfd8a" testId="19a2e9ba-9369-ee05-9ce1-8aa08cb24a70" testName="QuotesApi.Tests.AuthEndpointTests.DeleteQuote_WithoutToken_Returns401WithBearerChallenge" computerName="DESKTOP-NQ14IO1" duration="00:00:01.2628083" startTime="2026-12-10T12:14:24.2801234+05:30" endTime="2026-12-10T12:14:25.5634112+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d43efe29-286c-4355-9a7e-6c8ec00bfd8a" />
+    <UnitTestResult executionId="3316d8ef-07cb-4d5a-880a-3b23bfe8718e" testId="739acac1-2c09-9f70-7d29-46c99dad11b6" testName="QuotesApi.Tests.CollectionTests.AddItem_WithDuplicateQuote_ShouldThrowException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002950" startTime="2026-12-10T12:14:19.7601536+05:30" endTime="2026-12-10T12:14:19.7602439+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3316d8ef-07cb-4d5a-880a-3b23bfe8718e" />
+    <UnitTestResult executionId="c911d6ed-eefd-4029-b466-2bfbb5cb5a47" testId="f63be2ae-e824-8fb0-ef09-ff92c51d1071" testName="QuotesApi.Tests.AuthEndpointTests.Login_WithUnknownEmail_Returns401" computerName="DESKTOP-NQ14IO1" duration="00:00:01.8318421" startTime="2026-12-10T12:14:32.9069286+05:30" endTime="2026-12-10T12:14:34.7370193+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c911d6ed-eefd-4029-b466-2bfbb5cb5a47" />
+    <UnitTestResult executionId="60c5a22e-100a-4baa-a59f-a5aa226ba28d" testId="9f2cbfa3-2aff-ecf6-64c6-96fb45ab33a7" testName="QuotesApi.Tests.AuthEndpointTests.Login_WithWrongPassword_Returns401" computerName="DESKTOP-NQ14IO1" duration="00:00:00.7402888" startTime="2026-12-10T12:14:30.8437969+05:30" endTime="2026-12-10T12:14:31.5963932+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="60c5a22e-100a-4baa-a59f-a5aa226ba28d" />
+    <UnitTestResult executionId="8af5e123-bb28-4b53-9387-74e8f6ed98ad" testId="91725c0c-1e26-a0cc-ac61-054d112f467f" testName="QuotesApi.Tests.CollectionTests.CreateCollection_WithWhitespaceName_ShouldThrowException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002560" startTime="2026-12-10T12:14:19.9154208+05:30" endTime="2026-12-10T12:14:19.9155316+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8af5e123-bb28-4b53-9387-74e8f6ed98ad" />
+    <UnitTestResult executionId="80fb8c2e-7805-48d6-a8ef-b88d39d970a5" testId="8fa43775-8f28-ec4b-f8c6-b9a9bad318c1" testName="QuotesApi.Tests.AuthEndpointTests.Login_WithValidCredentials_ReturnsTokens" computerName="DESKTOP-NQ14IO1" duration="00:00:00.6858741" startTime="2026-12-10T12:14:25.5647441+05:30" endTime="2026-12-10T12:14:26.2508298+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="80fb8c2e-7805-48d6-a8ef-b88d39d970a5" />
+    <UnitTestResult executionId="d613e482-a2dd-407d-ac11-979b2e02c1e1" testId="e7e45512-0c52-2ab1-51b2-c5d76ca1b6e7" testName="QuotesApi.Tests.AuthEndpointTests.CreateQuote_WithExpiredToken_Returns401WithInvalidTokenChallenge" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0260627" startTime="2026-12-10T12:14:24.2533834+05:30" endTime="2026-12-10T12:14:24.2786641+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d613e482-a2dd-407d-ac11-979b2e02c1e1" />
+    <UnitTestResult executionId="635aabff-4b32-4247-9156-1b0e337dc193" testId="ce611739-fa9b-a009-bb1c-5cc2c360d4ee" testName="QuotesApi.Tests.AuthEndpointTests.CreateQuote_WithWrongScope_Returns403" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0315630" startTime="2026-12-10T12:14:31.5996242+05:30" endTime="2026-12-10T12:14:31.6301131+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="635aabff-4b32-4247-9156-1b0e337dc193" />
+    <UnitTestResult executionId="18111e03-0663-40be-badf-241d2db1afc5" testId="d2245834-61a6-6106-9469-b428c082147c" testName="QuotesApi.Tests.CollectionTests.AddItem_ShouldUseProvidedTimestamp" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0006610" startTime="2026-12-10T12:14:19.8929973+05:30" endTime="2026-12-10T12:14:19.8930933+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="18111e03-0663-40be-badf-241d2db1afc5" />
+    <UnitTestResult executionId="4814c1f7-7f57-4ff5-b33b-a7d5146d4cc4" testId="170a56b8-11e6-7abd-4fd9-b3c5f1b928c9" testName="QuotesApi.Tests.CollectionTests.AddItem_WithNegativeQuoteId_ShouldThrowException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0002558" startTime="2026-12-10T12:14:19.9240967+05:30" endTime="2026-12-10T12:14:19.9242649+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4814c1f7-7f57-4ff5-b33b-a7d5146d4cc4" />
+    <UnitTestResult executionId="d96c4243-f160-4cd2-b76e-59c9a3060824" testId="d2df45f9-0fef-8043-732e-2be8632eab0d" testName="QuotesApi.Tests.CollectionTests.AddItem_WithFiftyQuotes_ShouldSucceed" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0003275" startTime="2026-12-10T12:14:19.7623397+05:30" endTime="2026-12-10T12:14:19.7624308+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d96c4243-f160-4cd2-b76e-59c9a3060824" />
+    <UnitTestResult executionId="d15c75b0-71ec-4d43-ac87-aa4841ead592" testId="b7b30f3a-c54f-bec4-a4ef-d6c1358eb860" testName="QuotesApi.Tests.CollectionTests.AddItem_WithZeroQuoteId_ShouldThrowException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0003019" startTime="2026-12-10T12:14:19.7634190+05:30" endTime="2026-12-10T12:14:19.7635269+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d15c75b0-71ec-4d43-ac87-aa4841ead592" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.AddItem_WithNegativeQuoteId_ShouldThrowException" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="170a56b8-11e6-7abd-4fd9-b3c5f1b928c9">
+      <Execution id="4814c1f7-7f57-4ff5-b33b-a7d5146d4cc4" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="AddItem_WithNegativeQuoteId_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.Refresh_WhenOldTokenIsReused_RevokesTokenFamily" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="2ab24e26-7b53-730c-2acd-7d9923a66253">
+      <Execution id="f167cb77-a50c-4d2f-9c40-5cb7c463d3b1" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="Refresh_WhenOldTokenIsReused_RevokesTokenFamily" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.CreateCollection_WithZeroOwnerId_ShouldThrowException" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="a7dbc557-a38e-8f33-a04d-1e3a8d95c19b">
+      <Execution id="d44d73e2-fe0f-401f-bd79-1d61eb88027b" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="CreateCollection_WithZeroOwnerId_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.CreateQuote_WithoutToken_Returns401WithBearerChallenge" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="0bdd7c3c-5620-254f-1b52-edd4a4e434cf">
+      <Execution id="fe041d31-1662-464c-b7f0-f3605d4eadf3" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="CreateQuote_WithoutToken_Returns401WithBearerChallenge" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.Login_WithWrongPassword_Returns401" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="9f2cbfa3-2aff-ecf6-64c6-96fb45ab33a7">
+      <Execution id="60c5a22e-100a-4baa-a59f-a5aa226ba28d" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="Login_WithWrongPassword_Returns401" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.GetQuotes_WithoutToken_Returns200" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="2bc6d9cf-2fcd-accc-2be4-bb56b96d0c26">
+      <Execution id="007f794f-51fe-4489-b172-263a7d9f2688" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="GetQuotes_WithoutToken_Returns200" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.DeleteQuote_WithoutToken_Returns401WithBearerChallenge" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="19a2e9ba-9369-ee05-9ce1-8aa08cb24a70">
+      <Execution id="d43efe29-286c-4355-9a7e-6c8ec00bfd8a" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="DeleteQuote_WithoutToken_Returns401WithBearerChallenge" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.RemoveItem_ShouldPreserveOtherQuotes" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="64f9e6ac-7b7b-cf11-9b66-c30ad4ea95f9">
+      <Execution id="3d98fb82-2b31-487f-a8ef-5fc174cf0b7e" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="RemoveItem_ShouldPreserveOtherQuotes" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.Login_WithValidCredentials_ReturnsTokens" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="8fa43775-8f28-ec4b-f8c6-b9a9bad318c1">
+      <Execution id="80fb8c2e-7805-48d6-a8ef-b88d39d970a5" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="Login_WithValidCredentials_ReturnsTokens" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.Login_StoresHashedRefreshTokenInDatabase" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="303a5e9e-7107-0f27-472d-15822dfe1c69">
+      <Execution id="c561201c-441b-4314-9633-4057b8220089" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="Login_StoresHashedRefreshTokenInDatabase" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.CreateQuote_WithExpiredToken_Returns401WithInvalidTokenChallenge" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="e7e45512-0c52-2ab1-51b2-c5d76ca1b6e7">
+      <Execution id="d613e482-a2dd-407d-ac11-979b2e02c1e1" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="CreateQuote_WithExpiredToken_Returns401WithInvalidTokenChallenge" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.Refresh_WithValidToken_RotatesRefreshToken" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="042da299-1435-df82-eaff-aeae5e497d3c">
+      <Execution id="636afa8a-e7a5-4a02-8bdb-a636c7a6f3c7" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="Refresh_WithValidToken_RotatesRefreshToken" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.AddItem_ShouldUseProvidedTimestamp" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="d2245834-61a6-6106-9469-b428c082147c">
+      <Execution id="18111e03-0663-40be-badf-241d2db1afc5" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="AddItem_ShouldUseProvidedTimestamp" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.DeleteQuote_WithExpiredToken_Returns401" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="fae667e1-dc2a-0eed-be39-84add9e55429">
+      <Execution id="77fe1e68-77d4-4c85-a2a9-68eb75ee44dd" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="DeleteQuote_WithExpiredToken_Returns401" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.CreateCollection_WithTwoCharacterName_ShouldThrowException" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="010a9525-3a4b-6397-0dbe-46b02e2e8496">
+      <Execution id="2f5e0fd1-ea70-44e0-8684-03ab9f1df8af" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="CreateCollection_WithTwoCharacterName_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.CreateQuote_WithValidToken_Returns201" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="0737673d-ee3a-77ca-2898-52ea4847a703">
+      <Execution id="b8d462e0-e9f2-418a-8b91-450eac26b623" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="CreateQuote_WithValidToken_Returns201" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.AddItem_AfterLimitExceeded_ShouldKeepCountAtFifty" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="687d73c3-d056-94dd-3848-a61baa724184">
+      <Execution id="f2f3d9e0-7de8-4e2e-a327-5573cd6f1f5d" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="AddItem_AfterLimitExceeded_ShouldKeepCountAtFifty" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CancellationEndpointTests.AddItem_WhenLookupIsCancelled_CancelsGetByIdOperation" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="e00f6af4-d76c-4696-e136-fa98742e11ad">
+      <Execution id="c5b449cd-2674-43ba-bd0a-42e0d0c1117e" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CancellationEndpointTests" name="AddItem_WhenLookupIsCancelled_CancelsGetByIdOperation" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.UpdateQuote_WithoutToken_Returns401WithBearerChallenge" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="371328f6-ff38-bb01-8291-641aece5372e">
+      <Execution id="3de02b00-6206-4a10-a24a-2478041e23e7" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="UpdateQuote_WithoutToken_Returns401WithBearerChallenge" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CancellationEndpointTests.DeleteItem_WhenUpdateIsCancelled_CancelsUpdateOperation" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="da6be198-c6db-1167-af8a-02df9cabdc12">
+      <Execution id="dc5f6f65-5055-4b35-9ed6-2f1f964bfc19" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CancellationEndpointTests" name="DeleteItem_WhenUpdateIsCancelled_CancelsUpdateOperation" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.QuoteEndpointTests.UpdateQuote_ChangesAuthorButNeverText" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="e3cf7096-26fa-e6f7-c867-9858693bf933">
+      <Execution id="aea85910-2d79-40e4-ba86-57b989f17070" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.QuoteEndpointTests" name="UpdateQuote_ChangesAuthorButNeverText" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.CreateCollection_WithNegativeOwnerId_ShouldThrowException" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="3d2c62e1-1fd5-d28b-5f75-268d9cd5bcfa">
+      <Execution id="781d590f-587d-4cef-8fa7-262c455632dc" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="CreateCollection_WithNegativeOwnerId_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.CreateCollection_WithSpaces_ShouldTrimName" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="662e40f7-33da-3f9f-7a00-478e1bf94223">
+      <Execution id="b3d13141-28c7-4e41-8408-0b241e0c771e" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="CreateCollection_WithSpaces_ShouldTrimName" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.QuoteEndpointTests.UpdateQuote_WithInvalidAuthor_Returns400" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="0ba4286a-73ab-a933-85eb-1538e0d99807">
+      <Execution id="cc3a1e9d-32ae-4d3c-9c22-6b094856864e" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.QuoteEndpointTests" name="UpdateQuote_WithInvalidAuthor_Returns400" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionEndpointTests.AddDuplicateQuote_ShouldReturn400ProblemDetails" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="8e2c9510-4d34-90f9-c1fe-b66673755f16">
+      <Execution id="cd16651c-c79d-4edd-a5f3-0cb7dcd81d29" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionEndpointTests" name="AddDuplicateQuote_ShouldReturn400ProblemDetails" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.CreateCollection_WithWhitespaceName_ShouldThrowException" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="91725c0c-1e26-a0cc-ac61-054d112f467f">
+      <Execution id="8af5e123-bb28-4b53-9387-74e8f6ed98ad" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="CreateCollection_WithWhitespaceName_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.QuoteEndpointTests.ModifyingTextOfSavedQuote_ThroughEfCore_Throws" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="25aad9a2-2fac-1ab7-a9b0-53323d9a27c9">
+      <Execution id="80e6c692-576e-4c86-be43-c6954db276b9" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.QuoteEndpointTests" name="ModifyingTextOfSavedQuote_ThroughEfCore_Throws" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.AddItem_WithFiftyQuotes_ShouldSucceed" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="d2df45f9-0fef-8043-732e-2be8632eab0d">
+      <Execution id="d96c4243-f160-4cd2-b76e-59c9a3060824" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="AddItem_WithFiftyQuotes_ShouldSucceed" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.QuoteEndpointTests.CreateQuote_WithAuthorLongerThan200Characters_Returns400" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="8dfa8aad-328a-1692-a712-faff8281b8c2">
+      <Execution id="98620469-2d81-4195-aa99-c627d433e3aa" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.QuoteEndpointTests" name="CreateQuote_WithAuthorLongerThan200Characters_Returns400" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.RemoveItem_WithExistingQuote_ShouldRemoveItem" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="c9712afa-7b9c-c8ec-ee08-79d9340d3ed2">
+      <Execution id="3397908f-2e2f-426a-ae2d-e6118d986bc9" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="RemoveItem_WithExistingQuote_ShouldRemoveItem" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.RemoveItem_WithMissingQuote_ShouldThrowException" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="0a80d5d6-b350-9b11-5ad0-3f26b9d84409">
+      <Execution id="36717aeb-b384-40bf-830a-39671e174a1d" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="RemoveItem_WithMissingQuote_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.CreateCollection_WithNullName_ShouldThrowException" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="720d5bed-b9e4-df3c-ebd4-b616b4e1284a">
+      <Execution id="32dd76a5-8187-439f-a63a-3ebb8de93dd4" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="CreateCollection_WithNullName_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.AddItem_WithDuplicateQuote_ShouldThrowException" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="739acac1-2c09-9f70-7d29-46c99dad11b6">
+      <Execution id="3316d8ef-07cb-4d5a-880a-3b23bfe8718e" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="AddItem_WithDuplicateQuote_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.AddItem_AfterRemovingQuote_ShouldAllowSameQuoteAgain" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="2a3e39a6-d451-a5ea-b259-f484742fd3dd">
+      <Execution id="42bb92bb-1248-4495-a097-6f7564e2c2bc" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="AddItem_AfterRemovingQuote_ShouldAllowSameQuoteAgain" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.CreateCollection_WithValidDetails_ShouldSucceed" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="5b7b18bb-afb9-a0fb-ee1f-d105b18d9e3e">
+      <Execution id="53d588e2-f66f-441c-8c42-be61ac7680ef" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="CreateCollection_WithValidDetails_ShouldSucceed" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.QuoteEndpointTests.DeleteQuote_SoftDeletesAndHidesQuoteFromAllEndpoints" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="9b791e2e-aa1a-a110-4d20-f349f06abd99">
+      <Execution id="8a080b73-0ff2-4d3d-9352-f421a269f5f2" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.QuoteEndpointTests" name="DeleteQuote_SoftDeletesAndHidesQuoteFromAllEndpoints" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.QuoteEndpointTests.Repository_IgnoresSoftDeletedQuotes" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="101ace3b-34db-3937-52f6-aac8ce1cbebd">
+      <Execution id="ba8f2b4d-19d9-455d-a028-74c52440aa38" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.QuoteEndpointTests" name="Repository_IgnoresSoftDeletedQuotes" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.AddItem_WithZeroQuoteId_ShouldThrowException" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="b7b30f3a-c54f-bec4-a4ef-d6c1358eb860">
+      <Execution id="d15c75b0-71ec-4d43-ac87-aa4841ead592" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="AddItem_WithZeroQuoteId_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.CreateCollection_WithThreeCharacterName_ShouldSucceed" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="69e844ae-e58d-c391-d2d3-0f0f7e662ce4">
+      <Execution id="228f0272-8231-4095-ae4e-9e91274e6b70" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="CreateCollection_WithThreeCharacterName_ShouldSucceed" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.SeededUser_PasswordIsStoredAsBCryptHash" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="3cbe9994-a7b8-4551-5ecd-92f77786f619">
+      <Execution id="3513002b-0dee-4f98-83c6-8d481c858a36" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="SeededUser_PasswordIsStoredAsBCryptHash" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.AddItem_WithFiftyFirstQuote_ShouldThrowException" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="5074d957-d674-e6be-4414-29fb2d6901f0">
+      <Execution id="de925d3e-e96c-43d8-9999-f6dc704ce27c" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="AddItem_WithFiftyFirstQuote_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.RemoveItem_ShouldDecreaseCollectionCount" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="eb494a95-0f54-a845-0136-52f0dceedef6">
+      <Execution id="1551fbb3-8518-4d9c-9bcc-795318cfe581" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="RemoveItem_ShouldDecreaseCollectionCount" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.AddItem_WithValidQuoteId_ShouldAddItem" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="f06d2b11-e128-b815-5051-544ad7f6563b">
+      <Execution id="bb357e1e-5290-485f-a2e0-af187c299e9e" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="AddItem_WithValidQuoteId_ShouldAddItem" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.QuoteEndpointTests.CreateQuote_WithWhitespaceAuthor_Returns400" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="444d0423-1621-cc86-a361-e6cb291a9171">
+      <Execution id="ce050778-6e97-45b6-a752-bdf2606d1384" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.QuoteEndpointTests" name="CreateQuote_WithWhitespaceAuthor_Returns400" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.QuoteEndpointTests.CreateQuote_WithTextLongerThan1000Characters_Returns400" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="b026cb57-53e9-4691-954a-cb163e73aff1">
+      <Execution id="1703c100-0543-43e3-b245-71d2c2e93288" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.QuoteEndpointTests" name="CreateQuote_WithTextLongerThan1000Characters_Returns400" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.DeleteQuote_WithValidToken_Returns204" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="4be1fc33-2a11-90b4-1d61-bbb79cd2ff39">
+      <Execution id="d08a56ec-e3c9-4160-bd6f-8a2c18840c5b" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="DeleteQuote_WithValidToken_Returns204" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.CreateQuote_WithWrongScope_Returns403" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="ce611739-fa9b-a009-bb1c-5cc2c360d4ee">
+      <Execution id="635aabff-4b32-4247-9156-1b0e337dc193" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="CreateQuote_WithWrongScope_Returns403" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.AddItem_WithMultipleUniqueQuotes_ShouldSucceed" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="bbc8e1d2-aceb-e120-58a0-12f88ffb8444">
+      <Execution id="2791dccb-c83c-4e35-9c65-86ac76a41a19" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="AddItem_WithMultipleUniqueQuotes_ShouldSucceed" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.CreateCollection_WithEmptyName_ShouldThrowException" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="0f317088-7997-f19c-2d89-24525233e2d6">
+      <Execution id="23280c0d-84e5-4fcc-b425-37e21497bb61" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="CreateCollection_WithEmptyName_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionEndpointTests.AddItem_ShouldUseFakeClockTimestamp" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="ba5922a5-fc96-0124-036d-d66240f45517">
+      <Execution id="385139a5-b6c4-42c3-ac85-eec249fc8877" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionEndpointTests" name="AddItem_ShouldUseFakeClockTimestamp" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.CreateCollection_WithEightyCharacterName_ShouldSucceed" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="1805c52d-9c1e-bc42-8983-7d848e4e3e5b">
+      <Execution id="1cd31fc4-b009-41ee-bedb-f8f15f73633c" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="CreateCollection_WithEightyCharacterName_ShouldSucceed" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionEndpointTests.AddItem_WhenRequestIsCancelled_CancelsRepositoryOperation" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="49706b45-351b-2d4a-7f07-2731e1bbb2d2">
+      <Execution id="e7963944-95c3-44f4-a13f-aefdd82fda75" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionEndpointTests" name="AddItem_WhenRequestIsCancelled_CancelsRepositoryOperation" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.AuthEndpointTests.Login_WithUnknownEmail_Returns401" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="f63be2ae-e824-8fb0-ef09-ff92c51d1071">
+      <Execution id="c911d6ed-eefd-4029-b466-2bfbb5cb5a47" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.AuthEndpointTests" name="Login_WithUnknownEmail_Returns401" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CancellationEndpointTests.DeleteItem_WhenLookupIsCancelled_CancelsGetByIdOperation" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="a01121cf-1bdb-3152-9d47-65bc380830ad">
+      <Execution id="1cab593e-ef01-4fcb-a1df-97bf8baa6787" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CancellationEndpointTests" name="DeleteItem_WhenLookupIsCancelled_CancelsGetByIdOperation" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CancellationEndpointTests.CreateCollection_WhenCancelled_CancelsAddOperation" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="1b6b6e40-d486-8074-39ee-d70248c3bace">
+      <Execution id="d5dd96fb-0d16-4096-8a02-eef2a41e8b72" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CancellationEndpointTests" name="CreateCollection_WhenCancelled_CancelsAddOperation" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.QuoteEndpointTests.CreateQuote_WithValidData_Returns201AndCanBeReadBack" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="579798cf-3eff-06f0-17a1-6768f3540f34">
+      <Execution id="02250fd0-fc83-4442-b141-ff440af79430" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.QuoteEndpointTests" name="CreateQuote_WithValidData_Returns201AndCanBeReadBack" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CancellationEndpointTests.AddItem_WhenUpdateIsCancelled_CancelsUpdateOperation" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="1118efc3-cbea-7f90-d962-ec6ffdcac33f">
+      <Execution id="48513122-34f5-4a6d-89fd-e640111824a4" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CancellationEndpointTests" name="AddItem_WhenUpdateIsCancelled_CancelsUpdateOperation" />
+    </UnitTest>
+    <UnitTest name="QuotesApi.Tests.CollectionTests.CreateCollection_WithEightyOneCharacterName_ShouldThrowException" storage="c:\users\hp\desktop\thinkschool\day2-jwt-auth\quotesapi.tests\bin\release\net10.0\quotesapi.tests.dll" id="90a25839-4afb-e25b-8c18-738ecc391ebb">
+      <Execution id="f439c683-1b12-4d59-a614-7b7fe745cb9a" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi.Tests\bin\Release\net10.0\QuotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QuotesApi.Tests.CollectionTests" name="CreateCollection_WithEightyOneCharacterName_ShouldThrowException" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a01121cf-1bdb-3152-9d47-65bc380830ad" executionId="1cab593e-ef01-4fcb-a1df-97bf8baa6787" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="662e40f7-33da-3f9f-7a00-478e1bf94223" executionId="b3d13141-28c7-4e41-8408-0b241e0c771e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="da6be198-c6db-1167-af8a-02df9cabdc12" executionId="dc5f6f65-5055-4b35-9ed6-2f1f964bfc19" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="64f9e6ac-7b7b-cf11-9b66-c30ad4ea95f9" executionId="3d98fb82-2b31-487f-a8ef-5fc174cf0b7e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c9712afa-7b9c-c8ec-ee08-79d9340d3ed2" executionId="3397908f-2e2f-426a-ae2d-e6118d986bc9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b026cb57-53e9-4691-954a-cb163e73aff1" executionId="1703c100-0543-43e3-b245-71d2c2e93288" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b7b18bb-afb9-a0fb-ee1f-d105b18d9e3e" executionId="53d588e2-f66f-441c-8c42-be61ac7680ef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="101ace3b-34db-3937-52f6-aac8ce1cbebd" executionId="ba8f2b4d-19d9-455d-a028-74c52440aa38" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0737673d-ee3a-77ca-2898-52ea4847a703" executionId="b8d462e0-e9f2-418a-8b91-450eac26b623" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba5922a5-fc96-0124-036d-d66240f45517" executionId="385139a5-b6c4-42c3-ac85-eec249fc8877" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="687d73c3-d056-94dd-3848-a61baa724184" executionId="f2f3d9e0-7de8-4e2e-a327-5573cd6f1f5d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="444d0423-1621-cc86-a361-e6cb291a9171" executionId="ce050778-6e97-45b6-a752-bdf2606d1384" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="042da299-1435-df82-eaff-aeae5e497d3c" executionId="636afa8a-e7a5-4a02-8bdb-a636c7a6f3c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="49706b45-351b-2d4a-7f07-2731e1bbb2d2" executionId="e7963944-95c3-44f4-a13f-aefdd82fda75" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9b791e2e-aa1a-a110-4d20-f349f06abd99" executionId="8a080b73-0ff2-4d3d-9352-f421a269f5f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1118efc3-cbea-7f90-d962-ec6ffdcac33f" executionId="48513122-34f5-4a6d-89fd-e640111824a4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1805c52d-9c1e-bc42-8983-7d848e4e3e5b" executionId="1cd31fc4-b009-41ee-bedb-f8f15f73633c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e00f6af4-d76c-4696-e136-fa98742e11ad" executionId="c5b449cd-2674-43ba-bd0a-42e0d0c1117e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f06d2b11-e128-b815-5051-544ad7f6563b" executionId="bb357e1e-5290-485f-a2e0-af187c299e9e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="69e844ae-e58d-c391-d2d3-0f0f7e662ce4" executionId="228f0272-8231-4095-ae4e-9e91274e6b70" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a7dbc557-a38e-8f33-a04d-1e3a8d95c19b" executionId="d44d73e2-fe0f-401f-bd79-1d61eb88027b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="720d5bed-b9e4-df3c-ebd4-b616b4e1284a" executionId="32dd76a5-8187-439f-a63a-3ebb8de93dd4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="90a25839-4afb-e25b-8c18-738ecc391ebb" executionId="f439c683-1b12-4d59-a614-7b7fe745cb9a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3d2c62e1-1fd5-d28b-5f75-268d9cd5bcfa" executionId="781d590f-587d-4cef-8fa7-262c455632dc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b6b6e40-d486-8074-39ee-d70248c3bace" executionId="d5dd96fb-0d16-4096-8a02-eef2a41e8b72" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="010a9525-3a4b-6397-0dbe-46b02e2e8496" executionId="2f5e0fd1-ea70-44e0-8684-03ab9f1df8af" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eb494a95-0f54-a845-0136-52f0dceedef6" executionId="1551fbb3-8518-4d9c-9bcc-795318cfe581" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8dfa8aad-328a-1692-a712-faff8281b8c2" executionId="98620469-2d81-4195-aa99-c627d433e3aa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5074d957-d674-e6be-4414-29fb2d6901f0" executionId="de925d3e-e96c-43d8-9999-f6dc704ce27c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ba4286a-73ab-a933-85eb-1538e0d99807" executionId="cc3a1e9d-32ae-4d3c-9c22-6b094856864e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="579798cf-3eff-06f0-17a1-6768f3540f34" executionId="02250fd0-fc83-4442-b141-ff440af79430" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fae667e1-dc2a-0eed-be39-84add9e55429" executionId="77fe1e68-77d4-4c85-a2a9-68eb75ee44dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2bc6d9cf-2fcd-accc-2be4-bb56b96d0c26" executionId="007f794f-51fe-4489-b172-263a7d9f2688" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="25aad9a2-2fac-1ab7-a9b0-53323d9a27c9" executionId="80e6c692-576e-4c86-be43-c6954db276b9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="371328f6-ff38-bb01-8291-641aece5372e" executionId="3de02b00-6206-4a10-a24a-2478041e23e7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="303a5e9e-7107-0f27-472d-15822dfe1c69" executionId="c561201c-441b-4314-9633-4057b8220089" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2ab24e26-7b53-730c-2acd-7d9923a66253" executionId="f167cb77-a50c-4d2f-9c40-5cb7c463d3b1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bbc8e1d2-aceb-e120-58a0-12f88ffb8444" executionId="2791dccb-c83c-4e35-9c65-86ac76a41a19" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4be1fc33-2a11-90b4-1d61-bbb79cd2ff39" executionId="d08a56ec-e3c9-4160-bd6f-8a2c18840c5b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3cbe9994-a7b8-4551-5ecd-92f77786f619" executionId="3513002b-0dee-4f98-83c6-8d481c858a36" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0a80d5d6-b350-9b11-5ad0-3f26b9d84409" executionId="36717aeb-b384-40bf-830a-39671e174a1d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2a3e39a6-d451-a5ea-b259-f484742fd3dd" executionId="42bb92bb-1248-4495-a097-6f7564e2c2bc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0f317088-7997-f19c-2d89-24525233e2d6" executionId="23280c0d-84e5-4fcc-b425-37e21497bb61" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0bdd7c3c-5620-254f-1b52-edd4a4e434cf" executionId="fe041d31-1662-464c-b7f0-f3605d4eadf3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8e2c9510-4d34-90f9-c1fe-b66673755f16" executionId="cd16651c-c79d-4edd-a5f3-0cb7dcd81d29" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e3cf7096-26fa-e6f7-c867-9858693bf933" executionId="aea85910-2d79-40e4-ba86-57b989f17070" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19a2e9ba-9369-ee05-9ce1-8aa08cb24a70" executionId="d43efe29-286c-4355-9a7e-6c8ec00bfd8a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="739acac1-2c09-9f70-7d29-46c99dad11b6" executionId="3316d8ef-07cb-4d5a-880a-3b23bfe8718e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f63be2ae-e824-8fb0-ef09-ff92c51d1071" executionId="c911d6ed-eefd-4029-b466-2bfbb5cb5a47" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f2cbfa3-2aff-ecf6-64c6-96fb45ab33a7" executionId="60c5a22e-100a-4baa-a59f-a5aa226ba28d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="91725c0c-1e26-a0cc-ac61-054d112f467f" executionId="8af5e123-bb28-4b53-9387-74e8f6ed98ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8fa43775-8f28-ec4b-f8c6-b9a9bad318c1" executionId="80fb8c2e-7805-48d6-a8ef-b88d39d970a5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e7e45512-0c52-2ab1-51b2-c5d76ca1b6e7" executionId="d613e482-a2dd-407d-ac11-979b2e02c1e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ce611739-fa9b-a009-bb1c-5cc2c360d4ee" executionId="635aabff-4b32-4247-9156-1b0e337dc193" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d2245834-61a6-6106-9469-b428c082147c" executionId="18111e03-0663-40be-badf-241d2db1afc5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="170a56b8-11e6-7abd-4fd9-b3c5f1b928c9" executionId="4814c1f7-7f57-4ff5-b33b-a7d5146d4cc4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d2df45f9-0fef-8043-732e-2be8632eab0d" executionId="d96c4243-f160-4cd2-b76e-59c9a3060824" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b7b30f3a-c54f-bec4-a4ef-d6c1358eb860" executionId="d15c75b0-71ec-4d43-ac87-aa4841ead592" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="58" executed="58" passed="58" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.01] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.64]   Discovering: QuotesApi.Tests&#xD;
+[xUnit.net 00:00:00.87]   Discovered:  QuotesApi.Tests&#xD;
+[xUnit.net 00:00:01.02]   Starting:    QuotesApi.Tests&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (21ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:21.6021151+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (157ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:21.6021019+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (306ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:21.6020953+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (472ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:21.6021201+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (5ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (5ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (5ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (5ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (169ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:24.0002364+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:24.0073062+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (317ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (335ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@tokenHash='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "r"."Id", "r"."ExpiresAt", "r"."FamilyId", "r"."ReplacedByToken", "r"."RevokedAt", "r"."Token", "r"."UserId"&#xD;
+      FROM "RefreshTokens" AS "r"&#xD;
+      WHERE "r"."Token" = @tokenHash&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@oldToken_UserId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Id" = @oldToken_UserId&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p='?' (DbType = DateTime), @p0='?' (Size = 64), @oldToken_Id='?' (DbType = Int32), @now='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']&#xD;
+      UPDATE "RefreshTokens" AS "r"&#xD;
+      SET "RevokedAt" = @p,&#xD;
+          "ReplacedByToken" = @p0&#xD;
+      WHERE "r"."Id" = @oldToken_Id AND "r"."RevokedAt" IS NULL AND "r"."ExpiresAt" &gt; @now&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@tokenHash='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "r"."Id", "r"."ExpiresAt", "r"."FamilyId", "r"."ReplacedByToken", "r"."RevokedAt", "r"."Token", "r"."UserId"&#xD;
+      FROM "RefreshTokens" AS "r"&#xD;
+      WHERE "r"."Token" = @tokenHash&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p='?' (DbType = DateTime), @oldToken_FamilyId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']&#xD;
+      UPDATE "RefreshTokens" AS "r"&#xD;
+      SET "RevokedAt" = @p&#xD;
+      WHERE "r"."FamilyId" = @oldToken_FamilyId AND "r"."RevokedAt" IS NULL&#xD;
+warn: RefreshTokenSecurity[0]&#xD;
+      SECURITY EVENT: Refresh token reuse detected. UserId: 1, FamilyId: 2597deff-b314-4aa4-a9ca-d2a3c79a5616&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@tokenHash='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "r"."Id", "r"."ExpiresAt", "r"."FamilyId", "r"."ReplacedByToken", "r"."RevokedAt", "r"."Token", "r"."UserId"&#xD;
+      FROM "RefreshTokens" AS "r"&#xD;
+      WHERE "r"."Token" = @tokenHash&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (152ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (312ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:25.1843164+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 6), @p1='?' (DbType = Boolean), @p2='?' (Size = 56)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 61 by Seneca&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (343ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:25.0179421+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (305ms) [Parameters=[@p0='?' (Size = 6), @p1='?' (DbType = Boolean), @p2='?' (Size = 56)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 62 by Seneca&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 10), @p1='?' (DbType = Boolean), @p2='?' (Size = 13)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 63 by Old Author&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (Size = 10)], CommandType='Text', CommandTimeout='30']&#xD;
+      UPDATE "Quotes" SET "Author" = @p0&#xD;
+      WHERE "Id" = @p1&#xD;
+      RETURNING 1;&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Updated quote 63&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:26.1283758+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Collections" ("Name", "OwnerId")&#xD;
+      VALUES (@p0, @p1)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.CollectionRepository[0]&#xD;
+      Created collection 11&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (4ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "c1"."Id", "c1"."Name", "c1"."OwnerId", "c0"."CollectionId", "c0"."QuoteId", "c0"."AddedAt"&#xD;
+      FROM (&#xD;
+          SELECT "c"."Id", "c"."Name", "c"."OwnerId"&#xD;
+          FROM "Collections" AS "c"&#xD;
+          WHERE "c"."Id" = @id&#xD;
+          LIMIT 1&#xD;
+      ) AS "c1"&#xD;
+      LEFT JOIN "CollectionItems" AS "c0" ON "c1"."Id" = "c0"."CollectionId"&#xD;
+      ORDER BY "c1"."Id", "c0"."CollectionId"&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "CollectionItems" ("CollectionId", "QuoteId", "AddedAt")&#xD;
+      VALUES (@p0, @p1, @p2);&#xD;
+info: QuotesApi.Repositories.CollectionRepository[0]&#xD;
+      Updated collection 11&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-10 06:44:26.9788929+00:00');&#xD;
+      SELECT changes();&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (&#xD;
+          "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,&#xD;
+          "ProductVersion" TEXT NOT NULL&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "MigrationId", "ProductVersion"&#xD;
+      FROM "__EFMigrationsHistory"&#xD;
+      ORDER BY "MigrationId";&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      DELETE FROM "__EFMigrationsLock";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM "Users" AS "u"&#xD;
+          WHERE "u"."Email" = @normalizedEmail)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 6), @p1='?' (DbType = Boolean), @p2='?' (Size = 56)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 64 by Seneca&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Collections" ("Name", "OwnerId")&#xD;
+      VALUES (@p0, @p1)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.CollectionRepository[0]&#xD;
+      Created collection 12&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "c1"."Id", "c1"."Name", "c1"."OwnerId", "c0"."CollectionId", "c0"."QuoteId", "c0"."AddedAt"&#xD;
+      FROM (&#xD;
+          SELECT "c"."Id", "c"."Name", "c"."OwnerId"&#xD;
+          FROM "Collections" AS "c"&#xD;
+          WHERE "c"."Id" = @id&#xD;
+          LIMIT 1&#xD;
+      ) AS "c1"&#xD;
+      LEFT JOIN "CollectionItems" AS "c0" ON "c1"."Id" = "c0"."CollectionId"&#xD;
+      ORDER BY "c1"."Id", "c0"."CollectionId"&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "CollectionItems" ("CollectionId", "QuoteId", "AddedAt")&#xD;
+      VALUES (@p0, @p1, @p2);&#xD;
+info: QuotesApi.Repositories.CollectionRepository[0]&#xD;
+      Updated collection 12&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "c1"."Id", "c1"."Name", "c1"."OwnerId", "c0"."CollectionId", "c0"."QuoteId", "c0"."AddedAt"&#xD;
+      FROM (&#xD;
+          SELECT "c"."Id", "c"."Name", "c"."OwnerId"&#xD;
+          FROM "Collections" AS "c"&#xD;
+          WHERE "c"."Id" = @id&#xD;
+          LIMIT 1&#xD;
+      ) AS "c1"&#xD;
+      LEFT JOIN "CollectionItems" AS "c0" ON "c1"."Id" = "c0"."CollectionId"&#xD;
+      ORDER BY "c1"."Id", "c0"."CollectionId"&#xD;
+warn: QuotesApi.Middleware.ApiExceptionHandler[0]&#xD;
+      Invalid request for /api/collections/12/items&#xD;
+      System.InvalidOperationException: Quote already exists in the collection.&#xD;
+         at QuotesApi.Models.Collection.AddItem(Int32 quoteId, DateTime addedAt) in C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi\Models\Collection.cs:line 52&#xD;
+         at QuotesApi.Endpoints.CollectionEndpointExtensions.&lt;&gt;c.&lt;&lt;MapCollectionEndpoints&gt;b__0_1&gt;d.MoveNext() in C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi\Endpoints\CollectionEndpointExtensions.cs:line 67&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.&lt;TaskOfTToValueTaskOfObject&gt;g__ExecuteAwaited|92_0[T](Task`1 task)&#xD;
+         at Microsoft.AspNetCore.Http.Validation.ValidationEndpointFilterFactory.&lt;&gt;c__DisplayClass1_0.&lt;&lt;Create&gt;b__0&gt;d.MoveNext()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.&lt;ExecuteValueTaskOfObject&gt;g__ExecuteAwaited|130_0(ValueTask`1 valueTask, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)&#xD;
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.&lt;&gt;c__DisplayClass102_2.&lt;&lt;HandleRequestBodyAndCompileRequestDelegateForJson&gt;b__2&gt;d.MoveNext()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+         at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+         at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)&#xD;
+         at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.&lt;Invoke&gt;g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 6), @p1='?' (DbType = Boolean), @p2='?' (Size = 56)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 65 by Seneca&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (DbType = Boolean), @p2='?' (Size = 32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 66 by Maya Angelou&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Boolean)], CommandType='Text', CommandTimeout='30']&#xD;
+      UPDATE "Quotes" SET "IsDeleted" = @p0&#xD;
+      WHERE "Id" = @p1&#xD;
+      RETURNING 1;&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Soft-deleted quote 66&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*)&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted")&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted")&#xD;
+      ORDER BY "q"."Id"&#xD;
+      LIMIT @p0 OFFSET @p&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE "q"."Id" = @id&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@tokenHash='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "r"."Id", "r"."ExpiresAt", "r"."FamilyId", "r"."ReplacedByToken", "r"."RevokedAt", "r"."Token", "r"."UserId"&#xD;
+      FROM "RefreshTokens" AS "r"&#xD;
+      WHERE "r"."Token" = @tokenHash&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@oldToken_UserId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Id" = @oldToken_UserId&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p='?' (DbType = DateTime), @p0='?' (Size = 64), @oldToken_Id='?' (DbType = Int32), @now='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']&#xD;
+      UPDATE "RefreshTokens" AS "r"&#xD;
+      SET "RevokedAt" = @p,&#xD;
+          "ReplacedByToken" = @p0&#xD;
+      WHERE "r"."Id" = @oldToken_Id AND "r"."RevokedAt" IS NULL AND "r"."ExpiresAt" &gt; @now&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (DbType = Boolean), @p2='?' (Size = 32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 67 by Maya Angelou&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Boolean)], CommandType='Text', CommandTimeout='30']&#xD;
+      UPDATE "Quotes" SET "IsDeleted" = @p0&#xD;
+      WHERE "Id" = @p1&#xD;
+      RETURNING 1;&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Soft-deleted quote 67&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@HashRefreshToken='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "r"."Id", "r"."ExpiresAt", "r"."FamilyId", "r"."ReplacedByToken", "r"."RevokedAt", "r"."Token", "r"."UserId"&#xD;
+      FROM "RefreshTokens" AS "r"&#xD;
+      WHERE "r"."Token" = @HashRefreshToken&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (DbType = Boolean), @p2='?' (Size = 32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 68 by Maya Angelou&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 6), @p1='?' (DbType = Boolean), @p2='?' (Size = 56)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 69 by Seneca&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*)&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted")&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted")&#xD;
+      ORDER BY "q"."Id"&#xD;
+      LIMIT @p0 OFFSET @p&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 6), @p1='?' (DbType = Boolean), @p2='?' (Size = 13)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 70 by Author&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 2&#xD;
+fail: Microsoft.EntityFrameworkCore.Update[10000]&#xD;
+      An exception occurred in the database while saving changes for context type 'QuotesApi.Data.ApplicationDbContext'.&#xD;
+      System.InvalidOperationException: The property 'Quote.Text' is defined as read-only after it has been saved, but its value has been modified or marked as modified.&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+      System.InvalidOperationException: The property 'Quote.Text' is defined as read-only after it has been saved, but its value has been modified or marked as modified.&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 6), @p1='?' (DbType = Boolean), @p2='?' (Size = 56)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 71 by Seneca&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = 'tester@example.com'&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 6), @p1='?' (DbType = Boolean), @p2='?' (Size = 56)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")&#xD;
+      VALUES (@p0, @p1, @p2)&#xD;
+      RETURNING "Id";&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Created quote 72 by Seneca&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 18)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "u"."Id", "u"."Email", "u"."PasswordHash"&#xD;
+      FROM "Users" AS "u"&#xD;
+      WHERE "u"."Email" = @email&#xD;
+      LIMIT 2&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5)&#xD;
+      RETURNING "Id";&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"&#xD;
+      FROM "Quotes" AS "q"&#xD;
+      WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id&#xD;
+      LIMIT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Boolean)], CommandType='Text', CommandTimeout='30']&#xD;
+      UPDATE "Quotes" SET "IsDeleted" = @p0&#xD;
+      WHERE "Id" = @p1&#xD;
+      RETURNING 1;&#xD;
+info: QuotesApi.Repositories.QuoteRepository[0]&#xD;
+      Soft-deleted quote 72&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:17.51]   Finished:    QuotesApi.Tests&#xD;
+</StdOut>
+    </Output>
+    <CollectorDataEntries>
+      <Collector agentName="DESKTOP-NQ14IO1" uri="datacollector://microsoft/CoverletCodeCoverage/1.0" collectorDisplayName="XPlat code coverage">
+        <UriAttachments>
+          <UriAttachment>
+            <A href="DESKTOP-NQ14IO1\coverage.cobertura.xml"></A>
+          </UriAttachment>
+        </UriAttachments>
+      </Collector>
+    </CollectorDataEntries>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="0160c189-1f0d-438c-94ec-4cfaaaa49e2e" name="HP@DESKTOP-NQ14IO1 2026-12-10 12:14:20" runUser="DESKTOP-NQ14IO1\HP" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T12:14:20.3836750+05:30" queuing="2026-12-10T12:14:20.3836760+05:30" start="2026-12-10T12:14:13.8483023+05:30" finish="2026-12-10T12:14:20.3918800+05:30" />
+  <TestSettings name="default" id="0f71f9b6-5997-4708-ad13-82b7f160ec0e">
+    <Deployment runDeploymentRoot="HP_DESKTOP-NQ14IO1_2026-12-10_12_14_20" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="76a1c567-3116-46d4-98db-fd78fbfdbf54" testId="bca6d8ff-1491-3ed6-7acb-705f27a4807b" testName="OrderRefactoring_1.Tests.UnitTests.OrderServiceTests.CreateOrderAsync_InsufficientCredit_ThrowsException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.4465161" startTime="2026-12-10T12:14:18.9472229+05:30" endTime="2026-12-10T12:14:19.1684194+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="76a1c567-3116-46d4-98db-fd78fbfdbf54" />
+    <UnitTestResult executionId="9fba5791-302d-4670-91d3-f875913a5be3" testId="21e8331f-27d5-bf44-fec2-c1a232a64728" testName="OrderRefactoring_1.Tests.UnitTests.OrderServiceTests.CreateOrderAsync_QuantityExceedsStock_ThrowsException" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0039458" startTime="2026-12-10T12:14:19.1986513+05:30" endTime="2026-12-10T12:14:19.2009363+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9fba5791-302d-4670-91d3-f875913a5be3" />
+    <UnitTestResult executionId="fd060562-95be-4fb9-b044-bd8a2e8badaf" testId="898a5d8a-9c46-cfc0-8754-38bf4de33bee" testName="OrderRefactoring_1.Tests.UnitTest1.Test1" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0070507" startTime="2026-12-10T12:14:18.9496427+05:30" endTime="2026-12-10T12:14:18.9515727+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fd060562-95be-4fb9-b044-bd8a2e8badaf" />
+    <UnitTestResult executionId="1dff9368-18ad-4a28-8ef4-d9af904e183e" testId="d2460a9f-59f2-d26f-b7bf-29f1b482e519" testName="OrderRefactoring_1.Tests.UnitTests.OrderServiceTests.CreateOrderAsync_ValidRequest_ReturnsSuccess" computerName="DESKTOP-NQ14IO1" duration="00:00:00.0282946" startTime="2026-12-10T12:14:19.1713096+05:30" endTime="2026-12-10T12:14:19.1968220+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1dff9368-18ad-4a28-8ef4-d9af904e183e" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OrderRefactoring_1.Tests.UnitTests.OrderServiceTests.CreateOrderAsync_InsufficientCredit_ThrowsException" storage="c:\users\hp\desktop\thinkschool\day1\refactor a god\orderrefactoring_1.tests\bin\release\net10.0\orderrefactoring_1.tests.dll" id="bca6d8ff-1491-3ed6-7acb-705f27a4807b">
+      <Execution id="76a1c567-3116-46d4-98db-fd78fbfdbf54" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day1\Refactor a god\OrderRefactoring_1.Tests\bin\Release\net10.0\OrderRefactoring_1.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OrderRefactoring_1.Tests.UnitTests.OrderServiceTests" name="CreateOrderAsync_InsufficientCredit_ThrowsException" />
+    </UnitTest>
+    <UnitTest name="OrderRefactoring_1.Tests.UnitTests.OrderServiceTests.CreateOrderAsync_ValidRequest_ReturnsSuccess" storage="c:\users\hp\desktop\thinkschool\day1\refactor a god\orderrefactoring_1.tests\bin\release\net10.0\orderrefactoring_1.tests.dll" id="d2460a9f-59f2-d26f-b7bf-29f1b482e519">
+      <Execution id="1dff9368-18ad-4a28-8ef4-d9af904e183e" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day1\Refactor a god\OrderRefactoring_1.Tests\bin\Release\net10.0\OrderRefactoring_1.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OrderRefactoring_1.Tests.UnitTests.OrderServiceTests" name="CreateOrderAsync_ValidRequest_ReturnsSuccess" />
+    </UnitTest>
+    <UnitTest name="OrderRefactoring_1.Tests.UnitTest1.Test1" storage="c:\users\hp\desktop\thinkschool\day1\refactor a god\orderrefactoring_1.tests\bin\release\net10.0\orderrefactoring_1.tests.dll" id="898a5d8a-9c46-cfc0-8754-38bf4de33bee">
+      <Execution id="fd060562-95be-4fb9-b044-bd8a2e8badaf" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day1\Refactor a god\OrderRefactoring_1.Tests\bin\Release\net10.0\OrderRefactoring_1.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OrderRefactoring_1.Tests.UnitTest1" name="Test1" />
+    </UnitTest>
+    <UnitTest name="OrderRefactoring_1.Tests.UnitTests.OrderServiceTests.CreateOrderAsync_QuantityExceedsStock_ThrowsException" storage="c:\users\hp\desktop\thinkschool\day1\refactor a god\orderrefactoring_1.tests\bin\release\net10.0\orderrefactoring_1.tests.dll" id="21e8331f-27d5-bf44-fec2-c1a232a64728">
+      <Execution id="9fba5791-302d-4670-91d3-f875913a5be3" />
+      <TestMethod codeBase="C:\Users\HP\Desktop\ThinkSchool\Day1\Refactor a god\OrderRefactoring_1.Tests\bin\Release\net10.0\OrderRefactoring_1.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="OrderRefactoring_1.Tests.UnitTests.OrderServiceTests" name="CreateOrderAsync_QuantityExceedsStock_ThrowsException" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="bca6d8ff-1491-3ed6-7acb-705f27a4807b" executionId="76a1c567-3116-46d4-98db-fd78fbfdbf54" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="21e8331f-27d5-bf44-fec2-c1a232a64728" executionId="9fba5791-302d-4670-91d3-f875913a5be3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="898a5d8a-9c46-cfc0-8754-38bf4de33bee" executionId="fd060562-95be-4fb9-b044-bd8a2e8badaf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d2460a9f-59f2-d26f-b7bf-29f1b482e519" executionId="1dff9368-18ad-4a28-8ef4-d9af904e183e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:01.70]   Discovering: OrderRefactoring_1.Tests&#xD;
+[xUnit.net 00:00:01.83]   Discovered:  OrderRefactoring_1.Tests&#xD;
+[xUnit.net 00:00:01.95]   Starting:    OrderRefactoring_1.Tests&#xD;
+[xUnit.net 00:00:02.48]   Finished:    OrderRefactoring_1.Tests&#xD;
+</StdOut>
+    </Output>
+    <CollectorDataEntries>
+      <Collector agentName="DESKTOP-NQ14IO1" uri="datacollector://microsoft/CoverletCodeCoverage/1.0" collectorDisplayName="XPlat code coverage">
+        <UriAttachments>
+          <UriAttachment>
+            <A href="DESKTOP-NQ14IO1\coverage.cobertura.xml"></A>
+          </UriAttachment>
+        </UriAttachments>
+      </Collector>
+    </CollectorDataEntries>
+  </ResultSummary>
+</TestRun>
