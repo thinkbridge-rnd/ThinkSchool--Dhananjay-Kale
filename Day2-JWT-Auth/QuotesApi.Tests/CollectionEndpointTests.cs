@@ -185,11 +185,27 @@ public class CollectionEndpointTests
     {
         using var ownerClient = await _factory.CreateAuthenticatedClientAsync();
         var collectionId = await CreateCollectionAsync(ownerClient);
-        using var otherUserClient = CreateAuthenticatedClient("2");
+
+        await using var scope = _factory.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider
+            .GetRequiredService<ApplicationDbContext>();
+
+        var ownerId = await dbContext.Collections
+            .Where(collection => collection.Id == collectionId)
+            .Select(collection => collection.OwnerId)
+            .SingleAsync();
+
+        var differentUserId = ownerId == int.MaxValue
+            ? ownerId - 1
+            : ownerId + 1;
+
+        using var otherUserClient = CreateAuthenticatedClient(
+            differentUserId.ToString());
 
         var addResponse = await otherUserClient.PostAsJsonAsync(
             $"/api/collections/{collectionId}/items",
             new { quoteId = 42 });
+
         var removeResponse = await otherUserClient.DeleteAsync(
             $"/api/collections/{collectionId}/items/42");
 
