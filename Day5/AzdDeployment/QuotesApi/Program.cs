@@ -1,7 +1,9 @@
 using QuotesApi.Endpoints;
 using QuotesApi.Infrastructure;
+using Azure.Monitor.OpenTelemetry.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddOpenTelemetry().UseAzureMonitor();
 builder.Services.AddOpenApi();
 builder.AddInfrastructure();
 builder.AddJwtAuthentication();
