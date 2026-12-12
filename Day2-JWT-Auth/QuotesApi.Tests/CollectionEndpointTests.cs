@@ -198,6 +198,7 @@ public class CollectionEndpointTests
         var addResponse = await otherUserClient.PostAsJsonAsync(
             $"/api/collections/{collectionId}/items",
             new { quoteId = 42 });
+
         var removeResponse = await otherUserClient.DeleteAsync(
             $"/api/collections/{collectionId}/items/42");
 
