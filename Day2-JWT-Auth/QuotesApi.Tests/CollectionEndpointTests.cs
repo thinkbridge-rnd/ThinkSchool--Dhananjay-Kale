@@ -185,21 +185,23 @@ public class CollectionEndpointTests
     {
         using var ownerClient = await _factory.CreateAuthenticatedClientAsync();
 
-        var collectionResponse = await ownerClient.PostAsJsonAsync(
-            "/api/collections",
-            new { name = "My Favorites" });
+        var collectionId = await CreateCollectionAsync(ownerClient);
 
-        Assert.Equal(HttpStatusCode.Created, collectionResponse.StatusCode);
+        await using var scope = _factory.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider
+            .GetRequiredService<ApplicationDbContext>();
 
-        using var body = JsonDocument.Parse(
-            await collectionResponse.Content.ReadAsStringAsync());
+        var ownerId = await dbContext.Collections
+            .Where(collection => collection.Id == collectionId)
+            .Select(collection => collection.OwnerId)
+            .SingleAsync();
 
-        var collectionId = body.RootElement.GetProperty("id").GetInt32();
-        var ownerId = body.RootElement.GetProperty("ownerId").GetInt32();
-        var otherUserId = ownerId == 1 ? 2 : 1;
+        var differentUserId = ownerId == int.MaxValue
+            ? ownerId - 1
+            : ownerId + 1;
 
         using var otherUserClient = CreateAuthenticatedClient(
-            otherUserId.ToString());
+            differentUserId.ToString());
 
         var addResponse = await otherUserClient.PostAsJsonAsync(
             $"/api/collections/{collectionId}/items",
@@ -211,7 +213,6 @@ public class CollectionEndpointTests
         Assert.Equal(HttpStatusCode.Forbidden, addResponse.StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, removeResponse.StatusCode);
     }
-
     [Fact]
     public async Task RemoveItem_ByOwner_Returns204AndRemovesItem()
     {
