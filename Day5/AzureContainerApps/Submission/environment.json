@@ -1,0 +1,74 @@
+﻿{
+  "id": "/subscriptions/68405f8f-3743-4d8f-8d9d-d8efdeeca8aa/resourceGroups/thinkschool-rg/providers/Microsoft.App/managedEnvironments/thinkschool-env",
+  "location": "Central India",
+  "name": "thinkschool-env",
+  "properties": {
+    "appInsightsConfiguration": null,
+    "appLogsConfiguration": {
+      "destination": "log-analytics",
+      "logAnalyticsConfiguration": {
+        "customerId": "857f7022-e5ad-420f-8be1-f4a4ba4bc37e",
+        "dynamicJsonColumns": false,
+        "sharedKey": null
+      }
+    },
+    "availabilityZones": null,
+    "customDomainConfiguration": {
+      "certificateKeyVaultProperties": null,
+      "certificatePassword": null,
+      "certificateValue": null,
+      "customDomainVerificationId": "E64F0E5923EB1D4F9855D476481B685555E7C1F27833762D5A4819DAE3C893C4",
+      "dnsSuffix": null,
+      "expirationDate": null,
+      "subjectName": null,
+      "thumbprint": null
+    },
+    "daprAIConnectionString": null,
+    "daprAIInstrumentationKey": null,
+    "daprConfiguration": {
+      "version": "1.16.4-msft.15"
+    },
+    "defaultDomain": "delightfulsea-a9d12f3f.centralindia.azurecontainerapps.io",
+    "diskEncryptionConfiguration": null,
+    "environmentMode": "WorkloadProfiles",
+    "eventStreamEndpoint": "https://centralindia.azurecontainerapps.dev/subscriptions/68405f8f-3743-4d8f-8d9d-d8efdeeca8aa/resourceGroups/thinkschool-rg/managedEnvironments/thinkschool-env/eventstream",
+    "infrastructureResourceGroup": null,
+    "ingressConfiguration": null,
+    "kedaConfiguration": {
+      "version": "2.20.2"
+    },
+    "openTelemetryConfiguration": null,
+    "peerAuthentication": {
+      "mtls": {
+        "enabled": false
+      }
+    },
+    "peerTrafficConfiguration": {
+      "encryption": {
+        "enabled": false
+      }
+    },
+    "provisioningState": "Succeeded",
+    "publicNetworkAccess": "Enabled",
+    "staticIp": "135.13.237.248",
+    "vnetConfiguration": null,
+    "workloadProfiles": [
+      {
+        "enableFips": false,
+        "name": "Consumption",
+        "workloadProfileType": "Consumption"
+      }
+    ],
+    "zoneRedundant": false
+  },
+  "resourceGroup": "thinkschool-rg",
+  "systemData": {
+    "createdAt": "2026-12-11T09:32:53.9285455",
+    "createdBy": "sanketkhavale18@gmail.com",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-11T09:46:19.8318742",
+    "lastModifiedBy": "sanketkhavale18@gmail.com",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.App/managedEnvironments"
+}
