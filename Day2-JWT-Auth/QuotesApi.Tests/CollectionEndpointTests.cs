@@ -184,22 +184,23 @@ public class CollectionEndpointTests
     public async Task AddOrRemoveItem_ByDifferentUser_Returns403()
     {
         using var ownerClient = await _factory.CreateAuthenticatedClientAsync();
+        var collectionId = await CreateCollectionAsync(ownerClient);
 
-        var collectionResponse = await ownerClient.PostAsJsonAsync(
-            "/api/collections",
-            new { name = "My Favorites" });
+        await using var scope = _factory.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider
+            .GetRequiredService<ApplicationDbContext>();
 
-        Assert.Equal(HttpStatusCode.Created, collectionResponse.StatusCode);
+        var ownerId = await dbContext.Collections
+            .Where(collection => collection.Id == collectionId)
+            .Select(collection => collection.OwnerId)
+            .SingleAsync();
 
-        using var body = JsonDocument.Parse(
-            await collectionResponse.Content.ReadAsStringAsync());
-
-        var collectionId = body.RootElement.GetProperty("id").GetInt32();
-        var ownerId = body.RootElement.GetProperty("ownerId").GetInt32();
-        var otherUserId = ownerId == 1 ? 2 : 1;
+        var differentUserId = ownerId == int.MaxValue
+            ? ownerId - 1
+            : ownerId + 1;
 
         using var otherUserClient = CreateAuthenticatedClient(
-            otherUserId.ToString());
+            differentUserId.ToString());
 
         var addResponse = await otherUserClient.PostAsJsonAsync(
             $"/api/collections/{collectionId}/items",

@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:5029
+
+### Log in (user seeded in Development from the SeedUser:* user-secrets)
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "P@ssw0rd!"
+}
+
+@accessToken = {{login.response.body.$.access_token}}
+
+### List quotes
+GET {{baseUrl}}/api/quotes?page=1&size=10
+
+### Create a quote
+POST {{baseUrl}}/api/quotes
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "author": "Maya Angelou",
+  "text": "Nothing will work unless you do."
+}
+
+### Reject invalid quote input
+POST {{baseUrl}}/api/quotes
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "author": "",
+  "text": ""
+}
+
+### Get a quote by ID
+GET {{baseUrl}}/api/quotes/1
+
+### Delete a quote by ID
+DELETE {{baseUrl}}/api/quotes/1
+Authorization: Bearer {{accessToken}}
