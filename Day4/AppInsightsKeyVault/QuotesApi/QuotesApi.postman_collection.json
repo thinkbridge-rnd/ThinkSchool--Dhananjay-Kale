@@ -1,0 +1,203 @@
+{
+  "info": {
+    "_postman_id": "d614fbb0-8912-4d30-9d30-0a6f992d6f17",
+    "name": "Quotes API - JWT Auth Smoke Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5029" },
+    { "key": "test_email", "value": "user@example.com" },
+    { "key": "test_password", "value": "SET_TO_YOUR_DEV_USER_PASSWORD" },
+    { "key": "access_token", "value": "" },
+    { "key": "expired_token", "value": "" },
+    { "key": "quote_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{test_email}}\",\n  \"password\": \"{{test_password}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{base_url}}/api/auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login returns 200', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test('Login returns both tokens and expiry', function () {",
+              "  pm.expect(body.access_token).to.be.a('string').and.not.empty;",
+              "  pm.expect(body.refresh_token).to.be.a('string').and.not.empty;",
+              "  pm.expect(body.expires_in).to.be.a('number');",
+              "});",
+              "pm.collectionVariables.set('access_token', body.access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create quote without token (401)",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"author\": \"Postman Anonymous\",\n  \"text\": \"This request should be unauthorized.\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{base_url}}/api/quotes"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Anonymous create returns 401', function () { pm.response.to.have.status(401); });",
+              "pm.test('Response challenges with Bearer', function () {",
+              "  pm.expect(pm.response.headers.get('WWW-Authenticate')).to.match(/^Bearer/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create quote with valid token (201)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }]
+        },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"author\": \"Postman Authenticated\",\n  \"text\": \"The valid bearer token authorizes this request.\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{base_url}}/api/quotes"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Authenticated create returns 201', function () { pm.response.to.have.status(201); });",
+              "pm.test('Created response includes a Location header', function () {",
+              "  pm.expect(pm.response.headers.get('Location')).to.be.a('string').and.not.empty;",
+              "});",
+              "pm.collectionVariables.set('quote_id', String(pm.response.json().id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create quote with expired token (401)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const key = pm.environment.get('jwt_key');",
+              "if (!key) throw new Error('Set jwt_key in the selected local Postman environment.');",
+              "function base64Url(value) {",
+              "  return CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(value))",
+              "    .replace(/=+$/, '').split('+').join('-').split('/').join('_');",
+              "}",
+              "const now = Math.floor(Date.now() / 1000);",
+              "const header = base64Url(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));",
+              "const payload = base64Url(JSON.stringify({",
+              "  iss: 'QuotesApi', aud: 'QuotesApi', sub: 'postman-expired',",
+              "  iat: now - 600, nbf: now - 600, exp: now - 300",
+              "}));",
+              "const input = header + '.' + payload;",
+              "const signature = CryptoJS.enc.Base64.stringify(CryptoJS.HmacSHA256(input, key))",
+              "  .replace(/=+$/, '').split('+').join('-').split('/').join('_');",
+              "pm.collectionVariables.set('expired_token', input + '.' + signature);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expired token returns 401', function () { pm.response.to.have.status(401); });",
+              "pm.test('Bearer challenge identifies an expired token', function () {",
+              "  const challenge = pm.response.headers.get('WWW-Authenticate') || '';",
+              "  pm.expect(challenge).to.match(/^Bearer/i);",
+              "  pm.expect(challenge).to.include('error=\\\"invalid_token\\\"');",
+              "  pm.expect(challenge.toLowerCase()).to.include('expired');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{expired_token}}", "type": "string" }]
+        },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"author\": \"Postman Expired\",\n  \"text\": \"This request should be unauthorized.\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{base_url}}/api/quotes"
+      }
+    },
+    {
+      "name": "List quotes without token (200)",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "url": "{{base_url}}/api/quotes?page=1&size=10"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Public list returns 200', function () { pm.response.to.have.status(200); });"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete created quote with valid token (204)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }]
+        },
+        "method": "DELETE",
+        "url": "{{base_url}}/api/quotes/{{quote_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Authenticated delete returns 204', function () { pm.response.to.have.status(204); });"]
+          }
+        }
+      ]
+    }
+  ]
+}
