@@ -24,6 +24,7 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SerilogApi", "SerilogApi\SerilogApi.csproj", "{3AA295F2-11E3-495B-AA0F-F13D3972A224}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenTelemetryApi", "OpenTelemetryApi\OpenTelemetryApi.csproj", "{6F56651D-CE4A-42F9-83A2-14B0101873B3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConfigurationApi", "ConfigurationApi\ConfigurationApi.csproj", "{B462E1D9-25D8-4A56-BB73-8AF954A3A1F1}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -167,6 +168,18 @@ Global
 		{6F56651D-CE4A-42F9-83A2-14B0101873B3}.Release|x64.Build.0 = Release|Any CPU
 		{6F56651D-CE4A-42F9-83A2-14B0101873B3}.Release|x86.ActiveCfg = Release|Any CPU
 		{6F56651D-CE4A-42F9-83A2-14B0101873B3}.Release|x86.Build.0 = Release|Any CPU
+		{B462E1D9-25D8-4A56-BB73-8AF954A3A1F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B462E1D9-25D8-4A56-BB73-8AF954A3A1F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B462E1D9-25D8-4A56-BB73-8AF954A3A1F1}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B462E1D9-25D8-4A56-BB73-8AF954A3A1F1}.Debug|x64.Build.0 = Debug|Any CPU
+		{B462E1D9-25D8-4A56-BB73-8AF954A3A1F1}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B462E1D9-25D8-4A56-BB73-8AF954A3A1F1}.Debug|x86.Build.0 = Debug|Any CPU
+		{B462E1D9-25D8-4A56-BB73-8AF954A3A1F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B462E1D9-25D8-4A56-BB73-8AF954A3A1F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B462E1D9-25D8-4A56-BB73-8AF954A3A1F1}.Release|x64.ActiveCfg = Release|Any CPU
+		{B462E1D9-25D8-4A56-BB73-8AF954A3A1F1}.Release|x64.Build.0 = Release|Any CPU
+		{B462E1D9-25D8-4A56-BB73-8AF954A3A1F1}.Release|x86.ActiveCfg = Release|Any CPU
+		{B462E1D9-25D8-4A56-BB73-8AF954A3A1F1}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
