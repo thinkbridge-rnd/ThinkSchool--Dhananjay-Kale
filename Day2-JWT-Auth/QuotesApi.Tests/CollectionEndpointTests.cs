@@ -184,16 +184,24 @@ public class CollectionEndpointTests
     public async Task AddOrRemoveItem_ByDifferentUser_Returns403()
     {
         using var ownerClient = await _factory.CreateAuthenticatedClientAsync();
+
         var collectionId = await CreateCollectionAsync(ownerClient);
 
         await using var scope = _factory.Services.CreateAsyncScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var dbContext = scope.ServiceProvider
+            .GetRequiredService<ApplicationDbContext>();
 
-        var collection = await dbContext.Collections
-            .SingleAsync(item => item.Id == collectionId);
+        var ownerId = await dbContext.Collections
+            .Where(collection => collection.Id == collectionId)
+            .Select(collection => collection.OwnerId)
+            .SingleAsync();
 
-        var otherUserId = collection.OwnerId == 1 ? 2 : 1;
-        using var otherUserClient = CreateAuthenticatedClient(otherUserId.ToString());
+        var differentUserId = ownerId == int.MaxValue
+            ? ownerId - 1
+            : ownerId + 1;
+
+        using var otherUserClient = CreateAuthenticatedClient(
+            differentUserId.ToString());
 
         var addResponse = await otherUserClient.PostAsJsonAsync(
             $"/api/collections/{collectionId}/items",
@@ -205,7 +213,6 @@ public class CollectionEndpointTests
         Assert.Equal(HttpStatusCode.Forbidden, addResponse.StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, removeResponse.StatusCode);
     }
-
     [Fact]
     public async Task RemoveItem_ByOwner_Returns204AndRemovesItem()
     {
