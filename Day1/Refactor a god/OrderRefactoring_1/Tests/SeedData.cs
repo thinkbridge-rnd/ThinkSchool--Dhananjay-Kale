@@ -32,16 +32,8 @@ public static class SeedData
                 IsAvailable = true
             });
         }
-        var customer = await db.Customers
-            .FirstOrDefaultAsync(c => c.Id == 1);
 
-        if (customer != null)
-        {
-            customer.CreditLimit = 500000;
-            customer.CurrentBalance = 0;
-        }
-
-        await db.SaveChangesAsync();
+        // Existing rows are never changed, so restarting keeps their data.
         await db.SaveChangesAsync();
     }
 }

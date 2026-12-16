@@ -1,5 +1,6 @@
 
 using OrderRefactoring_1.DTOs;
+using OrderRefactoring_1.Exceptions;
 using OrderRefactoring_1.Models;
 using OrderRefactoring_1.Repositories;
 
@@ -15,6 +16,11 @@ namespace OrderRefactoring_1.Services
         private const decimal StandardShipping = 79m;
         private const decimal FreeShippingLimit = 2000m;
         private const decimal MaximumOrderAmount = 1000000m;
+        private const decimal Save10Rate = 0.10m;
+        private const decimal Save5Rate = 0.05m;
+        private const decimal WelcomeDiscount = 100m;
+        private const int MinimumAddressLength = 8;
+        private const int MaximumAddressLength = 250;
 
         public OrderService(
             IOrderRepository repository,
@@ -30,34 +36,34 @@ namespace OrderRefactoring_1.Services
         {
             // 1. Validate request
             if (request == null)
-                throw new ArgumentException("Request is required.");
+                throw new OrderValidationException("Request is required.");
 
             if (request.CustomerId <= 0)
-                throw new ArgumentException(
+                throw new OrderValidationException(
                     "Customer id is required.");
 
             if (request.Items == null || request.Items.Count == 0)
-                throw new ArgumentException(
+                throw new OrderValidationException(
                     "At least one item must be supplied.");
 
             if (string.IsNullOrWhiteSpace(request.ShippingAddress))
-                throw new ArgumentException(
+                throw new OrderValidationException(
                     "Shipping address is required.");
 
             var shipTo = request.ShippingAddress.Trim();
 
-            if (shipTo.Length < 8)
-                throw new ArgumentException(
+            if (shipTo.Length < MinimumAddressLength)
+                throw new OrderValidationException(
                     "Shipping address is too short.");
 
-            if (shipTo.Length > 250)
-                throw new ArgumentException(
+            if (shipTo.Length > MaximumAddressLength)
+                throw new OrderValidationException(
                     "Shipping address is too long.");
 
             if (request.Items.Any(x =>
-                x.ProductId <= 0 || x.Quantity <= 0))
+                x == null || x.ProductId <= 0 || x.Quantity <= 0))
             {
-                throw new ArgumentException(
+                throw new OrderValidationException(
                     "Product ID and quantity must be valid.");
             }
 
@@ -69,20 +75,20 @@ namespace OrderRefactoring_1.Services
                 cancellationToken);
 
             if (customer == null)
-                throw new KeyNotFoundException(
+                throw new OrderNotFoundException(
                     "Customer was not found.");
 
             if (!customer.IsActive)
-                throw new InvalidOperationException(
+                throw new OrderRuleException(
                     "Customer account is inactive.");
 
             // Corrected null-safe email validation
             if (string.IsNullOrWhiteSpace(customer.Email))
-                throw new ArgumentException(
+                throw new OrderValidationException(
                     "Customer email is missing.");
 
             if (customer.CurrentBalance > customer.CreditLimit)
-                throw new InvalidOperationException(
+                throw new OrderRuleException(
                     "Customer credit limit exceeded.");
 
             // 3. Combine duplicate product requests
@@ -91,7 +97,8 @@ namespace OrderRefactoring_1.Services
                 .Select(g => new
                 {
                     ProductId = g.Key,
-                    Quantity = g.Sum(x => x.Quantity)
+                    // long prevents overflow when duplicate lines are combined
+                    Quantity = g.Sum(x => (long)x.Quantity)
                 })
                 .ToList();
 
@@ -107,7 +114,7 @@ namespace OrderRefactoring_1.Services
             var productLookup = products.ToDictionary(x => x.Id);
 
             if (productLookup.Count != productIds.Count)
-                throw new KeyNotFoundException(
+                throw new OrderNotFoundException(
                     "One or more products do not exist.");
 
             decimal subTotal = 0;
@@ -122,29 +129,32 @@ namespace OrderRefactoring_1.Services
                 var product = productLookup[line.ProductId];
 
                 if (!product.IsAvailable)
-                    throw new InvalidOperationException(
+                    throw new OrderRuleException(
                         product.Name + " is currently unavailable.");
 
                 // Fixed off-by-one bug
                 if (line.Quantity > product.StockQuantity)
-                    throw new InvalidOperationException(
+                    throw new OrderRuleException(
                         "Not enough stock for " + product.Name + ".");
 
                 if (product.Price <= 0)
-                    throw new InvalidOperationException(
+                    throw new OrderRuleException(
                         "Product price is not configured for " +
                         product.Name + ".");
 
-                decimal lineTotal = product.Price * line.Quantity;
+                // Safe cast: quantity is not greater than the int stock value
+                int quantity = (int)line.Quantity;
+
+                decimal lineTotal = product.Price * quantity;
 
                 subTotal += lineTotal;
-                itemCount += line.Quantity;
+                itemCount += quantity;
 
                 orderItems.Add(new OrderItem
                 {
                     ProductId = product.Id,
                     Product = product,
-                    Quantity = line.Quantity,
+                    Quantity = quantity,
                     UnitPrice = product.Price,
                     LineTotal = lineTotal
                 });
@@ -152,16 +162,16 @@ namespace OrderRefactoring_1.Services
                 productNames.Add(product.Name);
 
                 // Update tracked product stock
-                product.StockQuantity -= line.Quantity;
+                product.StockQuantity -= quantity;
             }
 
             // 6. Validate order amount
             if (subTotal <= 0)
-                throw new ArgumentException(
+                throw new OrderValidationException(
                     "Order amount must be positive.");
 
             if (subTotal > MaximumOrderAmount)
-                throw new ArgumentException(
+                throw new OrderValidationException(
                     "Order amount is above the allowed limit.");
 
             // 7. Calculate coupon discount
@@ -175,16 +185,16 @@ namespace OrderRefactoring_1.Services
                 switch (coupon)
                 {
                     case "SAVE10":
-                        discountAmount = subTotal * 0.10m;
+                        discountAmount = subTotal * Save10Rate;
                         break;
 
                     case "SAVE5":
-                        discountAmount = subTotal * 0.05m;
+                        discountAmount = subTotal * Save5Rate;
                         break;
 
                     case "WELCOME":
                         if (customer.CurrentBalance == 0)
-                            discountAmount = 100m;
+                            discountAmount = WelcomeDiscount;
                         break;
 
                     default:
@@ -226,7 +236,7 @@ namespace OrderRefactoring_1.Services
 
             if (total > availableCredit)
             {
-                throw new InvalidOperationException(
+                throw new OrderRuleException(
                     "Order exceeds available customer credit.");
             }
 
