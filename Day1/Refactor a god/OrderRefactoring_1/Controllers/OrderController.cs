@@ -32,6 +32,9 @@ namespace OrderRefactoring_1.Controllers
             typeof(ErrorResponse),
             StatusCodes.Status404NotFound)]
         [ProducesResponseType(
+            typeof(ErrorResponse),
+            StatusCodes.Status409Conflict)]
+        [ProducesResponseType(
             typeof(ProblemDetails),
             StatusCodes.Status500InternalServerError)]
         public async Task<ActionResult<CreateOrderResponse>> CreateOrder(
@@ -60,6 +63,18 @@ namespace OrderRefactoring_1.Controllers
                     "Customer or product not found.");
 
                 return NotFound(new ErrorResponse
+                {
+                    Success = false,
+                    Message = ex.Message
+                });
+            }
+            catch (OrderConcurrencyException ex)
+            {
+                _logger.LogWarning(
+                    ex,
+                    "Order conflicted with other orders.");
+
+                return Conflict(new ErrorResponse
                 {
                     Success = false,
                     Message = ex.Message

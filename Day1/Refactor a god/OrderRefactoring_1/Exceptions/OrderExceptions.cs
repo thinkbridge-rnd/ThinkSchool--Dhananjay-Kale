@@ -6,7 +6,10 @@ namespace OrderRefactoring_1.Exceptions
     /// </summary>
     public abstract class OrderException : Exception
     {
-        protected OrderException(string message) : base(message)
+        protected OrderException(
+            string message,
+            Exception? innerException = null)
+            : base(message, innerException)
         {
         }
     }
@@ -23,6 +26,19 @@ namespace OrderRefactoring_1.Exceptions
     public sealed class OrderRuleException : OrderException
     {
         public OrderRuleException(string message) : base(message)
+        {
+        }
+    }
+
+    /// <summary>
+    /// Another order changed the same stock or credit first (HTTP 409).
+    /// </summary>
+    public sealed class OrderConcurrencyException : OrderException
+    {
+        public OrderConcurrencyException(Exception innerException)
+            : base(
+                "The order conflicted with other orders. Please try again.",
+                innerException)
         {
         }
     }

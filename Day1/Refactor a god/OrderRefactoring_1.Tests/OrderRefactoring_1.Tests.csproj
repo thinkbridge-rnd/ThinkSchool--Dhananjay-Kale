@@ -24,4 +24,10 @@
     <ProjectReference Include="..\OrderRefactoring_1\OrderRefactoring_1.csproj" />
   </ItemGroup>
 
+  <!-- The original controller is compiled only here, unchanged, so that the
+       regression tests can run against it. The API project never compiles it. -->
+  <ItemGroup>
+    <Compile Include="..\OrderRefactoring_1\Reference\OrderController.original.cs.txt" Link="RegressionTests\OrderController.original.cs" />
+  </ItemGroup>
+
 </Project>

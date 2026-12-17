@@ -21,8 +21,12 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // Register Repository
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 
-// Register Service
+// Register Services
 builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<IOrderRequestValidator, OrderRequestValidator>();
+builder.Services.AddScoped<ICustomerCreditService, CustomerCreditService>();
+builder.Services.AddScoped<IInventoryService, InventoryService>();
+builder.Services.AddScoped<IOrderPricingCalculator, OrderPricingCalculator>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

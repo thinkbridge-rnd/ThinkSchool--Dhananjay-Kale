@@ -17,6 +17,10 @@ public class OrderServiceTests
     {
         return new OrderService(
             _repository.Object,
+            new OrderRequestValidator(),
+            new CustomerCreditService(),
+            new InventoryService(),
+            new OrderPricingCalculator(),
             NullLogger<OrderService>.Instance);
     }
 
@@ -98,6 +102,7 @@ public class OrderServiceTests
         Assert.Equal(2, result.ItemCount);
         Assert.Equal(100000m, result.SubTotal);
         Assert.Equal(118000m, result.GrandTotal);
+        Assert.Equal(DateTimeKind.Utc, result.CreatedOn.Kind);
 
         _repository.Verify(
             r => r.SaveOrderAsync(
@@ -189,5 +194,39 @@ public class OrderServiceTests
         _repository.Verify(
             r => r.SaveOrderAsync(It.IsAny<Order>(), source.Token),
             Times.Once);
+    }
+
+    // Each attempt must load the customer and products again.
+    [Theory]
+    [InlineData(2, true)]
+    [InlineData(3, false)]
+    public async Task CreateOrderAsync_SaveConflicts_AreRetriedTwice(
+        int conflicts, bool succeeds)
+    {
+        SetupValidData();
+        var saves = 0;
+        _repository
+            .Setup(r => r.SaveOrderAsync(
+                It.IsAny<Order>(), It.IsAny<CancellationToken>()))
+            .Returns(() => ++saves <= conflicts
+                ? Task.FromException(
+                    new OrderConcurrencyException(new Exception()))
+                : Task.CompletedTask);
+
+        var create = () => CreateService().CreateOrderAsync(
+            ValidRequest(quantity: 1), CancellationToken.None);
+
+        if (succeeds)
+            Assert.True((await create()).Success);
+        else
+            await Assert.ThrowsAsync<OrderConcurrencyException>(create);
+
+        _repository.Verify(
+            r => r.GetCustomerByIdAsync(1, It.IsAny<CancellationToken>()),
+            Times.Exactly(3));
+        _repository.Verify(
+            r => r.GetProductsByIdsAsync(
+                It.IsAny<List<int>>(), It.IsAny<CancellationToken>()),
+            Times.Exactly(3));
     }
 }

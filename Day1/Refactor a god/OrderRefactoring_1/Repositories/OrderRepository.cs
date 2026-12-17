@@ -1,6 +1,7 @@
 
 using Microsoft.EntityFrameworkCore;
 using OrderRefactoring_1.Data;
+using OrderRefactoring_1.Exceptions;
 using OrderRefactoring_1.Models;
 
 namespace OrderRefactoring_1.Repositories
@@ -39,9 +40,19 @@ namespace OrderRefactoring_1.Repositories
         {
             await _db.Orders.AddAsync(order, cancellationToken);
 
-            // Saves the order, product stock changes and customer
-            // balance changes together in one SaveChanges operation.
-            await _db.SaveChangesAsync(cancellationToken);
+            try
+            {
+                // Saves the order, product stock changes and customer
+                // balance changes together in one transaction.
+                await _db.SaveChangesAsync(cancellationToken);
+            }
+            catch (DbUpdateConcurrencyException ex)
+            {
+                // Forget the outdated data, so a retry reads current values.
+                _db.ChangeTracker.Clear();
+
+                throw new OrderConcurrencyException(ex);
+            }
         }
     }
 }
