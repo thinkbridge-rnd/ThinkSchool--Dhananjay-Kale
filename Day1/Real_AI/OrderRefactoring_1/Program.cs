@@ -4,7 +4,6 @@ using OrderRefactoring_1.Data;
 using OrderRefactoring_1.Repositories;
 using OrderRefactoring_1.Services;
 using OrderRefactoring_1.Services.Discounts;
-using OrderRefactoring_1.Tests;
 
 var builder = WebApplication.CreateBuilder(args);
 

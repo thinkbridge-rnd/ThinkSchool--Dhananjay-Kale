@@ -18,15 +18,19 @@ public class OrderServiceTests
 
     private OrderService CreateService()
     {
+        return CreateService(
+            new Save10DiscountStrategy(),
+            new Save5DiscountStrategy(),
+            new WelcomeDiscountStrategy());
+    }
+
+    private OrderService CreateService(
+        params IDiscountStrategy[] strategies)
+    {
         return new OrderService(
             _repository.Object,
             NullLogger<OrderService>.Instance,
-            new IDiscountStrategy[]
-            {
-                new Save10DiscountStrategy(),
-                new Save5DiscountStrategy(),
-                new WelcomeDiscountStrategy()
-            });
+            strategies);
     }
 
     private void SetupValidData(
@@ -174,6 +178,36 @@ public class OrderServiceTests
             result.Message);
     }
 
+    // A strategy OrderService has never seen is applied without changing
+    // the service, and its result is kept between 0 and the subtotal.
+    [Theory]
+    [InlineData(2500, 2500)]
+    [InlineData(150000, 100000)]
+    [InlineData(-500, 0)]
+    public async Task CreateOrderAsync_NewStrategy_AppliesDiscountWithinLimits(
+        decimal strategyDiscount,
+        decimal expectedDiscount)
+    {
+        SetupValidData();
+
+        var strategy = new Mock<IDiscountStrategy>();
+        strategy.Setup(s => s.CouponCode).Returns("NEWCODE");
+        strategy
+            .Setup(s => s.CalculateDiscount(100000m, 0m))
+            .Returns(strategyDiscount);
+
+        var request = ValidRequest();
+        request.CouponCode = "NEWCODE";
+
+        var result = await CreateService(strategy.Object)
+            .CreateOrderAsync(request, CancellationToken.None);
+
+        Assert.Equal(expectedDiscount, result.Discount);
+        Assert.Equal(
+            (100000m - expectedDiscount) * 1.18m,
+            result.GrandTotal);
+    }
+
     [Fact]
     public async Task CreateOrderAsync_QuantityExceedsStock_ThrowsException()
     {
@@ -257,14 +291,17 @@ public class OrderServiceTests
     }
 
     // Test: validation rejects orders with invalid product ID
-    [Fact]
-    public async Task CreateOrderAsync_InvalidProductId_ThrowsException()
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public async Task CreateOrderAsync_InvalidProductId_ThrowsException(
+        int productId)
     {
         SetupValidData();
 
         var service = CreateService();
         var request = ValidRequest();
-        request.Items![0].ProductId = -1;
+        request.Items![0].ProductId = productId;
 
         var exception = await Assert.ThrowsAsync<ArgumentException>(
             () => service.CreateOrderAsync(
@@ -272,6 +309,55 @@ public class OrderServiceTests
                 CancellationToken.None));
 
         Assert.Equal(InvalidItemMessage, exception.Message);
+
+        _repository.Verify(
+            r => r.SaveOrderAsync(
+                It.IsAny<Order>(),
+                It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task CreateOrderAsync_NullItem_ThrowsValidationException()
+    {
+        SetupValidData();
+
+        var request = ValidRequest();
+        request.Items!.Add(null!);
+
+        var exception = await Assert.ThrowsAsync<ArgumentException>(
+            () => CreateService().CreateOrderAsync(
+                request,
+                CancellationToken.None));
+
+        Assert.Equal(InvalidItemMessage, exception.Message);
+
+        _repository.Verify(
+            r => r.SaveOrderAsync(
+                It.IsAny<Order>(),
+                It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
+    // Duplicate lines are combined, so their total can exceed int range.
+    [Fact]
+    public async Task CreateOrderAsync_CombinedQuantityOverflowsInt_ThrowsStockException()
+    {
+        SetupValidData();
+
+        var request = ValidRequest(quantity: int.MaxValue);
+        request.Items!.Add(new CreateOrderLine
+        {
+            ProductId = 1,
+            Quantity = int.MaxValue
+        });
+
+        var exception = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => CreateService().CreateOrderAsync(
+                request,
+                CancellationToken.None));
+
+        Assert.Equal("Not enough stock for Laptop.", exception.Message);
 
         _repository.Verify(
             r => r.SaveOrderAsync(

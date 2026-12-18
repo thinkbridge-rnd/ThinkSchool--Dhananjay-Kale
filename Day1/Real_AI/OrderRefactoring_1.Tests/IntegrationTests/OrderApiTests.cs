@@ -3,17 +3,22 @@ using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using OrderRefactoring_1.DTOs;
+using OrderRefactoring_1.Services.Discounts;
 
 namespace OrderRefactoring_1.Tests.IntegrationTests;
 
 public class OrderApiTests : IClassFixture<OrderApiFactory>
 {
+    private readonly OrderApiFactory _factory;
     private readonly HttpClient _client;
 
     public OrderApiTests(OrderApiFactory factory)
     {
+        _factory = factory;
         _client = factory.CreateClient();
     }
 
@@ -76,6 +81,43 @@ public class OrderApiTests : IClassFixture<OrderApiFactory>
         Assert.Equal(10000m, result.Discount);
         Assert.Equal(106200m, result.GrandTotal);
     }
+
+    [Fact]
+    public void Services_AllDiscountStrategies_AreRegistered()
+    {
+        using var scope = _factory.Services.CreateScope();
+
+        var couponCodes = scope.ServiceProvider
+            .GetServices<IDiscountStrategy>()
+            .Select(strategy => strategy.CouponCode)
+            .Order();
+
+        Assert.Equal(
+            new[] { "SAVE10", "SAVE5", "WELCOME" },
+            couponCodes);
+    }
+
+    [Fact]
+    public async Task PostOrder_NegativeQuantity_ReturnsBadRequest()
+    {
+        var request = new CreateOrderRequest
+        {
+            CustomerId = 1,
+            ShippingAddress = "Pune, Maharashtra",
+            Items = new List<CreateOrderLine>
+            {
+                new() { ProductId = 1, Quantity = -1 }
+            }
+        };
+
+        var response = await _client.PostAsJsonAsync(
+            "/api/orders", request);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Contains(
+            "Product ID and quantity must be valid.",
+            await response.Content.ReadAsStringAsync());
+    }
 }
 
 public class OrderApiFactory : WebApplicationFactory<Program>
@@ -97,5 +139,17 @@ public class OrderApiFactory : WebApplicationFactory<Program>
                         $"Data Source={_databasePath}"
                 });
         });
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
+
+        if (disposing)
+        {
+            // Release pooled connections so the file can be deleted.
+            SqliteConnection.ClearAllPools();
+            File.Delete(_databasePath);
+        }
     }
 }

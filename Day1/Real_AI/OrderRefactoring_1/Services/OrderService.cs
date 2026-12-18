@@ -61,7 +61,7 @@ namespace OrderRefactoring_1.Services
                     "Shipping address is too long.");
 
             if (request.Items.Any(x =>
-                x.ProductId <= 0 || x.Quantity <= 0))
+                x is null || x.ProductId <= 0 || x.Quantity <= 0))
             {
                 throw new ArgumentException(
                     "Product ID and quantity must be valid.");
@@ -91,13 +91,14 @@ namespace OrderRefactoring_1.Services
                 throw new InvalidOperationException(
                     "Customer credit limit exceeded.");
 
-            // 3. Combine duplicate product requests
+            // 3. Combine duplicate product requests. Summed as long so
+            // a huge total fails the stock check instead of overflowing.
             var requestedItems = request.Items
                 .GroupBy(x => x.ProductId)
                 .Select(g => new
                 {
                     ProductId = g.Key,
-                    Quantity = g.Sum(x => x.Quantity)
+                    Quantity = g.Sum(x => (long)x.Quantity)
                 })
                 .ToList();
 
@@ -141,16 +142,19 @@ namespace OrderRefactoring_1.Services
                         "Product price is not configured for " +
                         product.Name + ".");
 
-                decimal lineTotal = product.Price * line.Quantity;
+                // Safe cast: quantity is at most StockQuantity here
+                var quantity = (int)line.Quantity;
+
+                decimal lineTotal = product.Price * quantity;
 
                 subTotal += lineTotal;
-                itemCount += line.Quantity;
+                itemCount += quantity;
 
                 orderItems.Add(new OrderItem
                 {
                     ProductId = product.Id,
                     Product = product,
-                    Quantity = line.Quantity,
+                    Quantity = quantity,
                     UnitPrice = product.Price,
                     LineTotal = lineTotal
                 });
@@ -158,7 +162,7 @@ namespace OrderRefactoring_1.Services
                 productNames.Add(product.Name);
 
                 // Update tracked product stock
-                product.StockQuantity -= line.Quantity;
+                product.StockQuantity -= quantity;
             }
 
             // 6. Validate order amount
@@ -171,33 +175,13 @@ namespace OrderRefactoring_1.Services
                     "Order amount is above the allowed limit.");
 
             // 7. Calculate coupon discount
-            decimal discountAmount = 0;
             var warnings = new List<string>();
 
-            if (!string.IsNullOrWhiteSpace(request.CouponCode))
-            {
-                var coupon = request.CouponCode.Trim().ToUpperInvariant();
-                var discountStrategy = _discountStrategies
-                    .FirstOrDefault(strategy =>
-                        string.Equals(
-                            strategy.CouponCode,
-                            coupon,
-                            StringComparison.OrdinalIgnoreCase));
-
-                if (discountStrategy == null)
-                {
-                    warnings.Add("Coupon code is not valid.");
-                }
-                else
-                {
-                    discountAmount = discountStrategy.CalculateDiscount(
-                        subTotal,
-                        customer.CurrentBalance);
-                }
-            }
-
-            discountAmount = Math.Clamp(
-                discountAmount, 0, subTotal);
+            decimal discountAmount = CalculateDiscount(
+                request.CouponCode,
+                subTotal,
+                customer.CurrentBalance,
+                warnings);
 
             // 8. Calculate tax
             decimal taxableAmount = subTotal - discountAmount;
@@ -301,6 +285,38 @@ namespace OrderRefactoring_1.Services
                 Shipping = shipping,
                 GrandTotal = total
             };
+        }
+
+        // Finds the strategy for the coupon and keeps its discount
+        // between 0 and the subtotal, whatever the strategy returns.
+        private decimal CalculateDiscount(
+            string? couponCode,
+            decimal subTotal,
+            decimal customerCurrentBalance,
+            List<string> warnings)
+        {
+            if (string.IsNullOrWhiteSpace(couponCode))
+                return 0;
+
+            var coupon = couponCode.Trim();
+
+            var strategy = _discountStrategies.FirstOrDefault(s =>
+                string.Equals(
+                    s.CouponCode,
+                    coupon,
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (strategy == null)
+            {
+                warnings.Add("Coupon code is not valid.");
+                return 0;
+            }
+
+            var discount = strategy.CalculateDiscount(
+                subTotal,
+                customerCurrentBalance);
+
+            return Math.Clamp(discount, 0, subTotal);
         }
     }
 }

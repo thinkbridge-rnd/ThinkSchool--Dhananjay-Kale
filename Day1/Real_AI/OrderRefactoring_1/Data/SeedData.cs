@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using OrderRefactoring_1.Data;
 using OrderRefactoring_1.Models;
-namespace OrderRefactoring_1.Tests;
+
+namespace OrderRefactoring_1.Data;
 
 public static class SeedData
 {
@@ -41,7 +41,6 @@ public static class SeedData
             customer.CurrentBalance = 0;
         }
 
-        await db.SaveChangesAsync();
         await db.SaveChangesAsync();
     }
 }
