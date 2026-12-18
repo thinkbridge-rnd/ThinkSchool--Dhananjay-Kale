@@ -1,0 +1,17 @@
+Day 11 - SQLite Execution Plan
+
+1. Latest quote query:
+
+SEARCH q USING INDEX IX_Quotes_AuthorId (AuthorId=?)
+USE TEMP B-TREE FOR ORDER BY
+
+2. Recent quotes count query:
+
+SCAN Quotes
+
+Findings:
+
+- The latest quote query uses the AuthorId index but requires
+  a temporary B-tree to sort by CreatedAt DESC.
+- The recent quotes count query scans the Quotes table because
+  CreatedAt does not have an index.
