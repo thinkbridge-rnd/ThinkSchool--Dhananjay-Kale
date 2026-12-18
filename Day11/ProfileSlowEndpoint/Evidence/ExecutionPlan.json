@@ -1,0 +1,9 @@
+{
+    "latestQuoteQueryPlan":  [
+                                 "SEARCH q USING INDEX IX_Quotes_AuthorId (AuthorId=?)",
+                                 "USE TEMP B-TREE FOR ORDER BY"
+                             ],
+    "recentQuotesCountQueryPlan":  [
+                                       "SCAN Quotes"
+                                   ]
+}
