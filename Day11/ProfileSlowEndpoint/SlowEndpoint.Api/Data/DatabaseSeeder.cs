@@ -10,6 +10,15 @@ public static class DatabaseSeeder
         CancellationToken cancellationToken = default)
     {
         await context.Database.EnsureCreatedAsync(cancellationToken);
+        await context.Database.ExecuteSqlRawAsync(
+        """
+        CREATE INDEX IF NOT EXISTS IX_Quotes_AuthorId_CreatedAt
+        ON Quotes (AuthorId, CreatedAt DESC);
+
+        CREATE INDEX IF NOT EXISTS IX_Quotes_CreatedAt
+        ON Quotes (CreatedAt);
+        """,
+        cancellationToken);
 
         if (await context.Authors.AnyAsync(cancellationToken))
         {

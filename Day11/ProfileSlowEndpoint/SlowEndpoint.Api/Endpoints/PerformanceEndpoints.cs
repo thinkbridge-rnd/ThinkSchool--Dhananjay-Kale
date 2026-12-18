@@ -1,6 +1,7 @@
 
 using Microsoft.EntityFrameworkCore;
 using SlowEndpoint.Api.Data;
+using SlowEndpoint.Api.Models;
 
 namespace SlowEndpoint.Api.Endpoints;
 
@@ -13,38 +14,43 @@ public static class PerformanceEndpoints
             PerformanceDbContext context,
             CancellationToken cancellationToken) =>
         {
-            // Query 1: Retrieve all authors.
-            var authors = await context.Authors
-                .AsNoTracking()
-                .OrderBy(author => author.Id)
+            var authorRows = await context.Database
+                .SqlQueryRaw<AuthorLatestQuoteDto>(
+                    """
+                    SELECT
+                        a.Id AS AuthorId,
+                        a.Name AS AuthorName,
+                        q.Id AS LatestQuoteId,
+                        q.Text AS LatestQuoteText,
+                        q.CreatedAt AS LatestQuoteCreatedAt
+                    FROM Authors AS a
+                    LEFT JOIN Quotes AS q
+                        ON q.Id = (
+                            SELECT q2.Id
+                            FROM Quotes AS q2
+                            WHERE q2.AuthorId = a.Id
+                            ORDER BY q2.CreatedAt DESC
+                            LIMIT 1
+                        )
+                    ORDER BY a.Id;
+                    """)
                 .ToListAsync(cancellationToken);
 
-            var results = new List<object>();
-
-            // N+1: One additional database query per author.
-            foreach (var author in authors)
+            var authors = authorRows.Select(author => new
             {
-                var latestQuote = await context.Quotes
-                    .AsNoTracking()
-                    .Where(quote => quote.AuthorId == author.Id)
-                    .OrderByDescending(quote => quote.CreatedAt)
-                    .Select(quote => new
+                Id = author.AuthorId,
+                Name = author.AuthorName,
+
+                LatestQuote = author.LatestQuoteId == null
+                    ? null
+                    : new
                     {
-                        quote.Id,
-                        quote.Text,
-                        quote.CreatedAt
-                    })
-                    .FirstOrDefaultAsync(cancellationToken);
+                        Id = author.LatestQuoteId,
+                        Text = author.LatestQuoteText,
+                        CreatedAt = author.LatestQuoteCreatedAt
+                    }
+            }).ToList();
 
-                results.Add(new
-                {
-                    author.Id,
-                    author.Name,
-                    LatestQuote = latestQuote
-                });
-            }
-
-            // Missing-index query: CreatedAt has no index.
             var cutoff = DateTime.UtcNow.AddDays(-30);
 
             var recentQuoteCount = await context.Quotes
@@ -57,7 +63,7 @@ public static class PerformanceEndpoints
             {
                 TotalAuthors = authors.Count,
                 RecentQuoteCount = recentQuoteCount,
-                Authors = results
+                Authors = authors
             });
         });
         app.MapGet("/api/performance/query-plan", async (
@@ -70,19 +76,11 @@ public static class PerformanceEndpoints
             {
                 var connection = context.Database.GetDbConnection();
 
-                async Task<List<string>> ReadPlanAsync(
-                    string sql,
-                    string parameterName,
-                    object parameterValue)
+                async Task<List<string>> ReadPlanAsync(string sql)
                 {
                     await using var command = connection.CreateCommand();
 
                     command.CommandText = $"EXPLAIN QUERY PLAN {sql}";
-
-                    var parameter = command.CreateParameter();
-                    parameter.ParameterName = parameterName;
-                    parameter.Value = parameterValue;
-                    command.Parameters.Add(parameter);
 
                     var details = new List<string>();
 
@@ -97,31 +95,36 @@ public static class PerformanceEndpoints
                     return details;
                 }
 
-                var latestQuotePlan = await ReadPlanAsync(
+                var optimizedLatestQuotePlan = await ReadPlanAsync(
                     """
-                    SELECT "q"."Id", "q"."Text", "q"."CreatedAt"
-                    FROM "Quotes" AS "q"
-                    WHERE "q"."AuthorId" = @authorId
-                    ORDER BY "q"."CreatedAt" DESC
-                    LIMIT 1;
-                    """,
-                    "@authorId",
-                    1);
-
-                var cutoff = DateTime.UtcNow.AddDays(-30);
+                    SELECT
+                        a.Id AS AuthorId,
+                        a.Name AS AuthorName,
+                        q.Id AS LatestQuoteId,
+                        q.Text AS LatestQuoteText,
+                        q.CreatedAt AS LatestQuoteCreatedAt
+                    FROM Authors AS a
+                    LEFT JOIN Quotes AS q
+                        ON q.Id = (
+                            SELECT q2.Id
+                            FROM Quotes AS q2
+                            WHERE q2.AuthorId = a.Id
+                            ORDER BY q2.CreatedAt DESC
+                            LIMIT 1
+                        )
+                    ORDER BY a.Id;
+                    """);
 
                 var recentQuotesPlan = await ReadPlanAsync(
                     """
                     SELECT COUNT(*)
-                    FROM "Quotes"
-                    WHERE "CreatedAt" >= @cutoff;
-                    """,
-                    "@cutoff",
-                    cutoff);
+                    FROM Quotes
+                    WHERE CreatedAt >= datetime('now', '-30 days');
+                    """);
 
                 return Results.Ok(new
                 {
-                    LatestQuoteQueryPlan = latestQuotePlan,
+                    OptimizedLatestQuoteQueryPlan = optimizedLatestQuotePlan,
                     RecentQuotesCountQueryPlan = recentQuotesPlan
                 });
             }
@@ -130,6 +133,7 @@ public static class PerformanceEndpoints
                 await context.Database.CloseConnectionAsync();
             }
         });
+
 
         return app;
     }

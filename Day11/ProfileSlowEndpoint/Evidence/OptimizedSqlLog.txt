@@ -1,0 +1,109 @@
+# Optimized SQL Execution Evidence – Day 11
+
+## 1. Objective
+
+The objective was to eliminate the N+1 query problem and reduce database execution overhead in the slow endpoint.
+
+## 2. Previous implementation
+
+The baseline endpoint executed approximately 102 SQL commands per request:
+
+- 1 query to retrieve authors.
+- 100 individual queries to retrieve each author's latest quote.
+- 1 query to count recent quotes.
+
+This caused unnecessary database round trips.
+
+## 3. Optimized implementation
+
+The optimized endpoint now executes only **2 SQL queries per request**.
+
+### Query 1 – Retrieve authors and their latest quotes
+
+```sql
+SELECT
+    a.Id AS AuthorId,
+    a.Name AS AuthorName,
+    q.Id AS LatestQuoteId,
+    q.Text AS LatestQuoteText,
+    q.CreatedAt AS LatestQuoteCreatedAt
+FROM Authors AS a
+LEFT JOIN Quotes AS q
+    ON q.Id = (
+        SELECT q2.Id
+        FROM Quotes AS q2
+        WHERE q2.AuthorId = a.Id
+        ORDER BY q2.CreatedAt DESC
+        LIMIT 1
+    )
+ORDER BY a.Id;
+```
+
+**How it works:**
+
+- Retrieves all authors in one query.
+- Uses a correlated subquery to find each author's latest quote.
+- Uses `ORDER BY CreatedAt DESC LIMIT 1` to select the latest quote.
+- Eliminates the 100 separate latest-quote queries.
+
+### Query 2 – Count recent quotes
+
+```sql
+SELECT COUNT(*)
+FROM Quotes
+WHERE CreatedAt >= @cutoff;
+```
+
+This calculates the number of quotes created within the last 30 days.
+
+## 4. Index creation evidence
+
+The application creates the following indexes if they do not already exist:
+
+```sql
+CREATE INDEX IF NOT EXISTS IX_Quotes_AuthorId_CreatedAt
+ON Quotes (AuthorId, CreatedAt DESC);
+
+CREATE INDEX IF NOT EXISTS IX_Quotes_CreatedAt
+ON Quotes (CreatedAt);
+```
+
+**Purpose:**
+
+- `IX_Quotes_AuthorId_CreatedAt`: Supports filtering quotes by author and retrieving the latest quote efficiently.
+- `IX_Quotes_CreatedAt`: Supports filtering recent quotes by creation date.
+
+The original `IX_Quotes_AuthorId` index is retained.
+
+## 5. Observed SQL execution timings
+
+From the captured EF Core SQL log for an individual request:
+
+- Optimized author/latest-quote query: approximately 2 ms.
+- Recent-quote count query: approximately 6 ms.
+- Total endpoint database commands: 2.
+
+These are timings from an individual logged request, not the concurrent k6 benchmark measurements.
+
+## 6. Result
+
+The optimized implementation reduced the number of database commands from approximately 102 to 2 per request.
+
+The final clean k6 benchmark (5 virtual users, 30 seconds) recorded:
+
+- Baseline p99: 138.9955 ms.
+- Optimized p99: 9.98 ms.
+- Improvement: 13.93×.
+- Successful HTTP checks: 40,011.
+- Failed checks: 0.
+
+The 10× p99 improvement target was achieved in this benchmark run.
+
+## 7. Additional evidence
+
+- `OptimizedSqlLog-Raw.txt`: Original unfiltered EF Core log.
+- `OptimizedBenchmark-Clean-Run3.json`: Final successful benchmark.
+- `BaselineBenchmark.json`: Baseline benchmark.
+- `ExecutionPlan.txt` and `ExecutionPlan.json`: Original execution-plan evidence.
+
+The actual optimized correlated-query execution plan is maintained separately as after-plan evidence.
