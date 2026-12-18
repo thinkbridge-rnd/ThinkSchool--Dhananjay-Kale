@@ -27,6 +27,7 @@ namespace OrderRefactoring_1.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<decimal>("CurrentBalance")
+                        .IsConcurrencyToken()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Email")
@@ -138,6 +139,7 @@ namespace OrderRefactoring_1.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<int>("StockQuantity")
+                        .IsConcurrencyToken()
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");

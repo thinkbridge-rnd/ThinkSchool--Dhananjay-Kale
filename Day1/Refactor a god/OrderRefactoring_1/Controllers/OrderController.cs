@@ -1,6 +1,7 @@
 
 using Microsoft.AspNetCore.Mvc;
 using OrderRefactoring_1.DTOs;
+using OrderRefactoring_1.Exceptions;
 using OrderRefactoring_1.Services;
 
 namespace OrderRefactoring_1.Controllers
@@ -24,9 +25,18 @@ namespace OrderRefactoring_1.Controllers
         [ProducesResponseType(
             typeof(CreateOrderResponse),
             StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(
+            typeof(ErrorResponse),
+            StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(
+            typeof(ErrorResponse),
+            StatusCodes.Status404NotFound)]
+        [ProducesResponseType(
+            typeof(ErrorResponse),
+            StatusCodes.Status409Conflict)]
+        [ProducesResponseType(
+            typeof(ProblemDetails),
+            StatusCodes.Status500InternalServerError)]
         public async Task<ActionResult<CreateOrderResponse>> CreateOrder(
             [FromBody] CreateOrderRequest request,
             CancellationToken cancellationToken)
@@ -43,40 +53,43 @@ namespace OrderRefactoring_1.Controllers
 
                 return Ok(response);
             }
-            catch (ArgumentException ex)
-            {
-                _logger.LogWarning(
-                    ex,
-                    "Invalid order request.");
-
-                return BadRequest(new
-                {
-                    success = false,
-                    message = ex.Message
-                });
-            }
-            catch (KeyNotFoundException ex)
+            // Only order exceptions are caught: their messages are safe for
+            // clients. Anything else is logged by UseExceptionHandler and
+            // returned as a ProblemDetails 500 without details.
+            catch (OrderNotFoundException ex)
             {
                 _logger.LogWarning(
                     ex,
                     "Customer or product not found.");
 
-                return NotFound(new
+                return NotFound(new ErrorResponse
                 {
-                    success = false,
-                    message = ex.Message
+                    Success = false,
+                    Message = ex.Message
                 });
             }
-            catch (InvalidOperationException ex)
+            catch (OrderConcurrencyException ex)
             {
                 _logger.LogWarning(
                     ex,
-                    "Order validation failed.");
+                    "Order conflicted with other orders.");
 
-                return BadRequest(new
+                return Conflict(new ErrorResponse
                 {
-                    success = false,
-                    message = ex.Message
+                    Success = false,
+                    Message = ex.Message
+                });
+            }
+            catch (OrderException ex)
+            {
+                _logger.LogWarning(
+                    ex,
+                    "Order request rejected.");
+
+                return BadRequest(new ErrorResponse
+                {
+                    Success = false,
+                    Message = ex.Message
                 });
             }
         }

@@ -10,6 +10,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Register Controllers
 builder.Services.AddControllers();
 
+// Unexpected exceptions become a ProblemDetails 500 response
+builder.Services.AddProblemDetails();
+
 // Configure SQLite Database
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(
@@ -18,15 +21,19 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // Register Repository
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 
-// Register Service
+// Register Services
 builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<IOrderRequestValidator, OrderRequestValidator>();
+builder.Services.AddScoped<ICustomerCreditService, CustomerCreditService>();
+builder.Services.AddScoped<IInventoryService, InventoryService>();
+builder.Services.AddScoped<IOrderPricingCalculator, OrderPricingCalculator>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Seed development test data
+// Prepare the development database: create or update the schema, then seed
 if (app.Environment.IsDevelopment())
 {
     using (var scope = app.Services.CreateScope())
@@ -34,11 +41,15 @@ if (app.Environment.IsDevelopment())
         var db = scope.ServiceProvider
             .GetRequiredService<ApplicationDbContext>();
 
+        await db.Database.MigrateAsync();
         await SeedData.InitializeAsync(db);
     }
 }
 
 // Configure Middleware
+// Logs unhandled exceptions and hides their details from clients
+app.UseExceptionHandler();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
