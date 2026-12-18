@@ -1,0 +1,62 @@
+warn: 17-12-2026 15:22:19.104 CoreEventId.SensitiveDataLoggingEnabledWarning[10400] (Microsoft.EntityFrameworkCore.Infrastructure)
+      Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+info: 17-12-2026 15:22:19.255 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executed DbCommand (11ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "type" = 'table' AND "rootpage" IS NOT NULL;
+info: 17-12-2026 15:22:19.527 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Quotes" AS "q")
+==========================================
+ EF CORE QUERY TRANSLATION DEMONSTRATION
+==========================================
+
+========== FULL ENTITY QUERY ==========
+info: 17-12-2026 15:22:19.612 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "q"."Id", "q"."Author", "q"."CreatedAt", "q"."Text"
+      FROM "Quotes" AS "q"
+      ORDER BY "q"."Id"
+Id: 1, Author: Albert Einstein, Text: Life is like riding a bicycle. To keep your balance, you must keep moving., CreatedAt: 2026-01-10T10:00:00.0000000
+Id: 2, Author: Mahatma Gandhi, Text: Be the change that you wish to see in the world., CreatedAt: 2026-02-15T11:30:00.0000000
+Id: 3, Author: Albert Einstein, Text: Imagination is more important than knowledge., CreatedAt: 2026-03-20T09:15:00.0000000
+Id: 4, Author: Steve Jobs, Text: Stay hungry, stay foolish., CreatedAt: 2026-04-05T14:00:00.0000000
+Id: 5, Author: A. P. J. Abdul Kalam, Text: Dream, dream, dream. Dreams transform into thoughts and thoughts result in action., CreatedAt: 2026-05-12T08:45:00.0000000
+
+========== DTO PROJECTION ==========
+info: 17-12-2026 15:22:19.684 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "q"."Author", "q"."CreatedAt"
+      FROM "Quotes" AS "q"
+      ORDER BY "q"."Id"
+Author: Albert Einstein, CreatedAt: 2026-01-10T10:00:00.0000000
+Author: Mahatma Gandhi, CreatedAt: 2026-02-15T11:30:00.0000000
+Author: Albert Einstein, CreatedAt: 2026-03-20T09:15:00.0000000
+Author: Steve Jobs, CreatedAt: 2026-04-05T14:00:00.0000000
+Author: A. P. J. Abdul Kalam, CreatedAt: 2026-05-12T08:45:00.0000000
+
+========== CLIENT-SIDE EVALUATION ==========
+
+--- BEFORE: Accidental client-side filtering ---
+info: 17-12-2026 15:22:19.690 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "q"."Id", "q"."Author", "q"."CreatedAt", "q"."Text"
+      FROM "Quotes" AS "q"
+      ORDER BY "q"."Id"
+Records loaded from database: 5
+Records remaining after in-memory filtering: 3
+
+--- AFTER: Filtering translated to SQL ---
+info: 17-12-2026 15:22:19.716 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "q"."Id", "q"."Author", "q"."CreatedAt", "q"."Text"
+      FROM "Quotes" AS "q"
+      WHERE "q"."Author" LIKE 'A%'
+      ORDER BY "q"."Id"
+Records returned by database: 3
+Author: Albert Einstein
+Author: Albert Einstein
+Author: A. P. J. Abdul Kalam
+
+All demonstrations completed.

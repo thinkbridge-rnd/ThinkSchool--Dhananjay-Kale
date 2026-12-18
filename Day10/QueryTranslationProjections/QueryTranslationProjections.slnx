@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/QueryTranslationProjections/QueryTranslationProjections.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/QueryTranslationProjections.Tests/QueryTranslationProjections.Tests.csproj" />
+  </Folder>
+</Solution>
