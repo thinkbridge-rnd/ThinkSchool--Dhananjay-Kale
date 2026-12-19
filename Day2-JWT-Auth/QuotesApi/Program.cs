@@ -5,8 +5,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.AddInfrastructure();
 builder.AddJwtAuthentication();
+builder.AddSerilogLogging();
 
 var app = builder.Build();
+app.UseCorrelatedRequestLogging();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseAuthentication();

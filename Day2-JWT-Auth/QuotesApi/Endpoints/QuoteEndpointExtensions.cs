@@ -9,6 +9,8 @@ namespace QuotesApi.Endpoints;
 
 public static class QuoteEndpointExtensions
 {
+    public const string CreateQuoteLoggerCategory = "QuotesApi.Endpoints.CreateQuote";
+
     public static WebApplication MapQuoteEndpoints(this WebApplication app)
     {
         var quotes = app.MapGroup("/api/quotes").WithTags("Quotes");
@@ -67,15 +69,23 @@ public static class QuoteEndpointExtensions
         .RequireAuthorization(ApiPolicies.QuotesWrite);
 
         quotes.MapPost("", async Task<Results<Created<QuoteResponse>, ValidationProblem>> (
-            CreateQuoteRequest request, IQuoteRepository repository, CancellationToken cancellationToken) =>
+            CreateQuoteRequest request, IQuoteRepository repository, ILoggerFactory loggerFactory, CancellationToken cancellationToken) =>
         {
+            var logger = loggerFactory.CreateLogger(CreateQuoteLoggerCategory);
+            logger.LogInformation("Received create-quote request");
+
             var result = Quote.Create(request.Author, request.Text);
             if (!result.IsSuccess)
             {
+                logger.LogWarning(
+                    "Quote validation failed for field {Field}", result.Error!.Field);
                 return ToValidationProblem(result.Error!);
             }
 
+            logger.LogInformation("Quote passed domain validation");
+
             var quote = await repository.CreateAsync(result.Value, cancellationToken);
+            logger.LogInformation("Quote {QuoteId} created", quote.Id);
             var response = ToResponse(quote);
             return TypedResults.Created($"/api/quotes/{quote.Id}", response);
         })
