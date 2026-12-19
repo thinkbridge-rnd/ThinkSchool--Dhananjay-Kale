@@ -4,6 +4,8 @@ using QuotesApi.Features.Authors.Commands;
 using QuotesApi.Features.Quotes.Commands;
 using QuotesApi.Features.Quotes.Queries;
 using QuotesApi.Features.Authors.Queries;
+using QuotesApi.Features.Authors.Dapper;
+using System.Diagnostics;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +22,7 @@ builder.Services.AddScoped<CreateQuoteHandler>();
 // Register query handlers
 builder.Services.AddScoped<GetQuoteByIdHandler>();
 builder.Services.AddScoped<GetAuthorSummaryHandler>();
+builder.Services.AddScoped<GetAuthorSummaryDapperHandler>();
 
 var app = builder.Build();
 
@@ -92,6 +95,77 @@ app.MapGet("/api/authors/{id:int}/summary", async (
         ? Results.NotFound()
         : Results.Ok(summary);
 });
+
+// Get Author Summary using Dapper
+app.MapGet("/api/authors/{id:int}/summary/dapper", async (
+    int id,
+    GetAuthorSummaryDapperHandler handler,
+    CancellationToken cancellationToken) =>
+{
+    var summary = await handler.Handle(
+        new GetAuthorSummaryDapperQuery(id),
+        cancellationToken);
+
+    return summary is null
+        ? Results.NotFound()
+        : Results.Ok(summary);
+});
+
+
+// Temporary EF Core vs Dapper benchmark
+app.MapGet("/api/benchmark/author-summary/{id:int}", async (
+    int id,
+    GetAuthorSummaryHandler efHandler,
+    GetAuthorSummaryDapperHandler dapperHandler,
+    CancellationToken cancellationToken) =>
+{
+    const int warmupIterations = 10;
+    const int iterations = 100;
+
+    var query = new GetAuthorSummaryQuery(id);
+    var dapperQuery = new GetAuthorSummaryDapperQuery(id);
+
+    // Warm-up both implementations
+    for (var i = 0; i < warmupIterations; i++)
+    {
+        await efHandler.Handle(query, cancellationToken);
+        await dapperHandler.Handle(dapperQuery, cancellationToken);
+    }
+
+    // Measure EF Core
+    var efStopwatch = Stopwatch.StartNew();
+
+    for (var i = 0; i < iterations; i++)
+    {
+        await efHandler.Handle(query, cancellationToken);
+    }
+
+    efStopwatch.Stop();
+
+    // Measure Dapper
+    var dapperStopwatch = Stopwatch.StartNew();
+
+    for (var i = 0; i < iterations; i++)
+    {
+        await dapperHandler.Handle(dapperQuery, cancellationToken);
+    }
+
+    dapperStopwatch.Stop();
+
+    return Results.Ok(new
+    {
+        AuthorId = id,
+        WarmupIterations = warmupIterations,
+        MeasuredIterations = iterations,
+
+        EfCoreTotalMs = efStopwatch.Elapsed.TotalMilliseconds,
+        EfCoreAverageMs = efStopwatch.Elapsed.TotalMilliseconds / iterations,
+
+        DapperTotalMs = dapperStopwatch.Elapsed.TotalMilliseconds,
+        DapperAverageMs = dapperStopwatch.Elapsed.TotalMilliseconds / iterations
+    });
+});
+
 
 app.Run();
 

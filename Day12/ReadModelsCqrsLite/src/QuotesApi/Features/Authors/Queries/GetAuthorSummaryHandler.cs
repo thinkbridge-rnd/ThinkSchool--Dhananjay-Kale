@@ -28,10 +28,12 @@ public class GetAuthorSummaryHandler
                 author.Quotes.Count(),
                 author.Quotes
                     .OrderByDescending(quote => quote.CreatedAtUtc)
+                    .ThenByDescending(quote => quote.Id)
                     .Select(quote => quote.Text)
                     .FirstOrDefault(),
                 author.Quotes
                     .OrderByDescending(quote => quote.CreatedAtUtc)
+                    .ThenByDescending(quote => quote.Id)
                     .Select(quote => (DateTime?)quote.CreatedAtUtc)
                     .FirstOrDefault()))
             .FirstOrDefaultAsync(cancellationToken);
