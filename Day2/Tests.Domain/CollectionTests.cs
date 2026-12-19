@@ -1,5 +1,4 @@
-﻿
-using FluentAssertions;
+﻿using FluentAssertions;
 using QuotesApi.Models;
 
 namespace Tests.Domain;
@@ -14,7 +13,8 @@ public class CollectionTests
     {
         Action act = () => new Collection("", 1);
 
-        act.Should().Throw<ArgumentException>();
+        act.Should().Throw<ArgumentException>()
+            .WithMessage("Collection name cannot be empty.");
     }
 
     [Fact]
@@ -22,7 +22,8 @@ public class CollectionTests
     {
         Action act = () => new Collection(new string('A', 81), 1);
 
-        act.Should().Throw<ArgumentException>();
+        act.Should().Throw<ArgumentException>()
+            .WithMessage("*between 3 and 80 characters*");
     }
 
     [Fact]
@@ -34,7 +35,9 @@ public class CollectionTests
 
         Action act = () => collection.AddItem(51, AddedAt);
 
-        act.Should().Throw<InvalidOperationException>();
+        act.Should().Throw<InvalidOperationException>()
+            .WithMessage("*more than 50 items*");
+        collection.Items.Should().HaveCount(50);
     }
 
     [Fact]
@@ -45,7 +48,9 @@ public class CollectionTests
 
         Action act = () => collection.AddItem(1, AddedAt);
 
-        act.Should().Throw<InvalidOperationException>();
+        act.Should().Throw<InvalidOperationException>()
+            .WithMessage("Quote already exists in the collection.");
+        collection.Items.Should().ContainSingle();
     }
 
     [Fact]
@@ -55,7 +60,8 @@ public class CollectionTests
 
         Action act = () => collection.RemoveItem(99);
 
-        act.Should().Throw<InvalidOperationException>();
+        act.Should().Throw<InvalidOperationException>()
+            .WithMessage("Quote not found in the collection.");
     }
 
     [Fact]
