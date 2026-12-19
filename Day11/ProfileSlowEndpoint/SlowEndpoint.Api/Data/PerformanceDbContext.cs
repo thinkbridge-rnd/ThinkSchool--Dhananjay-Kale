@@ -34,12 +34,19 @@ public sealed class PerformanceDbContext(
                 .WithMany(author => author.Quotes)
                 .HasForeignKey(quote => quote.AuthorId);
 
-            // Keep the foreign-key index for author lookups.
             entity.HasIndex(quote => quote.AuthorId)
                 .HasDatabaseName("IX_Quotes_AuthorId");
 
-            // Intentionally do not create an index on CreatedAt.
-            // We will investigate its impact during profiling.
+            entity.HasIndex(quote => new
+                {
+                    quote.AuthorId,
+                    quote.CreatedAt
+                })
+                .IsDescending(false, true)
+                .HasDatabaseName("IX_Quotes_AuthorId_CreatedAt");
+
+            entity.HasIndex(quote => quote.CreatedAt)
+                .HasDatabaseName("IX_Quotes_CreatedAt");
         });
     }
 }

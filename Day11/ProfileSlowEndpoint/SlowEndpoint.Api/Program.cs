@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using SlowEndpoint.Api.Data;
 using SlowEndpoint.Api.Endpoints;
+using Microsoft.Extensions.Logging;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,7 +18,6 @@ var databasePath = Path.Combine(
 builder.Services.AddDbContext<PerformanceDbContext>(options =>
 {
     options.UseSqlite($"Data Source={databasePath}");
-    options.EnableDetailedErrors();
 });
 
 var app = builder.Build();
