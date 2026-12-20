@@ -31,7 +31,7 @@ dotnet user-secrets set "SeedUser:Email" "user@example.com" --project Day_2/Quot
 dotnet user-secrets set "SeedUser:Password" "<your development password>" --project Day_2/QuotesApi/QuotesApi.csproj
 ```
 
-In other environments, set the `Jwt__Key` environment variable. Issuer, audience and the token lifetime (15 minutes) are in `appsettings.json`.
+In other environments, set the `Jwt__Key` environment variable. Issuer, audience and the access-token lifetime (15 minutes) are in `appsettings.json`. The 7-day refresh-token lifetime is fixed in code (`TokenService.RefreshTokenLifetime`).
 
 ### Login
 
@@ -43,7 +43,15 @@ In other environments, set the `Jwt__Key` environment variable. Issuer, audience
 
 A wrong password and an unknown email both return `401`. Send the token as `Authorization: Bearer <access_token>`. Requests with a missing, invalid or expired token get `401` with a `WWW-Authenticate: Bearer ...` header.
 
-**The refresh token is not stored and cannot be redeemed.** It is a cryptographically random value, returned because the assignment requires it, but there is no refresh endpoint and the server keeps no record of it. To get a new access token, log in again.
+### Refresh and logout
+
+The refresh token is a 512-bit random value valid for 7 days. The server stores only its SHA-256 hash in the `RefreshTokens` table, never the raw value.
+
+- `POST /api/auth/refresh` with `{ "refreshToken": "..." }` returns a new access/refresh pair in the same shape as login. Each refresh token works once: the old one is revoked and its replacement's hash is recorded in `ReplacedByToken`. Unknown, expired and revoked tokens get `401`.
+- Presenting a refresh token that was already rotated is treated as theft. Every token from that login (its family) is revoked, a `SECURITY EVENT` warning is logged, and the user must log in again.
+- `POST /api/auth/logout` with `{ "refreshToken": "..." }` revokes that refresh token.
+
+`../REFRESH-TOKEN-EVIDENCE.md` maps each requirement to its code and tests.
 
 ### Postman checks
 

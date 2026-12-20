@@ -98,13 +98,18 @@ public sealed class ApplicationDbContext(
 {
     entity.HasKey(token => token.Id);
 
+    // Token holds the SHA-256 hex hash (64 chars), never the raw refresh token.
     entity.Property(token => token.Token)
         .HasMaxLength(128)
         .IsRequired();
 
+    // Unique: refresh and logout find the row by hash.
     entity.HasIndex(token => token.Token).IsUnique();
+
+    // Reuse detection revokes every active token WHERE FamilyId = @family.
     entity.HasIndex(token => token.FamilyId);
 
+    // Hash of the replacement token written during rotation.
     entity.Property(token => token.ReplacedByToken)
         .HasMaxLength(128);
 

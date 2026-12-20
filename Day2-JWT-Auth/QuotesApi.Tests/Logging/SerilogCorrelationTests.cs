@@ -8,8 +8,11 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using QuotesApi.Auth;
+using QuotesApi.Data;
 using QuotesApi.Endpoints;
 using QuotesApi.Middleware;
 using Serilog;
@@ -217,6 +220,65 @@ public sealed class SerilogCorrelationTests
             }
         }
     }
+
+    [Fact]
+    public async Task RefreshTokenReuse_LogsSecurityEventWithUserAndFamily()
+    {
+        using var host = new LoggingTestHost();
+        var client = host.Factory.CreateClient();
+
+        var login = await client.PostAsJsonAsync("/api/auth/login",
+            new { email = AuthTestHelpers.TestEmail, password = AuthTestHelpers.TestPassword });
+        login.EnsureSuccessStatusCode();
+        using var loginBody = JsonDocument.Parse(await login.Content.ReadAsStringAsync());
+        var refreshToken = loginBody.RootElement.GetProperty("refresh_token").GetString()!;
+
+        var rotation = await client.PostAsJsonAsync("/api/auth/refresh", new { refreshToken });
+        rotation.EnsureSuccessStatusCode();
+
+        // No security event for a normal rotation.
+        Assert.DoesNotContain(host.Sink.Events, IsRefreshTokenSecurityEvent);
+
+        var reuse = await client.PostAsJsonAsync("/api/auth/refresh", new { refreshToken });
+        Assert.Equal(HttpStatusCode.Unauthorized, reuse.StatusCode);
+
+        int userId;
+        Guid familyId;
+        await using (var scope = host.Factory.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var reused = await dbContext.RefreshTokens.AsNoTracking()
+                .SingleAsync(token => token.Token == TokenService.HashRefreshToken(refreshToken));
+            userId = reused.UserId;
+            familyId = reused.FamilyId;
+        }
+
+        var securityEvent = Assert.Single(host.Sink.Events, IsRefreshTokenSecurityEvent);
+        Assert.Equal(LogEventLevel.Warning, securityEvent.Level);
+        Assert.StartsWith("SECURITY EVENT: Refresh token reuse detected.", securityEvent.RenderMessage());
+        Assert.Equal(userId.ToString(), InMemoryLogSink.GetString(securityEvent, "UserId"));
+        Assert.Equal(familyId.ToString(), InMemoryLogSink.GetString(securityEvent, "FamilyId"));
+
+        // The event carries the request's correlation id, so it can be traced to the request.
+        Assert.Equal(
+            host.TraceIdentifierFor("POST", "/api/auth/refresh"),
+            InMemoryLogSink.GetString(securityEvent, CorrelationId));
+
+        var eventId = Assert.IsType<StructureValue>(securityEvent.Properties["EventId"]);
+        Assert.Contains(eventId.Properties, p =>
+            p.Name == "Id" &&
+            p.Value is ScalarValue { Value: int id } &&
+            id == AuthEndpointExtensions.RefreshTokenReuseDetected.Id);
+
+        // The event identifies the session without leaking the token or its hash.
+        var rendered = securityEvent.RenderMessage() + " " +
+            string.Join(" ", securityEvent.Properties.Select(p => $"{p.Key}={p.Value}"));
+        Assert.DoesNotContain(refreshToken, rendered);
+        Assert.DoesNotContain(TokenService.HashRefreshToken(refreshToken), rendered);
+    }
+
+    private static bool IsRefreshTokenSecurityEvent(LogEvent logEvent) =>
+        InMemoryLogSink.SourceContext(logEvent) == AuthEndpointExtensions.SecurityLogCategory;
 
     [Fact]
     public async Task Development_EmitsEfCoreSqlAtDebug_WithCorrelationId()
