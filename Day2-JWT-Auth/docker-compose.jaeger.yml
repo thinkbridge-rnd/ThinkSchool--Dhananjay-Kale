@@ -1,0 +1,23 @@
+# Local Jaeger for QuotesApi distributed tracing (Day 4 OpenTelemetry).
+#
+#   docker compose -f docker-compose.jaeger.yml up -d     # start
+#   docker compose -f docker-compose.jaeger.yml down      # stop
+#
+# QuotesApi exports via OTLP when OpenTelemetry__Otlp__Endpoint is set
+# (the "http"/"https" launch profiles set it to http://localhost:4317).
+# Jaeger UI: http://localhost:16686
+#
+# Traces are kept in memory and are lost when the container stops.
+name: quotesapi-tracing
+
+services:
+  jaeger:
+    image: jaegertracing/all-in-one:1.76.0
+    container_name: quotesapi-jaeger
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686" # Jaeger UI + query API
+      - "4317:4317"   # OTLP gRPC receiver
+      - "4318:4318"   # OTLP HTTP receiver
+    restart: unless-stopped

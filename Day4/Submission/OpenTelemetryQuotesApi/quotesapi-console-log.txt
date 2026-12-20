@@ -1,0 +1,699 @@
+Using launch settings from C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi\Properties\launchSettings.json...
+Building...
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (21ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (25ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+PRAGMA journal_mode = 'wal';
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (22ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+PRAGMA journal_mode = 'wal';
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteScalar'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteScalar' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteScalar' (1ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsLock' AND "type" = 'table';
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS "__EFMigrationsLock" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK___EFMigrationsLock" PRIMARY KEY,
+    "Timestamp" TEXT NOT NULL
+);
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS "__EFMigrationsLock" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK___EFMigrationsLock" PRIMARY KEY,
+    "Timestamp" TEXT NOT NULL
+);
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteScalar'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteScalar' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteScalar' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-20 08:49:05.4474816+00:00');
+SELECT changes();
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT OR IGNORE INTO "__EFMigrationsLock"("Id", "Timestamp") VALUES(1, '2026-12-20 08:49:05.4474816+00:00');
+SELECT changes();
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
+    "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,
+    "ProductVersion" TEXT NOT NULL
+);
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
+    "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,
+    "ProductVersion" TEXT NOT NULL
+);
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteScalar'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteScalar' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteScalar' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 4ms reading results.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE "Quotes" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Quotes" PRIMARY KEY AUTOINCREMENT,
+    "Author" TEXT NOT NULL,
+    "Text" TEXT NOT NULL
+);
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE "Quotes" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Quotes" PRIMARY KEY AUTOINCREMENT,
+    "Author" TEXT NOT NULL,
+    "Text" TEXT NOT NULL
+);
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261207062422_InitialCreate', '10.0.0');
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261207062422_InitialCreate', '10.0.0');
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE "Collections" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Collections" PRIMARY KEY AUTOINCREMENT,
+    "Name" TEXT NOT NULL,
+    "OwnerId" INTEGER NOT NULL
+);
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE "Collections" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Collections" PRIMARY KEY AUTOINCREMENT,
+    "Name" TEXT NOT NULL,
+    "OwnerId" INTEGER NOT NULL
+);
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE "CollectionItems" (
+    "QuoteId" INTEGER NOT NULL,
+    "CollectionId" INTEGER NOT NULL,
+    "AddedAt" TEXT NOT NULL,
+    CONSTRAINT "PK_CollectionItems" PRIMARY KEY ("CollectionId", "QuoteId"),
+    CONSTRAINT "FK_CollectionItems_Collections_CollectionId" FOREIGN KEY ("CollectionId") REFERENCES "Collections" ("Id") ON DELETE CASCADE
+);
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE "CollectionItems" (
+    "QuoteId" INTEGER NOT NULL,
+    "CollectionId" INTEGER NOT NULL,
+    "AddedAt" TEXT NOT NULL,
+    CONSTRAINT "PK_CollectionItems" PRIMARY KEY ("CollectionId", "QuoteId"),
+    CONSTRAINT "FK_CollectionItems_Collections_CollectionId" FOREIGN KEY ("CollectionId") REFERENCES "Collections" ("Id") ON DELETE CASCADE
+);
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261208060812_AddCollections', '10.0.0');
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261208060812_AddCollections', '10.0.0');
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261208061313_FixCollectionItemQuoteId', '10.0.0');
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261208061313_FixCollectionItemQuoteId', '10.0.0');
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+ALTER TABLE "Quotes" ADD "IsDeleted" INTEGER NOT NULL DEFAULT 0;
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+ALTER TABLE "Quotes" ADD "IsDeleted" INTEGER NOT NULL DEFAULT 0;
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261208122807_QuoteRichModel', '10.0.0');
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261208122807_QuoteRichModel', '10.0.0');
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE "Users" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Users" PRIMARY KEY AUTOINCREMENT,
+    "Email" TEXT NOT NULL,
+    "PasswordHash" TEXT NOT NULL
+);
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE "Users" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Users" PRIMARY KEY AUTOINCREMENT,
+    "Email" TEXT NOT NULL,
+    "PasswordHash" TEXT NOT NULL
+);
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Users_Email" ON "Users" ("Email");
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Users_Email" ON "Users" ("Email");
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261208140749_AddUsers', '10.0.0');
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261208140749_AddUsers', '10.0.0');
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE "RefreshTokens" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_RefreshTokens" PRIMARY KEY AUTOINCREMENT,
+    "Token" TEXT NOT NULL,
+    "UserId" INTEGER NOT NULL,
+    "ExpiresAt" TEXT NOT NULL,
+    "RevokedAt" TEXT NULL,
+    "ReplacedByToken" TEXT NULL,
+    "FamilyId" TEXT NOT NULL,
+    CONSTRAINT "FK_RefreshTokens_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE "RefreshTokens" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_RefreshTokens" PRIMARY KEY AUTOINCREMENT,
+    "Token" TEXT NOT NULL,
+    "UserId" INTEGER NOT NULL,
+    "ExpiresAt" TEXT NOT NULL,
+    "RevokedAt" TEXT NULL,
+    "ReplacedByToken" TEXT NULL,
+    "FamilyId" TEXT NOT NULL,
+    CONSTRAINT "FK_RefreshTokens_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX "IX_RefreshTokens_FamilyId" ON "RefreshTokens" ("FamilyId");
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX "IX_RefreshTokens_FamilyId" ON "RefreshTokens" ("FamilyId");
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_RefreshTokens_Token" ON "RefreshTokens" ("Token");
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_RefreshTokens_Token" ON "RefreshTokens" ("Token");
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX "IX_RefreshTokens_UserId" ON "RefreshTokens" ("UserId");
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX "IX_RefreshTokens_UserId" ON "RefreshTokens" ("UserId");
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteNonQuery'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteNonQuery' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261209073435_AddRefreshTokens', '10.0.0');
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261209073435_AddRefreshTokens', '10.0.0');
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteScalar'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteScalar' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteScalar' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+DELETE FROM "__EFMigrationsLock";
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+DELETE FROM "__EFMigrationsLock";
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (1ms).
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@normalizedEmail='?' (Size = 16)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS "u"
+    WHERE "u"."Email" = @normalizedEmail)
+[14:19:05 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (4ms) [Parameters=[@normalizedEmail='?' (Size = 16)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS "u"
+    WHERE "u"."Email" = @normalizedEmail)
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:05 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 1ms reading results.
+[14:19:06 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:06 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:06 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:06 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@p0='?' (Size = 16), @p1='?' (Size = 60)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "Users" ("Email", "PasswordHash")
+VALUES (@p0, @p1)
+RETURNING "Id";
+[14:19:06 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 16), @p1='?' (Size = 60)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "Users" ("Email", "PasswordHash")
+VALUES (@p0, @p1)
+RETURNING "Id";
+[14:19:06 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:06 DBG] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 25ms reading results.
+[14:19:06 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] QuotesApi.Infrastructure.TracingStartupLogger: OpenTelemetry tracing: exporting spans via OTLP Grpc to http://localhost:4317
+[14:19:06 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.Hosting.Lifetime: Now listening on: http://localhost:5029
+[14:19:06 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.Hosting.Lifetime: Application started. Press Ctrl+C to shut down.
+[14:19:06 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.Hosting.Lifetime: Hosting environment: Development
+[14:19:06 INF] [CorrelationId: ] [TraceId: ] [SpanId: ] Microsoft.Hosting.Lifetime: Content root path: C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi
+[14:19:06 INF] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: 6fb4fb8c70a98ff3] QuotesApi.Middleware.CorrelationIdLoggingMiddleware: Handling GET /api/quotes
+[14:19:06 DBG] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: b6848974b6387f49] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:06 DBG] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: b6848974b6387f49] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:06 DBG] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: 7d3ff6aaa0876c16] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (4ms).
+[14:19:06 DBG] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: 7d3ff6aaa0876c16] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Quotes" AS "q"
+WHERE NOT ("q"."IsDeleted")
+[14:19:06 INF] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: 7d3ff6aaa0876c16] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (18ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Quotes" AS "q"
+WHERE NOT ("q"."IsDeleted")
+[14:19:06 DBG] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: b6848974b6387f49] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:06 DBG] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: b6848974b6387f49] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 0ms reading results.
+[14:19:06 DBG] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: b6848974b6387f49] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:06 DBG] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: b6848974b6387f49] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:06 DBG] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: 8b3b1a73678feae2] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:06 DBG] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: 8b3b1a73678feae2] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"
+FROM "Quotes" AS "q"
+WHERE NOT ("q"."IsDeleted")
+ORDER BY "q"."Id"
+LIMIT @p0 OFFSET @p
+[14:19:06 INF] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: 8b3b1a73678feae2] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"
+FROM "Quotes" AS "q"
+WHERE NOT ("q"."IsDeleted")
+ORDER BY "q"."Id"
+LIMIT @p0 OFFSET @p
+[14:19:06 DBG] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: b6848974b6387f49] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:06 DBG] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: b6848974b6387f49] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 0ms reading results.
+[14:19:06 INF] [CorrelationId: 0HNQUEODKGD2A:00000001] [TraceId: 11bb5d6178c45b1dd5c46127927ca655] [SpanId: 6fb4fb8c70a98ff3] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/quotes responded 200 in 218.5654 ms
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 30ac1275b52d3d7a] QuotesApi.Middleware.CorrelationIdLoggingMiddleware: Handling GET /api/quotes
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 0e4052f9f6857727] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 0e4052f9f6857727] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 096bd9261ea0579a] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 096bd9261ea0579a] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Quotes" AS "q"
+WHERE NOT ("q"."IsDeleted")
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 096bd9261ea0579a] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Quotes" AS "q"
+WHERE NOT ("q"."IsDeleted")
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 0e4052f9f6857727] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 0e4052f9f6857727] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 0ms reading results.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 0e4052f9f6857727] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 0e4052f9f6857727] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 59df13e769f415c8] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 59df13e769f415c8] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"
+FROM "Quotes" AS "q"
+WHERE NOT ("q"."IsDeleted")
+ORDER BY "q"."Id"
+LIMIT @p0 OFFSET @p
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 59df13e769f415c8] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"
+FROM "Quotes" AS "q"
+WHERE NOT ("q"."IsDeleted")
+ORDER BY "q"."Id"
+LIMIT @p0 OFFSET @p
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 0e4052f9f6857727] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 0e4052f9f6857727] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 0ms reading results.
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2B:00000001] [TraceId: 638fb0bc2cce30b1d5c00f95a00c57d9] [SpanId: 30ac1275b52d3d7a] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/quotes responded 200 in 11.4439 ms
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2C:00000001] [TraceId: 1e6624e23833ce2ed9a34de9e0975b73] [SpanId: 1616fb7303748e65] QuotesApi.Middleware.CorrelationIdLoggingMiddleware: Handling POST /api/quotes
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2C:00000001] [TraceId: 1e6624e23833ce2ed9a34de9e0975b73] [SpanId: 1616fb7303748e65] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP POST /api/quotes responded 401 in 24.2221 ms
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: a5a4c229b642739f] QuotesApi.Middleware.CorrelationIdLoggingMiddleware: Handling POST /api/auth/login
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: a5a4c229b642739f] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: a5a4c229b642739f] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: 7f960db00a4f94d7] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: 7f960db00a4f94d7] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@email='?' (Size = 16)], CommandType='Text', CommandTimeout='30']
+SELECT "u"."Id", "u"."Email", "u"."PasswordHash"
+FROM "Users" AS "u"
+WHERE "u"."Email" = @email
+LIMIT 2
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: 7f960db00a4f94d7] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (4ms) [Parameters=[@email='?' (Size = 16)], CommandType='Text', CommandTimeout='30']
+SELECT "u"."Id", "u"."Email", "u"."PasswordHash"
+FROM "Users" AS "u"
+WHERE "u"."Email" = @email
+LIMIT 2
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: a5a4c229b642739f] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: a5a4c229b642739f] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 1ms reading results.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: a5a4c229b642739f] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: a5a4c229b642739f] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: 1520edfb33933e79] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: 1520edfb33933e79] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5)
+RETURNING "Id";
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: 1520edfb33933e79] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5)
+RETURNING "Id";
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: a5a4c229b642739f] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: a5a4c229b642739f] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 3ms reading results.
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2D:00000001] [TraceId: e5d67f0801d7b558e06b87f63a623c1d] [SpanId: a5a4c229b642739f] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP POST /api/auth/login responded 200 in 436.5364 ms
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2E:00000001] [TraceId: 72caafdf603989431e88e7fb8db667c4] [SpanId: 29205c38792af15b] QuotesApi.Middleware.CorrelationIdLoggingMiddleware: Handling POST /api/quotes
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2E:00000001] [TraceId: 72caafdf603989431e88e7fb8db667c4] [SpanId: 29205c38792af15b] QuotesApi.Endpoints.CreateQuote: Received create-quote request
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2E:00000001] [TraceId: 72caafdf603989431e88e7fb8db667c4] [SpanId: 29205c38792af15b] QuotesApi.Endpoints.CreateQuote: Quote passed domain validation
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2E:00000001] [TraceId: 72caafdf603989431e88e7fb8db667c4] [SpanId: c38744aff1713ad5] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2E:00000001] [TraceId: 72caafdf603989431e88e7fb8db667c4] [SpanId: c38744aff1713ad5] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2E:00000001] [TraceId: 72caafdf603989431e88e7fb8db667c4] [SpanId: fdf62ea5f724de64] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2E:00000001] [TraceId: 72caafdf603989431e88e7fb8db667c4] [SpanId: fdf62ea5f724de64] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@p0='?' (Size = 12), @p1='?' (DbType = Boolean), @p2='?' (Size = 62)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")
+VALUES (@p0, @p1, @p2)
+RETURNING "Id";
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2E:00000001] [TraceId: 72caafdf603989431e88e7fb8db667c4] [SpanId: fdf62ea5f724de64] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (DbType = Boolean), @p2='?' (Size = 62)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")
+VALUES (@p0, @p1, @p2)
+RETURNING "Id";
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2E:00000001] [TraceId: 72caafdf603989431e88e7fb8db667c4] [SpanId: c38744aff1713ad5] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2E:00000001] [TraceId: 72caafdf603989431e88e7fb8db667c4] [SpanId: c38744aff1713ad5] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 1ms reading results.
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2E:00000001] [TraceId: 72caafdf603989431e88e7fb8db667c4] [SpanId: c38744aff1713ad5] QuotesApi.Repositories.QuoteRepository: Created quote 1 by Grace Hopper
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2E:00000001] [TraceId: 72caafdf603989431e88e7fb8db667c4] [SpanId: 29205c38792af15b] QuotesApi.Endpoints.CreateQuote: Quote 1 created
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2E:00000001] [TraceId: 72caafdf603989431e88e7fb8db667c4] [SpanId: 29205c38792af15b] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP POST /api/quotes responded 201 in 59.8820 ms
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2F:00000001] [TraceId: cb94bcf94c68a7fe7a52c31128d76170] [SpanId: cc30e554909e0e78] QuotesApi.Middleware.CorrelationIdLoggingMiddleware: Handling GET /api/quotes/999
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2F:00000001] [TraceId: cb94bcf94c68a7fe7a52c31128d76170] [SpanId: 9704a9cda32702a6] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2F:00000001] [TraceId: cb94bcf94c68a7fe7a52c31128d76170] [SpanId: 9704a9cda32702a6] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2F:00000001] [TraceId: cb94bcf94c68a7fe7a52c31128d76170] [SpanId: e8a156edfee166fa] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2F:00000001] [TraceId: cb94bcf94c68a7fe7a52c31128d76170] [SpanId: e8a156edfee166fa] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"
+FROM "Quotes" AS "q"
+WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id
+LIMIT 1
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2F:00000001] [TraceId: cb94bcf94c68a7fe7a52c31128d76170] [SpanId: e8a156edfee166fa] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT "q"."Id", "q"."Author", "q"."IsDeleted", "q"."Text"
+FROM "Quotes" AS "q"
+WHERE NOT ("q"."IsDeleted") AND "q"."Id" = @id
+LIMIT 1
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2F:00000001] [TraceId: cb94bcf94c68a7fe7a52c31128d76170] [SpanId: 9704a9cda32702a6] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2F:00000001] [TraceId: cb94bcf94c68a7fe7a52c31128d76170] [SpanId: 9704a9cda32702a6] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 0ms reading results.
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2F:00000001] [TraceId: cb94bcf94c68a7fe7a52c31128d76170] [SpanId: cc30e554909e0e78] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/quotes/999 responded 404 in 9.1678 ms
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2G:00000001] [TraceId: fff22ba0757a35eecc23e053452c3eb1] [SpanId: 8c9758699328ea84] QuotesApi.Middleware.CorrelationIdLoggingMiddleware: Handling POST /api/collections
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2G:00000001] [TraceId: fff22ba0757a35eecc23e053452c3eb1] [SpanId: d351e6221e5d2104] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2G:00000001] [TraceId: fff22ba0757a35eecc23e053452c3eb1] [SpanId: d351e6221e5d2104] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2G:00000001] [TraceId: fff22ba0757a35eecc23e053452c3eb1] [SpanId: b2945d8e2698e34c] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2G:00000001] [TraceId: fff22ba0757a35eecc23e053452c3eb1] [SpanId: b2945d8e2698e34c] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@p0='?' (Size = 12), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "Collections" ("Name", "OwnerId")
+VALUES (@p0, @p1)
+RETURNING "Id";
+[14:19:20 INF] [CorrelationId: 0HNQUEODKGD2G:00000001] [TraceId: fff22ba0757a35eecc23e053452c3eb1] [SpanId: b2945d8e2698e34c] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "Collections" ("Name", "OwnerId")
+VALUES (@p0, @p1)
+RETURNING "Id";
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2G:00000001] [TraceId: fff22ba0757a35eecc23e053452c3eb1] [SpanId: d351e6221e5d2104] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:20 DBG] [CorrelationId: 0HNQUEODKGD2G:00000001] [TraceId: fff22ba0757a35eecc23e053452c3eb1] [SpanId: d351e6221e5d2104] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 2ms reading results.
+[14:19:21 INF] [CorrelationId: 0HNQUEODKGD2G:00000001] [TraceId: fff22ba0757a35eecc23e053452c3eb1] [SpanId: d351e6221e5d2104] QuotesApi.Repositories.CollectionRepository: Created collection 1
+[14:19:21 INF] [CorrelationId: 0HNQUEODKGD2G:00000001] [TraceId: fff22ba0757a35eecc23e053452c3eb1] [SpanId: 8c9758699328ea84] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP POST /api/collections responded 201 in 28.3177 ms
+[14:19:21 INF] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: 6ab5950198b5b9ab] QuotesApi.Middleware.CorrelationIdLoggingMiddleware: Handling POST /api/collections/1/items
+[14:19:21 DBG] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: fc97eb77a3fdc860] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:21 DBG] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: fc97eb77a3fdc860] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:21 DBG] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: d8d5016f5ae89c1b] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:21 DBG] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: d8d5016f5ae89c1b] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT "c1"."Id", "c1"."Name", "c1"."OwnerId", "c0"."CollectionId", "c0"."QuoteId", "c0"."AddedAt"
+FROM (
+    SELECT "c"."Id", "c"."Name", "c"."OwnerId"
+    FROM "Collections" AS "c"
+    WHERE "c"."Id" = @id
+    LIMIT 1
+) AS "c1"
+LEFT JOIN "CollectionItems" AS "c0" ON "c1"."Id" = "c0"."CollectionId"
+ORDER BY "c1"."Id", "c0"."CollectionId"
+[14:19:21 INF] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: d8d5016f5ae89c1b] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT "c1"."Id", "c1"."Name", "c1"."OwnerId", "c0"."CollectionId", "c0"."QuoteId", "c0"."AddedAt"
+FROM (
+    SELECT "c"."Id", "c"."Name", "c"."OwnerId"
+    FROM "Collections" AS "c"
+    WHERE "c"."Id" = @id
+    LIMIT 1
+) AS "c1"
+LEFT JOIN "CollectionItems" AS "c0" ON "c1"."Id" = "c0"."CollectionId"
+ORDER BY "c1"."Id", "c0"."CollectionId"
+[14:19:21 DBG] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: fc97eb77a3fdc860] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:21 DBG] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: fc97eb77a3fdc860] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 5ms reading results.
+[14:19:21 DBG] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: 3dec88b2f6eb3c6c] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:21 DBG] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: 3dec88b2f6eb3c6c] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:21 DBG] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: 8baacd958720a667] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:21 DBG] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: 8baacd958720a667] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "CollectionItems" ("CollectionId", "QuoteId", "AddedAt")
+VALUES (@p0, @p1, @p2);
+[14:19:21 INF] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: 8baacd958720a667] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "CollectionItems" ("CollectionId", "QuoteId", "AddedAt")
+VALUES (@p0, @p1, @p2);
+[14:19:21 DBG] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: 3dec88b2f6eb3c6c] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:21 DBG] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: 3dec88b2f6eb3c6c] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 0ms reading results.
+[14:19:21 INF] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: 3dec88b2f6eb3c6c] QuotesApi.Repositories.CollectionRepository: Updated collection 1
+[14:19:21 INF] [CorrelationId: 0HNQUEODKGD2H:00000001] [TraceId: b500f433c17832e0fb42b3c27f096b09] [SpanId: 6ab5950198b5b9ab] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP POST /api/collections/1/items responded 200 in 95.6673 ms
+[14:19:21 INF] [CorrelationId: 0HNQUEODKGD2I:00000001] [TraceId: b199a28c8bb1b8f62e2548837b6bba05] [SpanId: d30ab05f0289dca0] QuotesApi.Middleware.CorrelationIdLoggingMiddleware: Handling POST /api/quotes
+[14:19:21 INF] [CorrelationId: 0HNQUEODKGD2I:00000001] [TraceId: b199a28c8bb1b8f62e2548837b6bba05] [SpanId: d30ab05f0289dca0] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP POST /api/quotes responded 401 in 5.1759 ms
+[14:19:33 INF] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: cb31352f12c33fad] QuotesApi.Middleware.CorrelationIdLoggingMiddleware: Handling POST /api/auth/login
+[14:19:33 DBG] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: cb31352f12c33fad] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:33 DBG] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: cb31352f12c33fad] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:33 DBG] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: fbf1aa179ea26553] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:33 DBG] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: fbf1aa179ea26553] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@email='?' (Size = 16)], CommandType='Text', CommandTimeout='30']
+SELECT "u"."Id", "u"."Email", "u"."PasswordHash"
+FROM "Users" AS "u"
+WHERE "u"."Email" = @email
+LIMIT 2
+[14:19:33 INF] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: fbf1aa179ea26553] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 16)], CommandType='Text', CommandTimeout='30']
+SELECT "u"."Id", "u"."Email", "u"."PasswordHash"
+FROM "Users" AS "u"
+WHERE "u"."Email" = @email
+LIMIT 2
+[14:19:33 DBG] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: cb31352f12c33fad] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:19:33 DBG] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: cb31352f12c33fad] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 0ms reading results.
+[14:19:33 DBG] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: cb31352f12c33fad] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:19:33 DBG] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: cb31352f12c33fad] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:19:33 DBG] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: 4e5747dbc649771e] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:19:33 DBG] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: 4e5747dbc649771e] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5)
+RETURNING "Id";
+[14:20:04 ERR] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: 4e5747dbc649771e] Microsoft.EntityFrameworkCore.Database.Command: Failed executing DbCommand (30,099ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5)
+RETURNING "Id";
+[14:20:04 ERR] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: cb31352f12c33fad] Microsoft.EntityFrameworkCore.Update: An exception occurred in the database while saving changes for context type 'QuotesApi.Data.ApplicationDbContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 5: 'database is locked'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 5: 'database is locked'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+[14:20:04 ERR] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: cb31352f12c33fad] QuotesApi.Middleware.ApiExceptionHandler: Unhandled exception for /api/auth/login
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 5: 'database is locked'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at QuotesApi.Endpoints.AuthEndpointExtensions.<>c.<<MapAuthEndpoints>b__4_0>d.MoveNext() in C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi\Endpoints\AuthEndpointExtensions.cs:line 69
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Http.RequestDelegateFactory.<TaskOfTToValueTaskOfObject>g__ExecuteAwaited|92_0[T](Task`1 task)
+   at Microsoft.AspNetCore.Http.Validation.ValidationEndpointFilterFactory.<>c__DisplayClass1_0.<<Create>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteValueTaskOfObject>g__ExecuteAwaited|130_0(ValueTask`1 valueTask, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+   at Microsoft.AspNetCore.Http.RequestDelegateFactory.<>c__DisplayClass102_2.<<HandleRequestBodyAndCompileRequestDelegateForJson>b__2>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+[14:20:04 ERR] [CorrelationId: 0HNQUEODKGD2J:00000001] [TraceId: 1d71dc4e35bbb415c4e08a50d1f2b9c6] [SpanId: cb31352f12c33fad] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP POST /api/auth/login responded 500 in 30263.9122 ms
+[14:20:04 INF] [CorrelationId: 0HNQUEODKGD2K:00000001] [TraceId: a6a9d790a1f7e14d7d56e23cc382441a] [SpanId: 823a77fad0cacb39] QuotesApi.Middleware.CorrelationIdLoggingMiddleware: Handling POST /api/quotes
+[14:20:04 INF] [CorrelationId: 0HNQUEODKGD2K:00000001] [TraceId: a6a9d790a1f7e14d7d56e23cc382441a] [SpanId: 823a77fad0cacb39] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP POST /api/quotes responded 401 in 0.7856 ms
+[14:20:25 INF] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: 04891b38ad704d6b] QuotesApi.Middleware.CorrelationIdLoggingMiddleware: Handling POST /api/auth/login
+[14:20:25 DBG] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: 04891b38ad704d6b] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:20:25 DBG] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: 04891b38ad704d6b] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:20:25 DBG] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: 7fa0d6715db69bc4] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:20:25 DBG] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: 7fa0d6715db69bc4] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@email='?' (Size = 16)], CommandType='Text', CommandTimeout='30']
+SELECT "u"."Id", "u"."Email", "u"."PasswordHash"
+FROM "Users" AS "u"
+WHERE "u"."Email" = @email
+LIMIT 2
+[14:20:25 INF] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: 7fa0d6715db69bc4] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[@email='?' (Size = 16)], CommandType='Text', CommandTimeout='30']
+SELECT "u"."Id", "u"."Email", "u"."PasswordHash"
+FROM "Users" AS "u"
+WHERE "u"."Email" = @email
+LIMIT 2
+[14:20:25 DBG] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: 04891b38ad704d6b] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:20:25 DBG] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: 04891b38ad704d6b] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 0ms reading results.
+[14:20:25 DBG] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: 04891b38ad704d6b] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:20:25 DBG] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: 04891b38ad704d6b] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:20:25 DBG] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: cb8b2de3e4c23d62] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:20:25 DBG] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: cb8b2de3e4c23d62] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5)
+RETURNING "Id";
+[14:20:25 INF] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: cb8b2de3e4c23d62] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (10ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (Size = 64), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "RefreshTokens" ("ExpiresAt", "FamilyId", "ReplacedByToken", "RevokedAt", "Token", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5)
+RETURNING "Id";
+[14:20:25 DBG] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: 04891b38ad704d6b] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server '<local-temp>\quotes-otel-demo.db'.
+[14:20:25 DBG] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: 04891b38ad704d6b] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server '<local-temp>\quotes-otel-demo.db' is being disposed after spending 3ms reading results.
+[14:20:25 INF] [CorrelationId: 0HNQUEODKGD2L:00000001] [TraceId: 0daf38b00045dc1ee870af04f0bbf5bb] [SpanId: 04891b38ad704d6b] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP POST /api/auth/login responded 200 in 134.5518 ms
+[14:20:27 INF] [CorrelationId: 0HNQUEODKGD2M:00000001] [TraceId: d9caf07e901a88e1a988bdb61a57039b] [SpanId: 83efaed513780e02] QuotesApi.Middleware.CorrelationIdLoggingMiddleware: Handling POST /api/quotes
+[14:20:27 INF] [CorrelationId: 0HNQUEODKGD2M:00000001] [TraceId: d9caf07e901a88e1a988bdb61a57039b] [SpanId: 83efaed513780e02] QuotesApi.Endpoints.CreateQuote: Received create-quote request
+[14:20:27 INF] [CorrelationId: 0HNQUEODKGD2M:00000001] [TraceId: d9caf07e901a88e1a988bdb61a57039b] [SpanId: 83efaed513780e02] QuotesApi.Endpoints.CreateQuote: Quote passed domain validation
+[14:20:27 DBG] [CorrelationId: 0HNQUEODKGD2M:00000001] [TraceId: d9caf07e901a88e1a988bdb61a57039b] [SpanId: 50a14209003bef69] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+[14:20:27 DBG] [CorrelationId: 0HNQUEODKGD2M:00000001] [TraceId: d9caf07e901a88e1a988bdb61a57039b] [SpanId: 50a14209003bef69] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+[14:20:27 DBG] [CorrelationId: 0HNQUEODKGD2M:00000001] [TraceId: d9caf07e901a88e1a988bdb61a57039b] [SpanId: b8daa901ff9b1e15] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+[14:20:27 DBG] [CorrelationId: 0HNQUEODKGD2M:00000001] [TraceId: d9caf07e901a88e1a988bdb61a57039b] [SpanId: b8daa901ff9b1e15] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@p0='?' (Size = 9), @p1='?' (DbType = Boolean), @p2='?' (Size = 37)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")
+VALUES (@p0, @p1, @p2)
+RETURNING "Id";
+[14:20:58 ERR] [CorrelationId: 0HNQUEODKGD2M:00000001] [TraceId: d9caf07e901a88e1a988bdb61a57039b] [SpanId: b8daa901ff9b1e15] Microsoft.EntityFrameworkCore.Database.Command: Failed executing DbCommand (30,101ms) [Parameters=[@p0='?' (Size = 9), @p1='?' (DbType = Boolean), @p2='?' (Size = 37)], CommandType='Text', CommandTimeout='30']
+INSERT INTO "Quotes" ("Author", "IsDeleted", "Text")
+VALUES (@p0, @p1, @p2)
+RETURNING "Id";
+[14:20:58 ERR] [CorrelationId: 0HNQUEODKGD2M:00000001] [TraceId: d9caf07e901a88e1a988bdb61a57039b] [SpanId: 50a14209003bef69] Microsoft.EntityFrameworkCore.Update: An exception occurred in the database while saving changes for context type 'QuotesApi.Data.ApplicationDbContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 5: 'database is locked'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 5: 'database is locked'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+[14:20:58 ERR] [CorrelationId: 0HNQUEODKGD2M:00000001] [TraceId: d9caf07e901a88e1a988bdb61a57039b] [SpanId: 83efaed513780e02] QuotesApi.Middleware.ApiExceptionHandler: Unhandled exception for /api/quotes
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 5: 'database is locked'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at QuotesApi.Repositories.QuoteRepository.CreateAsync(Quote quote, CancellationToken cancellationToken) in C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi\Repositories\QuoteRepository.cs:line 30
+   at QuotesApi.Diagnostics.TracedOperation.RunAsync[T](String spanName, String operation, Action`1 tag, Func`1 body, Func`3 describeResult) in C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi\Diagnostics\TracingRepositories.cs:line 27
+   at QuotesApi.Endpoints.QuoteEndpointExtensions.<>c.<<MapQuoteEndpoints>b__1_2>d.MoveNext() in C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi\Endpoints\QuoteEndpointExtensions.cs:line 87
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Http.RequestDelegateFactory.<TaskOfTToValueTaskOfObject>g__ExecuteAwaited|92_0[T](Task`1 task)
+   at Microsoft.AspNetCore.Http.Validation.ValidationEndpointFilterFactory.<>c__DisplayClass1_0.<<Create>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Http.RequestDelegateFactory.<ExecuteValueTaskOfObject>g__ExecuteAwaited|130_0(ValueTask`1 valueTask, HttpContext httpContext, JsonTypeInfo`1 jsonTypeInfo)
+   at Microsoft.AspNetCore.Http.RequestDelegateFactory.<>c__DisplayClass102_2.<<HandleRequestBodyAndCompileRequestDelegateForJson>b__2>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+[14:20:58 ERR] [CorrelationId: 0HNQUEODKGD2M:00000001] [TraceId: d9caf07e901a88e1a988bdb61a57039b] [SpanId: 83efaed513780e02] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP POST /api/quotes responded 500 in 30114.1875 ms

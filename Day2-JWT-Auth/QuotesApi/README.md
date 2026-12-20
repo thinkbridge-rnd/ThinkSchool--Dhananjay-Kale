@@ -132,3 +132,42 @@ The current rules accept short but syntactically valid values such as author `"a
 3. **Duplicates.** Should the same author and text be allowed twice? Enforcing this needs the database (a check in the endpoint or repository, or a unique index), not the `Quote` entity.
 4. **Placeholder and junk content** (`"test"`, `"asdf"`, `"aaaa"`). Blocklists and repetition rules have false positives and are easy to get around. If this matters, prefer moderation (a review status or user reports) over more validation.
 5. **Collections referencing deleted quotes.** A collection keeps the IDs of quotes that are later soft-deleted. Should those items be hidden, removed, or kept?
+
+## Distributed tracing (OpenTelemetry + Jaeger)
+
+Tracing is part of this API (`Infrastructure/TelemetryExtensions.cs`, registered by `builder.AddOpenTelemetryTracing()` in `Program.cs`).
+
+- Instrumentation: ASP.NET Core (incoming requests), EF Core (database calls), HttpClient (outbound calls) and the `QuotesApi` ActivitySource. Its custom spans, such as `quotes.create` and `collections.update`, come from repository decorators in `Diagnostics/`.
+- Serilog log events carry the current W3C `TraceId` and `SpanId`. The console template prints both, and they match the trace in Jaeger. `CorrelationId` (`HttpContext.TraceIdentifier`) is still logged separately.
+- Spans never carry passwords, tokens, e-mails, quote author/text, owner ids or exception messages. Query strings are redacted, and EF spans contain parameterised SQL only.
+
+### Configuration
+
+| Key (appsettings) | Environment variable | Default |
+|---|---|---|
+| `OpenTelemetry:ServiceName` | `OpenTelemetry__ServiceName` | `QuotesApi` |
+| `OpenTelemetry:Otlp:Endpoint` | `OpenTelemetry__Otlp__Endpoint` (fallback: `OTEL_EXPORTER_OTLP_ENDPOINT`) | empty, so nothing is exported |
+| `OpenTelemetry:Otlp:Protocol` | `OpenTelemetry__Otlp__Protocol` (fallback: `OTEL_EXPORTER_OTLP_PROTOCOL`) | `grpc` (or `http/protobuf`) |
+
+- If no endpoint is set, the API runs normally. Spans are still created, so logs keep their TraceId, but nothing is exported. An `Information` log says so.
+- If the endpoint or protocol is invalid, the API still starts with export disabled and logs a `Warning`.
+- The `http`/`https` launch profiles set `OpenTelemetry__Otlp__Endpoint=http://localhost:4317`. Tests do not use the profiles, so they never export.
+
+### Run with Jaeger
+
+```powershell
+# from Day2-JWT-Auth
+docker compose -f docker-compose.jaeger.yml up -d      # Jaeger UI http://localhost:16686, OTLP 4317/4318
+dotnet run --project QuotesApi --launch-profile http    # exports to http://localhost:4317
+
+# without the launch profile (set Development, otherwise user-secrets such as Jwt:Key are not loaded):
+$env:ASPNETCORE_ENVIRONMENT = "Development"
+$env:OpenTelemetry__Otlp__Endpoint = "http://localhost:4317"
+dotnet run --project QuotesApi --no-launch-profile
+
+curl http://localhost:5029/api/quotes                   # then open Jaeger, service "QuotesApi", Find Traces
+docker compose -f docker-compose.jaeger.yml down
+```
+
+Tracing tests: `dotnet test QuotesApi.Tests --filter "FullyQualifiedName~Tracing"`. They need no Jaeger.
+Evidence: `Day4/Submission/OpenTelemetryQuotesApiEvidence.md`.

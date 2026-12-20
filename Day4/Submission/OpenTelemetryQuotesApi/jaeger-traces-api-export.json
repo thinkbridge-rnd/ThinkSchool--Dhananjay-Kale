@@ -1,0 +1,2793 @@
+{
+  "data": [
+    {
+      "traceID": "638fb0bc2cce30b1d5c00f95a00c57d9",
+      "spans": [
+        {
+          "traceID": "638fb0bc2cce30b1d5c00f95a00c57d9",
+          "spanID": "096bd9261ea0579a",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "638fb0bc2cce30b1d5c00f95a00c57d9",
+              "spanID": "0e4052f9f6857727"
+            }
+          ],
+          "startTime": 1797756560181240,
+          "duration": 436,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT COUNT(*)\r\nFROM \"Quotes\" AS \"q\"\r\nWHERE NOT (\"q\".\"IsDeleted\")"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "638fb0bc2cce30b1d5c00f95a00c57d9",
+          "spanID": "59df13e769f415c8",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "638fb0bc2cce30b1d5c00f95a00c57d9",
+              "spanID": "0e4052f9f6857727"
+            }
+          ],
+          "startTime": 1797756560182543,
+          "duration": 268,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT \"q\".\"Id\", \"q\".\"Author\", \"q\".\"IsDeleted\", \"q\".\"Text\"\r\nFROM \"Quotes\" AS \"q\"\r\nWHERE NOT (\"q\".\"IsDeleted\")\r\nORDER BY \"q\".\"Id\"\r\nLIMIT @p0 OFFSET @p"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "638fb0bc2cce30b1d5c00f95a00c57d9",
+          "spanID": "0e4052f9f6857727",
+          "operationName": "quotes.get_page",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "638fb0bc2cce30b1d5c00f95a00c57d9",
+              "spanID": "30ac1275b52d3d7a"
+            }
+          ],
+          "startTime": 1797756560176885,
+          "duration": 6067,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "QuotesApi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "OK"
+            },
+            {
+              "key": "quotes.operation",
+              "type": "string",
+              "value": "get_page"
+            },
+            {
+              "key": "quotes.page",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "quotes.page_size",
+              "type": "int64",
+              "value": 5
+            },
+            {
+              "key": "quotes.result",
+              "type": "string",
+              "value": "ok"
+            },
+            {
+              "key": "quotes.result_count",
+              "type": "int64",
+              "value": 0
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "638fb0bc2cce30b1d5c00f95a00c57d9",
+          "spanID": "30ac1275b52d3d7a",
+          "operationName": "GET /api/quotes/",
+          "references": [],
+          "startTime": 1797756560170003,
+          "duration": 13749,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "GET"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/quotes/"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 5029
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/quotes"
+            },
+            {
+              "key": "url.query",
+              "type": "string",
+              "value": "?page=Redacted&size=Redacted"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "curl/8.21.0"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "QuotesApi",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "Development"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "a813a088-8a52-4363-afed-4f5194671082"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.21.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    },
+    {
+      "traceID": "e5d67f0801d7b558e06b87f63a623c1d",
+      "spans": [
+        {
+          "traceID": "e5d67f0801d7b558e06b87f63a623c1d",
+          "spanID": "a5a4c229b642739f",
+          "operationName": "POST /api/auth/login",
+          "references": [],
+          "startTime": 1797756560330953,
+          "duration": 437163,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/auth/login"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 5029
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/auth/login"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "curl/8.21.0"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "e5d67f0801d7b558e06b87f63a623c1d",
+          "spanID": "7f960db00a4f94d7",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "e5d67f0801d7b558e06b87f63a623c1d",
+              "spanID": "a5a4c229b642739f"
+            }
+          ],
+          "startTime": 1797756560376629,
+          "duration": 4101,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT \"u\".\"Id\", \"u\".\"Email\", \"u\".\"PasswordHash\"\r\nFROM \"Users\" AS \"u\"\r\nWHERE \"u\".\"Email\" = @email\r\nLIMIT ?"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "e5d67f0801d7b558e06b87f63a623c1d",
+          "spanID": "1520edfb33933e79",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "e5d67f0801d7b558e06b87f63a623c1d",
+              "spanID": "a5a4c229b642739f"
+            }
+          ],
+          "startTime": 1797756560761261,
+          "duration": 779,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "INSERT INTO \"RefreshTokens\" (\"ExpiresAt\", \"FamilyId\", \"ReplacedByToken\", \"RevokedAt\", \"Token\", \"UserId\")\r\nVALUES (@p0, @p1, @p2, @p3, @p4, @p5)\r\nRETURNING \"Id\";\r\n"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "QuotesApi",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "Development"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "a813a088-8a52-4363-afed-4f5194671082"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.21.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    },
+    {
+      "traceID": "cb94bcf94c68a7fe7a52c31128d76170",
+      "spans": [
+        {
+          "traceID": "cb94bcf94c68a7fe7a52c31128d76170",
+          "spanID": "e8a156edfee166fa",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "cb94bcf94c68a7fe7a52c31128d76170",
+              "spanID": "9704a9cda32702a6"
+            }
+          ],
+          "startTime": 1797756560933317,
+          "duration": 390,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT \"q\".\"Id\", \"q\".\"Author\", \"q\".\"IsDeleted\", \"q\".\"Text\"\r\nFROM \"Quotes\" AS \"q\"\r\nWHERE NOT (\"q\".\"IsDeleted\") AND \"q\".\"Id\" = @id\r\nLIMIT ?"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "cb94bcf94c68a7fe7a52c31128d76170",
+          "spanID": "9704a9cda32702a6",
+          "operationName": "quotes.get_by_id",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "cb94bcf94c68a7fe7a52c31128d76170",
+              "spanID": "cc30e554909e0e78"
+            }
+          ],
+          "startTime": 1797756560926522,
+          "duration": 7478,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "QuotesApi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "OK"
+            },
+            {
+              "key": "quotes.operation",
+              "type": "string",
+              "value": "get_by_id"
+            },
+            {
+              "key": "quotes.quote_id",
+              "type": "int64",
+              "value": 999
+            },
+            {
+              "key": "quotes.result",
+              "type": "string",
+              "value": "not_found"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "cb94bcf94c68a7fe7a52c31128d76170",
+          "spanID": "cc30e554909e0e78",
+          "operationName": "GET /api/quotes/{id:int}",
+          "references": [],
+          "startTime": 1797756560924715,
+          "duration": 10282,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "GET"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 404
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/quotes/{id:int}"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 5029
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/quotes/999"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "curl/8.21.0"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "QuotesApi",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "Development"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "a813a088-8a52-4363-afed-4f5194671082"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.21.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    },
+    {
+      "traceID": "fff22ba0757a35eecc23e053452c3eb1",
+      "spans": [
+        {
+          "traceID": "fff22ba0757a35eecc23e053452c3eb1",
+          "spanID": "b2945d8e2698e34c",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "fff22ba0757a35eecc23e053452c3eb1",
+              "spanID": "d351e6221e5d2104"
+            }
+          ],
+          "startTime": 1797756560996739,
+          "duration": 465,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "INSERT INTO \"Collections\" (\"Name\", \"OwnerId\")\r\nVALUES (@p0, @p1)\r\nRETURNING \"Id\";\r\n"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "fff22ba0757a35eecc23e053452c3eb1",
+          "spanID": "d351e6221e5d2104",
+          "operationName": "collections.add",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "fff22ba0757a35eecc23e053452c3eb1",
+              "spanID": "8c9758699328ea84"
+            }
+          ],
+          "startTime": 1797756560986208,
+          "duration": 14986,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "QuotesApi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "OK"
+            },
+            {
+              "key": "quotes.collection_id",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "quotes.operation",
+              "type": "string",
+              "value": "add"
+            },
+            {
+              "key": "quotes.result",
+              "type": "string",
+              "value": "created"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "fff22ba0757a35eecc23e053452c3eb1",
+          "spanID": "8c9758699328ea84",
+          "operationName": "POST /api/collections/",
+          "references": [],
+          "startTime": 1797756560981171,
+          "duration": 28827,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 201
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/collections/"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 5029
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/collections"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "curl/8.21.0"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "QuotesApi",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "Development"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "a813a088-8a52-4363-afed-4f5194671082"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.21.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    },
+    {
+      "traceID": "1e6624e23833ce2ed9a34de9e0975b73",
+      "spans": [
+        {
+          "traceID": "1e6624e23833ce2ed9a34de9e0975b73",
+          "spanID": "1616fb7303748e65",
+          "operationName": "POST /api/quotes/",
+          "references": [],
+          "startTime": 1797756560224123,
+          "duration": 26401,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 401
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/quotes/"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 5029
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/quotes"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "curl/8.21.0"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "QuotesApi",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "Development"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "a813a088-8a52-4363-afed-4f5194671082"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.21.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    },
+    {
+      "traceID": "1d71dc4e35bbb415c4e08a50d1f2b9c6",
+      "spans": [
+        {
+          "traceID": "1d71dc4e35bbb415c4e08a50d1f2b9c6",
+          "spanID": "fbf1aa179ea26553",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "1d71dc4e35bbb415c4e08a50d1f2b9c6",
+              "spanID": "cb31352f12c33fad"
+            }
+          ],
+          "startTime": 1797756573825081,
+          "duration": 337,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT \"u\".\"Id\", \"u\".\"Email\", \"u\".\"PasswordHash\"\r\nFROM \"Users\" AS \"u\"\r\nWHERE \"u\".\"Email\" = @email\r\nLIMIT ?"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "1d71dc4e35bbb415c4e08a50d1f2b9c6",
+          "spanID": "4e5747dbc649771e",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "1d71dc4e35bbb415c4e08a50d1f2b9c6",
+              "spanID": "cb31352f12c33fad"
+            }
+          ],
+          "startTime": 1797756573951403,
+          "duration": 30101347,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "INSERT INTO \"RefreshTokens\" (\"ExpiresAt\", \"FamilyId\", \"ReplacedByToken\", \"RevokedAt\", \"Token\", \"UserId\")\r\nVALUES (@p0, @p1, @p2, @p3, @p4, @p5)\r\nRETURNING \"Id\";\r\n"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "error.type",
+              "type": "string",
+              "value": "Microsoft.Data.Sqlite.SqliteException"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "1d71dc4e35bbb415c4e08a50d1f2b9c6",
+          "spanID": "cb31352f12c33fad",
+          "operationName": "POST /api/auth/login",
+          "references": [],
+          "startTime": 1797756573822104,
+          "duration": 30264873,
+          "tags": [
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "error.type",
+              "type": "string",
+              "value": "500"
+            },
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 500
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/auth/login"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 5029
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/auth/login"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "curl/8.21.0"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "QuotesApi",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "Development"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "a813a088-8a52-4363-afed-4f5194671082"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.21.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    },
+    {
+      "traceID": "a6a9d790a1f7e14d7d56e23cc382441a",
+      "spans": [
+        {
+          "traceID": "a6a9d790a1f7e14d7d56e23cc382441a",
+          "spanID": "823a77fad0cacb39",
+          "operationName": "POST /api/quotes/",
+          "references": [],
+          "startTime": 1797756604133293,
+          "duration": 1147,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 401
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/quotes/"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 5029
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/quotes"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "curl/8.21.0"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "QuotesApi",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "Development"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "a813a088-8a52-4363-afed-4f5194671082"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.21.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    },
+    {
+      "traceID": "0daf38b00045dc1ee870af04f0bbf5bb",
+      "spans": [
+        {
+          "traceID": "0daf38b00045dc1ee870af04f0bbf5bb",
+          "spanID": "cb8b2de3e4c23d62",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0daf38b00045dc1ee870af04f0bbf5bb",
+              "spanID": "04891b38ad704d6b"
+            }
+          ],
+          "startTime": 1797756625851811,
+          "duration": 9790,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "INSERT INTO \"RefreshTokens\" (\"ExpiresAt\", \"FamilyId\", \"ReplacedByToken\", \"RevokedAt\", \"Token\", \"UserId\")\r\nVALUES (@p0, @p1, @p2, @p3, @p4, @p5)\r\nRETURNING \"Id\";\r\n"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "0daf38b00045dc1ee870af04f0bbf5bb",
+          "spanID": "04891b38ad704d6b",
+          "operationName": "POST /api/auth/login",
+          "references": [],
+          "startTime": 1797756625731138,
+          "duration": 134880,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/auth/login"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 5029
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/auth/login"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "curl/8.21.0"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "0daf38b00045dc1ee870af04f0bbf5bb",
+          "spanID": "7fa0d6715db69bc4",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0daf38b00045dc1ee870af04f0bbf5bb",
+              "spanID": "04891b38ad704d6b"
+            }
+          ],
+          "startTime": 1797756625733317,
+          "duration": 379,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT \"u\".\"Id\", \"u\".\"Email\", \"u\".\"PasswordHash\"\r\nFROM \"Users\" AS \"u\"\r\nWHERE \"u\".\"Email\" = @email\r\nLIMIT ?"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "QuotesApi",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "Development"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "a813a088-8a52-4363-afed-4f5194671082"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.21.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    },
+    {
+      "traceID": "11bb5d6178c45b1dd5c46127927ca655",
+      "spans": [
+        {
+          "traceID": "11bb5d6178c45b1dd5c46127927ca655",
+          "spanID": "7d3ff6aaa0876c16",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "11bb5d6178c45b1dd5c46127927ca655",
+              "spanID": "b6848974b6387f49"
+            }
+          ],
+          "startTime": 1797756546919106,
+          "duration": 21624,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT COUNT(*)\r\nFROM \"Quotes\" AS \"q\"\r\nWHERE NOT (\"q\".\"IsDeleted\")"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "11bb5d6178c45b1dd5c46127927ca655",
+          "spanID": "8b3b1a73678feae2",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "11bb5d6178c45b1dd5c46127927ca655",
+              "spanID": "b6848974b6387f49"
+            }
+          ],
+          "startTime": 1797756546972518,
+          "duration": 1364,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT \"q\".\"Id\", \"q\".\"Author\", \"q\".\"IsDeleted\", \"q\".\"Text\"\r\nFROM \"Quotes\" AS \"q\"\r\nWHERE NOT (\"q\".\"IsDeleted\")\r\nORDER BY \"q\".\"Id\"\r\nLIMIT @p0 OFFSET @p"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "11bb5d6178c45b1dd5c46127927ca655",
+          "spanID": "b6848974b6387f49",
+          "operationName": "quotes.get_page",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "11bb5d6178c45b1dd5c46127927ca655",
+              "spanID": "6fb4fb8c70a98ff3"
+            }
+          ],
+          "startTime": 1797756546838997,
+          "duration": 136121,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "QuotesApi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "OK"
+            },
+            {
+              "key": "quotes.operation",
+              "type": "string",
+              "value": "get_page"
+            },
+            {
+              "key": "quotes.page",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "quotes.page_size",
+              "type": "int64",
+              "value": 20
+            },
+            {
+              "key": "quotes.result",
+              "type": "string",
+              "value": "ok"
+            },
+            {
+              "key": "quotes.result_count",
+              "type": "int64",
+              "value": 0
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "11bb5d6178c45b1dd5c46127927ca655",
+          "spanID": "6fb4fb8c70a98ff3",
+          "operationName": "GET /api/quotes/",
+          "references": [],
+          "startTime": 1797756546707925,
+          "duration": 278002,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "GET"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/quotes/"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 5029
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/quotes"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "curl/8.21.0"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "QuotesApi",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "Development"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "a813a088-8a52-4363-afed-4f5194671082"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.21.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    },
+    {
+      "traceID": "72caafdf603989431e88e7fb8db667c4",
+      "spans": [
+        {
+          "traceID": "72caafdf603989431e88e7fb8db667c4",
+          "spanID": "fdf62ea5f724de64",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "72caafdf603989431e88e7fb8db667c4",
+              "spanID": "c38744aff1713ad5"
+            }
+          ],
+          "startTime": 1797756560884791,
+          "duration": 375,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "INSERT INTO \"Quotes\" (\"Author\", \"IsDeleted\", \"Text\")\r\nVALUES (@p0, @p1, @p2)\r\nRETURNING \"Id\";\r\n"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "72caafdf603989431e88e7fb8db667c4",
+          "spanID": "c38744aff1713ad5",
+          "operationName": "quotes.create",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "72caafdf603989431e88e7fb8db667c4",
+              "spanID": "29205c38792af15b"
+            }
+          ],
+          "startTime": 1797756560873384,
+          "duration": 14751,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "QuotesApi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "OK"
+            },
+            {
+              "key": "quotes.operation",
+              "type": "string",
+              "value": "create"
+            },
+            {
+              "key": "quotes.quote_id",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "quotes.result",
+              "type": "string",
+              "value": "created"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "72caafdf603989431e88e7fb8db667c4",
+          "spanID": "29205c38792af15b",
+          "operationName": "POST /api/quotes/",
+          "references": [],
+          "startTime": 1797756560828998,
+          "duration": 60182,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 201
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/quotes/"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 5029
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/quotes"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "curl/8.21.0"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "QuotesApi",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "Development"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "a813a088-8a52-4363-afed-4f5194671082"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.21.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    },
+    {
+      "traceID": "b500f433c17832e0fb42b3c27f096b09",
+      "spans": [
+        {
+          "traceID": "b500f433c17832e0fb42b3c27f096b09",
+          "spanID": "3dec88b2f6eb3c6c",
+          "operationName": "collections.update",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "b500f433c17832e0fb42b3c27f096b09",
+              "spanID": "6ab5950198b5b9ab"
+            }
+          ],
+          "startTime": 1797756561126146,
+          "duration": 19401,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "QuotesApi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "OK"
+            },
+            {
+              "key": "quotes.collection_id",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "quotes.operation",
+              "type": "string",
+              "value": "update"
+            },
+            {
+              "key": "quotes.result",
+              "type": "string",
+              "value": "ok"
+            },
+            {
+              "key": "quotes.result_count",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "b500f433c17832e0fb42b3c27f096b09",
+          "spanID": "6ab5950198b5b9ab",
+          "operationName": "POST /api/collections/{id:int}/items",
+          "references": [],
+          "startTime": 1797756561050955,
+          "duration": 96230,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/collections/{id:int}/items"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 5029
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/collections/1/items"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "curl/8.21.0"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "b500f433c17832e0fb42b3c27f096b09",
+          "spanID": "d8d5016f5ae89c1b",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "b500f433c17832e0fb42b3c27f096b09",
+              "spanID": "fc97eb77a3fdc860"
+            }
+          ],
+          "startTime": 1797756561117873,
+          "duration": 1106,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT \"c1\".\"Id\", \"c1\".\"Name\", \"c1\".\"OwnerId\", \"c0\".\"CollectionId\", \"c0\".\"QuoteId\", \"c0\".\"AddedAt\"\r\nFROM (\r\n    SELECT \"c\".\"Id\", \"c\".\"Name\", \"c\".\"OwnerId\"\r\n    FROM \"Collections\" AS \"c\"\r\n    WHERE \"c\".\"Id\" = @id\r\n    LIMIT ?\r\n) AS \"c1\"\r\nLEFT JOIN \"CollectionItems\" AS \"c0\" ON \"c1\".\"Id\" = \"c0\".\"CollectionId\"\r\nORDER BY \"c1\".\"Id\", \"c0\".\"CollectionId\""
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "b500f433c17832e0fb42b3c27f096b09",
+          "spanID": "8baacd958720a667",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "b500f433c17832e0fb42b3c27f096b09",
+              "spanID": "3dec88b2f6eb3c6c"
+            }
+          ],
+          "startTime": 1797756561143583,
+          "duration": 1651,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "INSERT INTO \"CollectionItems\" (\"CollectionId\", \"QuoteId\", \"AddedAt\")\r\nVALUES (@p0, @p1, @p2);\r\n"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "b500f433c17832e0fb42b3c27f096b09",
+          "spanID": "fc97eb77a3fdc860",
+          "operationName": "collections.get_by_id",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "b500f433c17832e0fb42b3c27f096b09",
+              "spanID": "6ab5950198b5b9ab"
+            }
+          ],
+          "startTime": 1797756561057466,
+          "duration": 67110,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "QuotesApi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "OK"
+            },
+            {
+              "key": "quotes.collection_id",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "quotes.operation",
+              "type": "string",
+              "value": "get_by_id"
+            },
+            {
+              "key": "quotes.result",
+              "type": "string",
+              "value": "found"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "QuotesApi",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "Development"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "a813a088-8a52-4363-afed-4f5194671082"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.21.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    },
+    {
+      "traceID": "b199a28c8bb1b8f62e2548837b6bba05",
+      "spans": [
+        {
+          "traceID": "b199a28c8bb1b8f62e2548837b6bba05",
+          "spanID": "d30ab05f0289dca0",
+          "operationName": "POST /api/quotes/",
+          "references": [],
+          "startTime": 1797756561186568,
+          "duration": 5480,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 401
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/quotes/"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 5029
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/quotes"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "curl/8.21.0"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "QuotesApi",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "Development"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "a813a088-8a52-4363-afed-4f5194671082"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.21.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    },
+    {
+      "traceID": "d9caf07e901a88e1a988bdb61a57039b",
+      "spans": [
+        {
+          "traceID": "d9caf07e901a88e1a988bdb61a57039b",
+          "spanID": "b8daa901ff9b1e15",
+          "operationName": "main",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "d9caf07e901a88e1a988bdb61a57039b",
+              "spanID": "50a14209003bef69"
+            }
+          ],
+          "startTime": 1797756627963646,
+          "duration": 30101970,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "main"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "INSERT INTO \"Quotes\" (\"Author\", \"IsDeleted\", \"Text\")\r\nVALUES (@p0, @p1, @p2)\r\nRETURNING \"Id\";\r\n"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "sqlite"
+            },
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "error.type",
+              "type": "string",
+              "value": "Microsoft.Data.Sqlite.SqliteException"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "OpenTelemetry.Instrumentation.EntityFrameworkCore"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.21.0-beta.2"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "d9caf07e901a88e1a988bdb61a57039b",
+          "spanID": "50a14209003bef69",
+          "operationName": "quotes.create",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "d9caf07e901a88e1a988bdb61a57039b",
+              "spanID": "83efaed513780e02"
+            }
+          ],
+          "startTime": 1797756627962746,
+          "duration": 30111289,
+          "tags": [
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "error.type",
+              "type": "string",
+              "value": "Microsoft.EntityFrameworkCore.DbUpdateException"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "QuotesApi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "otel.status_description",
+              "type": "string",
+              "value": "DbUpdateException"
+            },
+            {
+              "key": "quotes.operation",
+              "type": "string",
+              "value": "create"
+            },
+            {
+              "key": "quotes.result",
+              "type": "string",
+              "value": "error"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [
+            {
+              "timestamp": 1797756658072734,
+              "fields": [
+                {
+                  "key": "event",
+                  "type": "string",
+                  "value": "exception"
+                },
+                {
+                  "key": "exception.message",
+                  "type": "string",
+                  "value": "DbUpdateException occurred (message redacted)."
+                },
+                {
+                  "key": "exception.stacktrace",
+                  "type": "string",
+                  "value": "   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)\r\n   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)\r\n   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)\r\n   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)\r\n   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)\r\n   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)\r\n   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)\r\n   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)\r\n   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)\r\n   at QuotesApi.Repositories.QuoteRepository.CreateAsync(Quote quote, CancellationToken cancellationToken) in C:\\Users\\HP\\Desktop\\ThinkSchool\\Day2-JWT-Auth\\QuotesApi\\Repositories\\QuoteRepository.cs:line 30\r\n   at QuotesApi.Diagnostics.TracedOperation.RunAsync[T](String spanName, String operation, Action`1 tag, Func`1 body, Func`3 describeResult) in C:\\Users\\HP\\Desktop\\ThinkSchool\\Day2-JWT-Auth\\QuotesApi\\Diagnostics\\TracingRepositories.cs:line 27"
+                },
+                {
+                  "key": "exception.type",
+                  "type": "string",
+                  "value": "Microsoft.EntityFrameworkCore.DbUpdateException"
+                }
+              ]
+            }
+          ],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "d9caf07e901a88e1a988bdb61a57039b",
+          "spanID": "83efaed513780e02",
+          "operationName": "POST /api/quotes/",
+          "references": [],
+          "startTime": 1797756627961236,
+          "duration": 30114574,
+          "tags": [
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "error.type",
+              "type": "string",
+              "value": "500"
+            },
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 500
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/quotes/"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 5029
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/quotes"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "curl/8.21.0"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "QuotesApi",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "Development"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "a813a088-8a52-4363-afed-4f5194671082"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "1.0.0+1c0c1c837fb6796626990d04600aec55b4e9ec04"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.21.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}
