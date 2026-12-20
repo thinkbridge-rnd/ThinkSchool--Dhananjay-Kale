@@ -1,7 +1,16 @@
 namespace QuotesApi.Models;
 
+/// <summary>
+/// A quote. The entity owns its invariants: it can only be built through
+/// <see cref="Create"/>, its Text never changes after creation, and it is
+/// soft-deleted rather than removed.
+/// </summary>
 public sealed class Quote
 {
+    public const int AuthorMaxLength = 200;
+    public const int TextMaxLength = 1000;
+
+    // Used by EF Core when materializing rows.
     private Quote()
     {
     }
@@ -14,9 +23,14 @@ public sealed class Quote
 
     public int Id { get; private set; }
     public string Author { get; private set; } = string.Empty;
+
+    // Private setter exists only for EF Core; no domain operation writes Text after Create.
     public string Text { get; private set; } = string.Empty;
     public bool IsDeleted { get; private set; }
 
+    /// <summary>
+    /// The only way to create a quote. Returns a Failure, and no Quote, when any input is invalid.
+    /// </summary>
     public static QuoteCreationResult Create(string? author, string? text)
     {
         var authorError = ValidateAuthor(author);
@@ -34,6 +48,10 @@ public sealed class Quote
         return new QuoteCreationResult.Success(new Quote(author!, text!));
     }
 
+    /// <summary>
+    /// The domain's author rule, exposed so the API can turn a bad author into a
+    /// validation response before loading the quote. The rule itself lives only here.
+    /// </summary>
     public static QuoteError? ValidateAuthor(string? author)
     {
         if (string.IsNullOrWhiteSpace(author))
@@ -41,14 +59,17 @@ public sealed class Quote
             return new QuoteError("author", "Author is required.");
         }
 
-        if (author.Length > 200)
+        if (author.Length > AuthorMaxLength)
         {
-            return new QuoteError("author", "Author cannot exceed 200 characters.");
+            return new QuoteError("author", $"Author cannot exceed {AuthorMaxLength} characters.");
         }
 
         return null;
     }
 
+    /// <summary>
+    /// Changes the author. Throws, leaving the quote unchanged, if the author breaks the rule.
+    /// </summary>
     public void UpdateAuthor(string? author)
     {
         var error = ValidateAuthor(author);
@@ -60,6 +81,7 @@ public sealed class Quote
         Author = author!;
     }
 
+    /// <summary>Marks the quote as deleted. Calling it again has no further effect.</summary>
     public void Delete() => IsDeleted = true;
 
     private static QuoteError? ValidateText(string? text)
@@ -69,9 +91,9 @@ public sealed class Quote
             return new QuoteError("text", "Text is required.");
         }
 
-        if (text.Length > 1000)
+        if (text.Length > TextMaxLength)
         {
-            return new QuoteError("text", "Text cannot exceed 1000 characters.");
+            return new QuoteError("text", $"Text cannot exceed {TextMaxLength} characters.");
         }
 
         return null;

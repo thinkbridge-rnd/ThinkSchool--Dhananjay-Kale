@@ -21,11 +21,11 @@ public sealed class ApplicationDbContext(
             entity.HasKey(quote => quote.Id);
 
             entity.Property(quote => quote.Author)
-                .HasMaxLength(200)
+                .HasMaxLength(Quote.AuthorMaxLength)
                 .IsRequired();
 
             entity.Property(quote => quote.Text)
-                .HasMaxLength(1000)
+                .HasMaxLength(Quote.TextMaxLength)
                 .IsRequired();
 
             entity.Property(quote => quote.IsDeleted)
