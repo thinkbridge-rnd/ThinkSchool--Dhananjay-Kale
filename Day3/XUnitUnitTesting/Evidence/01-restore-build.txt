@@ -1,0 +1,23 @@
+Run started (local): 2026-12-20 18:07:56 +0530
+$ dotnet --version
+11.0.101
+
+$ dotnet restore Day2-JWT-Auth/Quotes.Tests.Unit/Quotes.Tests.Unit.csproj
+  Determining projects to restore...
+C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi\QuotesApi.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc [C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\Quotes.Tests.Unit.csproj]
+C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\Quotes.Tests.Unit.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+  All projects are up-to-date for restore.
+
+$ dotnet build Day2-JWT-Auth/Quotes.Tests.Unit/Quotes.Tests.Unit.csproj --configuration Release --no-restore --no-incremental
+C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\Quotes.Tests.Unit.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+  QuotesApi -> C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\QuotesApi\bin\Release\net10.0\QuotesApi.dll
+  Quotes.Tests.Unit -> C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll
+
+Build succeeded.
+
+C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\Quotes.Tests.Unit.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.66
+Exit code: 0

@@ -1,0 +1,74 @@
+Summary
+  Generated on: 20-12-2026 - 06:08:12 PM
+  Coverage date: 20-12-2026 - 06:08:09 PM
+  Parser: Cobertura
+  Assemblies: 1
+  Classes: 52
+  Files: 33
+  Line coverage: 17.4%
+  Covered lines: 336
+  Uncovered lines: 1587
+  Coverable lines: 1923
+  Total lines: 3503
+  Branch coverage: 11.4% (56 of 488)
+  Covered branches: 56
+  Total branches: 488
+  Method coverage: 29.9% (68 of 227)
+  Full method coverage: 29.9% (68 of 227)
+  Covered methods: 68
+  Fully covered methods: 68
+  Total methods: 227
+
+QuotesApi                                                                                                                                                            17.4%
+  Microsoft.AspNetCore.OpenApi.Generated                                                                                                                                0%
+  Microsoft.Extensions.Validation.Generated                                                                                                                             0%
+  Microsoft.Extensions.Validation.Generated.<ValidatableInfoResolver_g>FD044C7ECE9306D9390E2A88559FC818FD022B61B5D9DCB4D328AF3601C1F29DF__ValidationAttributeCache      0%
+  Program                                                                                                                                                               0%
+  QuotesApi.Auth.IssuedTokens                                                                                                                                         100%
+  QuotesApi.Auth.JwtOptions                                                                                                                                           100%
+  QuotesApi.Auth.RefreshResult                                                                                                                                        100%
+  QuotesApi.Auth.RefreshTokenService                                                                                                                                  100%
+  QuotesApi.Auth.TokenService                                                                                                                                         100%
+  QuotesApi.Contracts.AddCollectionItemRequest                                                                                                                          0%
+  QuotesApi.Contracts.CollectionItemResponse                                                                                                                            0%
+  QuotesApi.Contracts.CollectionResponse                                                                                                                                0%
+  QuotesApi.Contracts.CreateCollectionRequest                                                                                                                           0%
+  QuotesApi.Contracts.CreateQuoteRequest                                                                                                                                0%
+  QuotesApi.Contracts.LoginRequest                                                                                                                                      0%
+  QuotesApi.Contracts.LoginResponse                                                                                                                                     0%
+  QuotesApi.Contracts.LogoutRequest                                                                                                                                     0%
+  QuotesApi.Contracts.QuotePageResponse                                                                                                                                 0%
+  QuotesApi.Contracts.QuoteResponse                                                                                                                                     0%
+  QuotesApi.Contracts.RefreshRequest                                                                                                                                    0%
+  QuotesApi.Contracts.RefreshResponse                                                                                                                                   0%
+  QuotesApi.Contracts.UpdateQuoteRequest                                                                                                                                0%
+  QuotesApi.Data.ApplicationDbContext                                                                                                                                  98%
+  QuotesApi.Diagnostics.ActivityStatusExtensions                                                                                                                        0%
+  QuotesApi.Diagnostics.QuotesApiTelemetry                                                                                                                              0%
+  QuotesApi.Diagnostics.TracedOperation                                                                                                                                 0%
+  QuotesApi.Diagnostics.TracingCollectionRepository                                                                                                                     0%
+  QuotesApi.Diagnostics.TracingQuoteRepository                                                                                                                          0%
+  QuotesApi.Endpoints.AuthEndpointExtensions                                                                                                                            0%
+  QuotesApi.Endpoints.CollectionEndpointExtensions                                                                                                                      0%
+  QuotesApi.Endpoints.QuoteEndpointExtensions                                                                                                                           0%
+  QuotesApi.Infrastructure.AuthenticationExtensions                                                                                                                     0%
+  QuotesApi.Infrastructure.CollectionNameFormatter                                                                                                                    100%
+  QuotesApi.Infrastructure.DevelopmentUserSeeder                                                                                                                        0%
+  QuotesApi.Infrastructure.InfrastructureExtensions                                                                                                                     0%
+  QuotesApi.Infrastructure.LoggingExtensions                                                                                                                            0%
+  QuotesApi.Infrastructure.SystemClock                                                                                                                                100%
+  QuotesApi.Infrastructure.TelemetryExtensions                                                                                                                          0%
+  QuotesApi.Infrastructure.TracingExportStatus                                                                                                                          0%
+  QuotesApi.Infrastructure.TracingStartupLogger                                                                                                                         0%
+  QuotesApi.Middleware.ApiExceptionHandler                                                                                                                              0%
+  QuotesApi.Middleware.CorrelationIdLoggingMiddleware                                                                                                                   0%
+  QuotesApi.Models.Collection                                                                                                                                           0%
+  QuotesApi.Models.DomainError                                                                                                                                        100%
+  QuotesApi.Models.Quote                                                                                                                                             96.9%
+  QuotesApi.Models.RefreshToken                                                                                                                                      95.2%
+  QuotesApi.Models.Result<T>                                                                                                                                          100%
+  QuotesApi.Models.User                                                                                                                                               100%
+  QuotesApi.Repositories.CollectionRepository                                                                                                                           0%
+  QuotesApi.Repositories.QuoteRepository                                                                                                                                0%
+  QuotesApi.ValueObject.CollectionItem                                                                                                                                  0%
+  System.Runtime.CompilerServices                                                                                                                                       0%

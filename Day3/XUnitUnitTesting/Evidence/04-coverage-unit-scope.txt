@@ -1,0 +1,19 @@
+$ python -I Day3/XUnitUnitTesting/Evidence/tools/coverage-scope.py Day3/XUnitUnitTesting/Evidence/coverage.cobertura.xml
+(Per-class figures computed from the genuine coverage.cobertura.xml produced by the 02 test run. Unit-test scope = the production classes that Quotes.Tests.Unit targets.)
+
+Class                                                       Lines   Line%   Branches  Branch%
+QuotesApi.Auth.RefreshTokenService                     110/110     100.0%   20/20     100.0%
+QuotesApi.Auth.TokenService                             37/37      100.0%    2/2      100.0%
+QuotesApi.Auth.JwtOptions                                9/9       100.0%    2/2      100.0%
+QuotesApi.Models.Quote                                  32/33       97.0%   24/24     100.0%
+QuotesApi.Models.RefreshToken                           20/21       95.2%    6/6      100.0%
+QuotesApi.Models.Result                                 11/11      100.0%    2/2      100.0%
+QuotesApi.Models.DomainError                             1/1       100.0%    0/0      100.0%
+QuotesApi.Infrastructure.SystemClock                     1/1       100.0%    0/0      100.0%
+QuotesApi.Infrastructure.CollectionNameFormatter         1/1       100.0%    0/0      100.0%
+QuotesApi.Models.User                                    8/8       100.0%    0/0      100.0%
+TOTAL (unit-test scope)                                230/232      99.1%   56/56     100.0%
+
+Uncovered lines / partially covered branches in scope:
+  QuotesApi.Models.Quote  Models\Quote.cs:10  hits=0 branches=0/0
+  QuotesApi.Models.RefreshToken  Models\RefreshToken.cs:16  hits=0 branches=0/0

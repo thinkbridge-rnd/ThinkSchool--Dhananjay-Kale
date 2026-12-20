@@ -37,6 +37,7 @@ public static class AuthenticationExtensions
             .ValidateOnStart();
 
         builder.Services.AddSingleton<TokenService>();
+        builder.Services.AddScoped<RefreshTokenService>();
 
         var authenticationBuilder = builder.Services
             .AddAuthentication(options =>
