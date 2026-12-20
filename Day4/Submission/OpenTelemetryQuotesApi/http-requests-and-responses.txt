@@ -1,0 +1,36 @@
+### 1 GET /api/quotes (anonymous)
+{"items":[],"page":1,"size":5,"totalCount":0}
+HTTP 200
+### 2 POST /api/quotes without token
+HTTP 401
+### 3 POST /api/auth/login
+token length 368
+### 4 POST /api/quotes with token
+{"id":1,"author":"Grace Hopper","text":"The most dangerous phrase is: we have always done it this way."}
+HTTP 201
+### 5 GET /api/quotes/999 (not found)
+HTTP 404
+### 6 POST /api/collections
+{"id":1,"name":"runtime demo","ownerId":1,"items":[]}
+HTTP 201
+### 7 POST /api/collections/1/items quoteId=999999 (FK violation expected)
+{"id":1,"name":"runtime demo","ownerId":1,"items":[{"quoteId":999999,"addedAt":"2026-12-20T08:49:21.1246367Z"}]}
+HTTP 200
+### 8 POST /api/quotes with bad token
+HTTP 401
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.2","title":"Unauthorized","status":401,"traceId":"00-a6a9d790a1f7e14d7d56e23cc382441a-823a77fad0cacb39-03"}
+HTTP 401
+{"title":"An unexpected error occurred.","status":500,"detail":"An internal server error occurred.","instance":"/api/quotes"}
+HTTP 500
+
+--- Annotations added during the final review (the lines above are unchanged) ---
+* "### 7 ... (FK violation expected)" was the expectation written before sending; the
+  actual result was HTTP 200 (the SQLite schema has no FK from CollectionItems to Quotes).
+* The last two responses above have no "###" header because only curl's output was
+  captured by tee:
+    - the 401 is the first DB-lock attempt: login was issued while the DB was locked, so it
+      failed (Jaeger trace 1d71dc4e35bbb415c4e08a50d1f2b9c6, login 500) and the following
+      POST /api/quotes was sent without a token (trace a6a9d790a1f7e14d7d56e23cc382441a, 401).
+      The 401 body's "traceId" is the W3C traceparent of that same Jaeger trace.
+    - the 500 is request 9: POST /api/quotes with a valid token while the DB was exclusively
+      locked (trace d9caf07e901a88e1a988bdb61a57039b).

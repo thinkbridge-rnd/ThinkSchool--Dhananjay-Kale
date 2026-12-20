@@ -6,6 +6,7 @@ builder.Services.AddOpenApi();
 builder.AddInfrastructure();
 builder.AddJwtAuthentication();
 builder.AddSerilogLogging();
+builder.AddOpenTelemetryTracing();
 
 var app = builder.Build();
 app.UseCorrelatedRequestLogging();

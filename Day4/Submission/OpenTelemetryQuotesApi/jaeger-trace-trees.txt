@@ -1,0 +1,68 @@
+Source: GET http://localhost:16686/api/traces?service=QuotesApi&limit=100&lookback=1h (Jaeger query API)
+Rendered as parent/child trees from the 'references' (CHILD_OF) of each span.
+
+traces: 13
+
+TraceId 11bb5d6178c45b1dd5c46127927ca655  GET /api/quotes/  http=200 status=UNSET spans=4
+  - GET /api/quotes/  SpanId=6fb4fb8c70a98ff3  span.kind=server
+    - quotes.get_page  SpanId=b6848974b6387f49  span.kind=internal quotes.operation=get_page quotes.result=ok otel.status_code=OK
+      - main  SpanId=7d3ff6aaa0876c16  span.kind=client db.system=sqlite
+      - main  SpanId=8b3b1a73678feae2  span.kind=client db.system=sqlite
+
+TraceId 638fb0bc2cce30b1d5c00f95a00c57d9  GET /api/quotes/  http=200 status=UNSET spans=4
+  - GET /api/quotes/  SpanId=30ac1275b52d3d7a  span.kind=server
+    - quotes.get_page  SpanId=0e4052f9f6857727  span.kind=internal quotes.operation=get_page quotes.result=ok otel.status_code=OK
+      - main  SpanId=096bd9261ea0579a  span.kind=client db.system=sqlite
+      - main  SpanId=59df13e769f415c8  span.kind=client db.system=sqlite
+
+TraceId 1e6624e23833ce2ed9a34de9e0975b73  POST /api/quotes/  http=401 status=UNSET spans=1
+  - POST /api/quotes/  SpanId=1616fb7303748e65  span.kind=server
+
+TraceId e5d67f0801d7b558e06b87f63a623c1d  POST /api/auth/login  http=200 status=UNSET spans=3
+  - POST /api/auth/login  SpanId=a5a4c229b642739f  span.kind=server
+    - main  SpanId=7f960db00a4f94d7  span.kind=client db.system=sqlite
+    - main  SpanId=1520edfb33933e79  span.kind=client db.system=sqlite
+
+TraceId 72caafdf603989431e88e7fb8db667c4  POST /api/quotes/  http=201 status=UNSET spans=3
+  - POST /api/quotes/  SpanId=29205c38792af15b  span.kind=server
+    - quotes.create  SpanId=c38744aff1713ad5  span.kind=internal quotes.operation=create quotes.result=created quotes.quote_id=1 otel.status_code=OK
+      - main  SpanId=fdf62ea5f724de64  span.kind=client db.system=sqlite
+
+TraceId cb94bcf94c68a7fe7a52c31128d76170  GET /api/quotes/{id:int}  http=404 status=UNSET spans=3
+  - GET /api/quotes/{id:int}  SpanId=cc30e554909e0e78  span.kind=server
+    - quotes.get_by_id  SpanId=9704a9cda32702a6  span.kind=internal quotes.operation=get_by_id quotes.result=not_found quotes.quote_id=999 otel.status_code=OK
+      - main  SpanId=e8a156edfee166fa  span.kind=client db.system=sqlite
+
+TraceId fff22ba0757a35eecc23e053452c3eb1  POST /api/collections/  http=201 status=UNSET spans=3
+  - POST /api/collections/  SpanId=8c9758699328ea84  span.kind=server
+    - collections.add  SpanId=d351e6221e5d2104  span.kind=internal quotes.operation=add quotes.result=created quotes.collection_id=1 otel.status_code=OK
+      - main  SpanId=b2945d8e2698e34c  span.kind=client db.system=sqlite
+
+TraceId b500f433c17832e0fb42b3c27f096b09  POST /api/collections/{id:int}/items  http=200 status=UNSET spans=5
+  - POST /api/collections/{id:int}/items  SpanId=6ab5950198b5b9ab  span.kind=server
+    - collections.get_by_id  SpanId=fc97eb77a3fdc860  span.kind=internal quotes.operation=get_by_id quotes.result=found quotes.collection_id=1 otel.status_code=OK
+      - main  SpanId=d8d5016f5ae89c1b  span.kind=client db.system=sqlite
+    - collections.update  SpanId=3dec88b2f6eb3c6c  span.kind=internal quotes.operation=update quotes.result=ok quotes.collection_id=1 otel.status_code=OK
+      - main  SpanId=8baacd958720a667  span.kind=client db.system=sqlite
+
+TraceId b199a28c8bb1b8f62e2548837b6bba05  POST /api/quotes/  http=401 status=UNSET spans=1
+  - POST /api/quotes/  SpanId=d30ab05f0289dca0  span.kind=server
+
+TraceId 1d71dc4e35bbb415c4e08a50d1f2b9c6  POST /api/auth/login  http=500 status=ERROR spans=3
+  - POST /api/auth/login  SpanId=cb31352f12c33fad  span.kind=server error.type=500 otel.status_code=ERROR
+    - main  SpanId=fbf1aa179ea26553  span.kind=client db.system=sqlite
+    - main  SpanId=4e5747dbc649771e  span.kind=client error.type=Microsoft.Data.Sqlite.SqliteException otel.status_code=ERROR db.system=sqlite
+
+TraceId a6a9d790a1f7e14d7d56e23cc382441a  POST /api/quotes/  http=401 status=UNSET spans=1
+  - POST /api/quotes/  SpanId=823a77fad0cacb39  span.kind=server
+
+TraceId 0daf38b00045dc1ee870af04f0bbf5bb  POST /api/auth/login  http=200 status=UNSET spans=3
+  - POST /api/auth/login  SpanId=04891b38ad704d6b  span.kind=server
+    - main  SpanId=7fa0d6715db69bc4  span.kind=client db.system=sqlite
+    - main  SpanId=cb8b2de3e4c23d62  span.kind=client db.system=sqlite
+
+TraceId d9caf07e901a88e1a988bdb61a57039b  POST /api/quotes/  http=500 status=ERROR spans=3
+  - POST /api/quotes/  SpanId=83efaed513780e02  span.kind=server error.type=500 otel.status_code=ERROR
+    - quotes.create  SpanId=50a14209003bef69  span.kind=internal quotes.operation=create quotes.result=error error.type=Microsoft.EntityFrameworkCore.DbUpdateException otel.status_code=ERROR otel.status_description=DbUpdateException
+        event: event=exception, exception.message=DbUpdateException occurred (message redacted)., exception.type=Microsoft.EntityFrameworkCore.DbUpdateException
+      - main  SpanId=b8daa901ff9b1e15  span.kind=client error.type=Microsoft.Data.Sqlite.SqliteException otel.status_code=ERROR db.system=sqlite
