@@ -1,13 +1,37 @@
-# Day 2 — Collection Domain Unit Tests
+# Day 2 — Domain Unit Tests (Quote and Collection)
 
-Unit tests for the `Collection` aggregate in `Day2/QuotesApi/Models/Collection.cs`,
-written with **xUnit** and **FluentAssertions** on **.NET 10**.
+Unit tests for the `Quote` entity (`Day2/QuotesApi/Models/Quote.cs`) and the
+`Collection` aggregate (`Day2/QuotesApi/Models/Collection.cs`), written with
+**xUnit** and **FluentAssertions** on **.NET 10**.
 
-The tests create the aggregate directly with `new Collection(...)`. They use no
+The tests create the domain objects directly (`Quote.Create(...)`, `new Collection(...)`). They use no
 DbContext, database, web host or shared fixture. Each test builds its own instance,
 so the tests do not depend on each other or on the order they run in.
 
-## Invariants covered
+## Quote invariants covered (`QuoteTests.cs`)
+
+| Rule | Test |
+|------|------|
+| Valid input returns `Success` holding the Quote | `Create_WithValidInput_ReturnsSuccessWithQuote` |
+| No public constructor; `Create` is the only entry point | `Quote_HasNoPublicConstructor_SoCreateIsTheOnlyEntryPoint` |
+| Null / empty / whitespace author rejected | `Create_WithMissingOrWhitespaceAuthor_ReturnsAuthorRequiredError` |
+| Author length 1 and 200 accepted | `Create_WithAuthorAtLengthBoundary_Succeeds` |
+| Author length 201 rejected | `Create_WithAuthorOf201Characters_ReturnsAuthorLengthError` |
+| Null / empty / whitespace text rejected | `Create_WithMissingOrWhitespaceText_ReturnsTextRequiredError` |
+| Text length 1 and 1000 accepted | `Create_WithTextAtLengthBoundary_Succeeds` |
+| Text length 1001 rejected | `Create_WithTextOf1001Characters_ReturnsTextLengthError` |
+| Invalid input returns `Failure` and no Quote | `Create_WhenInvalid_ProducesNoQuote` |
+| Text setter is private (EF Core only) | `Text_HasNoPublicOrInternalSetter` |
+| Only `UpdateAuthor` and `Delete` mutate a Quote | `Quote_ExposesNoPublicOperationThatTakesNewText` |
+| `UpdateAuthor` never touches Text | `UpdateAuthor_WithValidAuthor_ChangesAuthorAndLeavesTextUnchanged` |
+| Invalid `UpdateAuthor` throws and keeps the old author | `UpdateAuthor_WithBlankAuthor_ThrowsAndKeepsOriginalAuthor`, `UpdateAuthor_WithAuthorOf201Characters_ThrowsAndKeepsOriginalAuthor` |
+| `Delete` sets `IsDeleted` and keeps the data | `Delete_SetsIsDeletedAndKeepsData` |
+| Deleting twice is harmless | `Delete_CalledTwice_StaysDeletedWithoutError` |
+
+The API-level checks (domain errors mapped to 400, soft-deleted rows kept in the database
+but hidden from reads, Text unchanged by `PUT`) are in `Day2/QuotesApi.Tests/QuoteEndpointTests.cs`.
+
+## Collection invariants covered (`CollectionTests.cs`)
 
 | # | Invariant | Test |
 |---|-----------|------|
@@ -27,33 +51,20 @@ intended rule threw it, not some other validation.
 dotnet test .\Day2\Tests.Domain\Tests.Domain.csproj --configuration Release --logger "console;verbosity=normal"
 ```
 
-## Latest result (Release, .NET 10)
+## Latest result (Release, .NET 10, 2026-12-20)
 
 ```text
-Test Run Successful.
-Total tests: 6
-     Passed: 6
-     Failed: 0
- Total time: 1.5525 Seconds
+Total tests: 31
+     Passed: 31
+ Total time: 3.7280 Seconds
 ```
 
-| Test | Result | Duration |
-|------|--------|----------|
-| `Constructor_WithNameLongerThan80Characters_ShouldThrow` | Passed | 56 ms |
-| `Constructor_WithEmptyName_ShouldThrow` | Passed | 2 ms |
-| `RemoveItem_WithNonExistentQuoteId_ShouldThrow` | Passed | 2 ms |
-| `AddThenRemoveItem_ShouldLeaveZeroItems` | Passed | 7 ms |
-| `AddItem_WithDuplicateQuoteId_ShouldThrow` | Passed | 2 ms |
-| `AddItem_WhenAdding51stItem_ShouldThrow` | Passed | 1 ms |
-
-**About the 50 ms target:** the target is not fully met. Five tests finished under
-50 ms (1–7 ms each), but the name-length test took 56 ms. That test ran first, so it
-paid the one-time cost of JIT compilation and loading FluentAssertions. Earlier runs
-showed the same pattern: the first test took about 1 s on a cold start and 81–106 ms
-when warm, while the other five stayed in the single or low double digits.
-
-The 1.5525 s "Total time" covers the whole `dotnet test` session: VSTest host startup,
-test discovery and reporting. It does not measure the tests themselves.
+25 Quote tests (including theory cases) and 6 Collection tests. Nearly every test
+finishes in under 7 ms. The first test in the run takes about 640 ms because it pays
+the one-time cost of JIT compilation and loading FluentAssertions, and the reflection
+test `Quote_ExposesNoPublicOperationThatTakesNewText` takes about 50 ms. The
+"Total time" covers the whole `dotnet test` session (VSTest host startup, discovery
+and reporting), not just the tests themselves.
 
 ## Build warning
 

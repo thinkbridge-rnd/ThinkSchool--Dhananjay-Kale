@@ -1,26 +1,11 @@
-\# Why Rich Domain Model?
+# Why a Rich Domain Model for Quote?
 
+The old `Quote` had public setters, so its rules depended on every caller remembering them. Now the entity guards itself: private setters, no public constructor, and `Quote.Create(author, text)` as the only entry point. Invariants belong in the entity because every path (endpoint, repository, future import job) has to go through it.
 
+`Create` returns `Success(Quote)` or `Failure(QuoteError)`. A failure holds no `Quote`, so nothing invalid can reach `SaveChangesAsync`. The endpoint maps `QuoteError` to a 400 `ValidationProblem`.
 
-The rich domain model makes the Quote entity responsible for protecting its own business rules instead of relying on the API or controller to validate everything.
+`Text` has no public setter and no method that writes it, so a typo fix to the author can never rewrite what someone actually said. `Delete()` sets `IsDeleted` instead of removing the row. Reads hide the quote, but it stays for audit and recovery, and deleting twice is harmless.
 
+**Bug prevented:** with the anemic model, a `PUT` handler that copied `request.Text` onto the entity would silently replace a saved quote. Now `PUT /api/quotes/{id}` with `"text": "Tampered"` changes only the author (covered by a test).
 
-
-In the previous anemic model, Quote mainly contained public properties. Any part of the application could create or modify a quote without the entity enforcing its rules.
-
-
-
-After refactoring, quote creation goes through the static factory method `Quote.Create(author, text)`. It validates that the author contains 1–200 characters and the text contains 1–1000 characters. Invalid input returns a domain error instead of creating an invalid object.
-
-
-
-The Text property is immutable after creation, while the author can be updated through a dedicated domain method. The entity also controls soft deletion through its `Delete()` method and `IsDeleted` flag. The repository persists this state instead of physically removing the record.
-
-
-
-For example, in the anemic model, an API update could accidentally replace the original quote text. This could overwrite a user's saved content without any domain protection. In the rich model, the entity does not expose an operation to change Text, preventing that bug at the domain level.
-
-
-
-I learned that a rich domain model keeps business rules close to the data they protect, improves consistency, and makes invalid operations harder to perform.
-
+**What I learned:** the `[StringLength]` attributes on the request DTOs were rejecting long input before the domain ran, with a different message. I removed them, so the limits now exist once (`Quote.AuthorMaxLength`/`TextMaxLength`). A rule is only real if it has exactly one copy, proven by 1/200/201 boundary tests.
