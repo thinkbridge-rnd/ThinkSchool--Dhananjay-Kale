@@ -1,0 +1,135 @@
+Run started (local): 2026-12-20 18:08:02 +0530
+$ dotnet test Day2-JWT-Auth/Quotes.Tests.Unit/Quotes.Tests.Unit.csproj --configuration Release --no-build --logger "console;verbosity=normal" --logger "trx;LogFileName=Quotes.Tests.Unit.trx" --results-directory Day3/XUnitUnitTesting/Evidence/coverage-raw --collect "XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=cobertura "DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Include=[QuotesApi]*" "DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.ExcludeByFile=**/Migrations/*.cs"
+Test run for C:\Users\HP\Desktop\ThinkSchool\Day2-JWT-Auth\Quotes.Tests.Unit\bin\Release\net10.0\Quotes.Tests.Unit.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.32]   Discovering: Quotes.Tests.Unit
+[xUnit.net 00:00:00.41]   Discovered:  Quotes.Tests.Unit
+[xUnit.net 00:00:00.46]   Starting:    Quotes.Tests.Unit
+     Warning:
+     The component "Fluent Assertions" is governed by the rules defined in the Xceed License Agreement and
+     the Xceed Fluent Assertions Community License. You may use Fluent Assertions free of charge for
+     non-commercial use only. An active subscription is required to use Fluent Assertions for commercial use.
+     Please contact Xceed Sales mailto:sales@xceed.com to acquire a subscription at a very low cost.
+     A paid commercial license supports the development and continued increasing support of
+     Fluent Assertions users under both commercial and community licenses. Help us
+     keep Fluent Assertions at the forefront of unit testing.
+     For more information, visit https://xceed.com/products/unit-testing/fluent-assertions/
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsExpectedMessage(text: "Hello\0world", expectedMessage: "Text must not contain control characters.") [120 ms]
+  Passed Quotes.Tests.Unit.SystemClockTests.UtcNow_Called_ReturnsCurrentUtcTime [120 ms]
+  Passed Quotes.Tests.Unit.JwtOptionsTests.Validate_KeyAroundMinimumByteLength_RejectsBelow32Bytes(keyChar: 'K', count: 32, expectedValid: True) [120 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenTests.IsExpired_TokenExpiredInPast_ReturnsTrue [120 ms]
+  Passed Quotes.Tests.Unit.ResultTests.Success_ValidValue_ReturnsSuccessfulResult [121 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsExpectedMessage(text: null, expectedMessage: "Text must be between 1 and 1000 characters.") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsExpectedMessage(text: "\r\n\t", expectedMessage: "Text must be between 1 and 1000 characters.") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsExpectedMessage(text: "?!", expectedMessage: "Text must contain at least one letter or digit.") [< 1 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenTests.IsExpired_TokenExpiresInFuture_ReturnsFalse [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsExpectedMessage(text: "Hello\aworld", expectedMessage: "Text must not contain control characters.") [< 1 ms]
+  Passed Quotes.Tests.Unit.JwtOptionsTests.Validate_KeyAroundMinimumByteLength_RejectsBelow32Bytes(keyChar: 'K', count: 31, expectedValid: False) [< 1 ms]
+  Passed Quotes.Tests.Unit.JwtOptionsTests.Validate_KeyAroundMinimumByteLength_RejectsBelow32Bytes(keyChar: 'é', count: 16, expectedValid: True) [< 1 ms]
+  Passed Quotes.Tests.Unit.JwtOptionsTests.Validate_KeyAroundMinimumByteLength_RejectsBelow32Bytes(keyChar: 'é', count: 15, expectedValid: False) [< 1 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenTests.WasRotated_RevokedWithReplacement_ReturnsTrue [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_TextLengthAroundMaximum_AcceptsUpToMaximum(length: 1000, expectedSuccess: True) [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_TextLengthAroundMaximum_AcceptsUpToMaximum(length: 999, expectedSuccess: True) [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_TextLengthAroundMaximum_AcceptsUpToMaximum(length: 1001, expectedSuccess: False) [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsExpectedMessage(author: "😀", expectedMessage: "Author must contain at least one letter or digit.") [< 1 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenTests.Revoke_ActiveToken_SetsRevokedAt [1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsExpectedMessage(author: "John", expectedMessage: "Author must not contain control characters.") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsExpectedMessage(author: " \t\n ", expectedMessage: "Author must be between 1 and 200 characters.") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsExpectedMessage(author: "John\x01", expectedMessage: "Author must not contain control characters.") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsExpectedMessage(author: "​", expectedMessage: "Author must contain at least one letter or digit.") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsExpectedMessage(author: null, expectedMessage: "Author must be between 1 and 200 characters.") [< 1 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenTests.IsRevoked_NewToken_ReturnsFalse [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsExpectedMessage(author: "...", expectedMessage: "Author must contain at least one letter or digit.") [< 1 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenTests.WasRotated_RevokedWithoutReplacement_ReturnsFalse [< 1 ms]
+  Passed Quotes.Tests.Unit.JwtOptionsTests.Validate_KeyAtLeast256Bits_ReturnsNoValidationError [3 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenTests.Revoke_AlreadyRevokedToken_PreservesOriginalRevocation [2 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_AuthorHasExtraWhitespace_NormalizesAuthor [2 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenTests.Revoke_WithReplacementToken_StoresReplacement [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: null) [< 1 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenTests.WasRotated_ActiveToken_ReturnsFalse [< 1 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenTests.IsExpired_TokenExpiresExactlyNow_ReturnsTrue [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: "   ") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: "") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: "\x01") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidAuthor_ReturnsAuthorError(author: "...") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_AuthorLengthAroundMaximum_AcceptsUpToMaximum(length: 200, expectedSuccess: True) [< 1 ms]
+  Passed Quotes.Tests.Unit.CollectionNameFormatterTests.Format_NameWithoutWhitespace_ReturnsSameName [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_AuthorLengthAroundMaximum_AcceptsUpToMaximum(length: 199, expectedSuccess: True) [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_AuthorLengthAroundMaximum_AcceptsUpToMaximum(length: 201, expectedSuccess: False) [< 1 ms]
+  Passed Quotes.Tests.Unit.CollectionNameFormatterTests.Format_NameWithWhitespace_ReturnsTrimmedName [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Delete_QuoteIsDeleted_SetsIsDeletedTrue [< 1 ms]
+  Passed Quotes.Tests.Unit.CollectionNameFormatterTests.Format_EmptyName_ReturnsEmptyName [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_MaximumLengthValuesWithSurroundingWhitespace_MeasuresLengthAfterNormalization [< 1 ms]
+  Passed Quotes.Tests.Unit.JwtOptionsTests.Validate_KeyShorterThan256Bits_ReturnsValidationError [2 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: "\x01") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: "") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: "...") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: "   ") [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_InvalidText_ReturnsTextError(text: null) [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_AuthorContainsTabsAndLineBreaks_CollapsesThemToSingleSpaces [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_TextContainsCarriageReturnLineFeed_KeepsLineBreaks [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_TextContainsLineBreaks_AllowsLineBreaks [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.ChangeAuthor_InvalidAuthor_KeepsOriginalAuthor [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_ValidInput_ReturnsSuccess [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.ChangeAuthor_ValidAuthor_UpdatesAuthor [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_AuthorWithLetterOutsideBasicMultilingualPlane_ReturnsSuccess [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_TextExceedsMaximumLength_ReturnsFailure [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_BothAuthorAndTextInvalid_ReturnsAuthorErrorFirst [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_AuthorExceedsMaximumLength_ReturnsFailure [< 1 ms]
+  Passed Quotes.Tests.Unit.QuoteTests.Create_TextHasExtraWhitespace_TrimsText [< 1 ms]
+  Passed Quotes.Tests.Unit.ResultTests.Value_FailedResult_ThrowsInvalidOperationException [121 ms]
+  Passed Quotes.Tests.Unit.ResultTests.Failure_ValidError_ReturnsFailedResult [< 1 ms]
+  Passed Quotes.Tests.Unit.JwtOptionsTests.TryValidateObject_AccessTokenMinutesAroundRange_AcceptsOneTo1440(minutes: 1441, expectedValid: False) [117 ms]
+  Passed Quotes.Tests.Unit.JwtOptionsTests.TryValidateObject_AccessTokenMinutesAroundRange_AcceptsOneTo1440(minutes: 0, expectedValid: False) [< 1 ms]
+  Passed Quotes.Tests.Unit.JwtOptionsTests.TryValidateObject_AccessTokenMinutesAroundRange_AcceptsOneTo1440(minutes: 1440, expectedValid: True) [< 1 ms]
+  Passed Quotes.Tests.Unit.JwtOptionsTests.TryValidateObject_AccessTokenMinutesAroundRange_AcceptsOneTo1440(minutes: 1, expectedValid: True) [< 1 ms]
+  Passed Quotes.Tests.Unit.JwtOptionsTests.TryValidateObject_RequiredSettingEmpty_ReturnsRequiredError(emptyMember: "Audience") [< 1 ms]
+  Passed Quotes.Tests.Unit.JwtOptionsTests.TryValidateObject_RequiredSettingEmpty_ReturnsRequiredError(emptyMember: "Issuer") [< 1 ms]
+  Passed Quotes.Tests.Unit.JwtOptionsTests.TryValidateObject_KeyMissing_ReportsRequiredError [< 1 ms]
+  Passed Quotes.Tests.Unit.TokenServiceTests.Issue_NewSession_ReturnsHashOfRawRefreshTokenNotRawValue [219 ms]
+  Passed Quotes.Tests.Unit.TokenServiceTests.Issue_NewSession_RefreshTokenIs64RandomBytesBase64UrlEncoded [5 ms]
+  Passed Quotes.Tests.Unit.TokenServiceTests.Issue_FifteenMinuteOption_AccessTokenLivesExactly15Minutes [12 ms]
+  Passed Quotes.Tests.Unit.TokenServiceTests.Issue_WithoutFamily_StartsNewFamily_AndWithFamily_KeepsIt [1 ms]
+  Passed Quotes.Tests.Unit.TokenServiceTests.Issue_CalledTwice_GeneratesUniqueRefreshTokens [< 1 ms]
+  Passed Quotes.Tests.Unit.TokenServiceTests.RefreshTokenLifetime_Default_IsSevenDays [< 1 ms]
+  Passed Quotes.Tests.Unit.TokenServiceTests.HashRefreshToken_KnownInput_ReturnsSha256UppercaseHex [< 1 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_ClockYearsBeforeRealTime_UsesInjectedClockNotSystemTime [2 s]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_ClockRelativeToSevenDayExpiry_AcceptsOnlyBeforeExpiry(ticksFromExpiry: 864000000000, expected: ExpiredToken) [41 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_ClockRelativeToSevenDayExpiry_AcceptsOnlyBeforeExpiry(ticksFromExpiry: 0, expected: ExpiredToken) [8 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_ClockRelativeToSevenDayExpiry_AcceptsOnlyBeforeExpiry(ticksFromExpiry: 1, expected: ExpiredToken) [5 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_ClockRelativeToSevenDayExpiry_AcceptsOnlyBeforeExpiry(ticksFromExpiry: -864000000000, expected: Rotated) [7 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_ClockRelativeToSevenDayExpiry_AcceptsOnlyBeforeExpiry(ticksFromExpiry: -1, expected: Rotated) [10 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_TokenLoggedOutByConcurrentRequest_RejectsWithoutReuseEvent [21 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_LoggedOutToken_RejectsWithoutTreatingAsReuse [22 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_ReplacementAfterOriginalExpiry_HasItsOwnSevenDayWindow [9 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_UnknownOrMalformedToken_RejectsAndChangesNothing(presented: "") [42 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_UnknownOrMalformedToken_RejectsAndChangesNothing(presented: "eyJhbGciOiJIUzI1NiJ9.e30.ZRrHA1JJJW8opsbCGfG_HACGp"···) [7 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_UnknownOrMalformedToken_RejectsAndChangesNothing(presented: "not-a-refresh-token") [6 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_ConsumedTokenReused_RevokesWholeFamilyAndLogsSecurityEvent [29 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_EarlierTokenInChainReused_RevokesEveryActiveTokenInFamily [11 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_AfterReuseDetected_LegitimateReplacementIsRejectedForcingLogin [8 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RevokeAsync_UnknownToken_ReturnsFalse [7 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_UserNoLongerExists_RejectsWithoutConsumingToken [9 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_ReplacementToken_CanBeRotatedAgainWithinSameFamily [13 ms]
+[xUnit.net 00:00:02.96]   Finished:    Quotes.Tests.Unit
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_SameTokenAsClockMoves_OutcomeFollowsInjectedClock [10 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_TokenRowDeletedByConcurrentRequest_RejectsWithoutReuseEvent [8 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_ActiveToken_RotatesAndPersistsSingleUseChain [10 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_ReuseDetectedInOneFamily_LeavesUsersOtherSessionsActive [11 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_StoredHashPresentedInsteadOfRawToken_IsRejected [8 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RevokeAsync_ActiveToken_StampsRevokedAtFromClockAndRejectsSecondLogout [8 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.RefreshAsync_TokenConsumedByConcurrentRequest_TreatsAsReuseAndRevokesFamily [9 ms]
+  Passed Quotes.Tests.Unit.RefreshTokenServiceTests.StartSessionAsync_AuthenticatedUser_PersistsOnlyHashExpiringSevenDaysFromClock [10 ms]
+
+Test Run Successful.
+Total tests: 105
+     Passed: 105
+ Total time: 5.9023 Seconds
+Results File: C:\Users\HP\Desktop\ThinkSchool\Day3\XUnitUnitTesting\Evidence\coverage-raw\Quotes.Tests.Unit.trx
+
+Attachments:
+  C:\Users\HP\Desktop\ThinkSchool\Day3\XUnitUnitTesting\Evidence\coverage-raw\ea502bcc-6892-45e3-8e0f-b7fa6a9fc6d0\coverage.cobertura.xml
+Exit code: 0
+Wall-clock time of dotnet test command (incl. host start-up and coverage instrumentation): 8.34 s
+(After the run, Quotes.Tests.Unit.trx and coverage.cobertura.xml were moved from coverage-raw\ up into this Evidence folder; the duplicate copy under coverage-raw\<machine>\In\ was deleted.)

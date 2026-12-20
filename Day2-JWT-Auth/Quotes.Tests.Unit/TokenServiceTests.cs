@@ -21,7 +21,7 @@ public class TokenServiceTests
     private static User CreateUser() => new("unit@example.com", "not-a-real-hash");
 
     [Fact]
-    public void HashRefreshToken_ReturnsSha256UppercaseHex()
+    public void HashRefreshToken_KnownInput_ReturnsSha256UppercaseHex()
     {
         // Arrange: the standard SHA-256 test vector for "abc".
         const string expected = "BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD";
@@ -34,10 +34,14 @@ public class TokenServiceTests
     }
 
     [Fact]
-    public void Issue_ReturnsHashOfRawRefreshToken_NotTheRawValue()
+    public void Issue_NewSession_ReturnsHashOfRawRefreshTokenNotRawValue()
     {
+        // Arrange
+        var service = CreateService();
+        var user = CreateUser();
+
         // Act
-        var tokens = CreateService().Issue(CreateUser());
+        var tokens = service.Issue(user);
 
         // Assert
         tokens.RefreshTokenHash.Should().Be(TokenService.HashRefreshToken(tokens.RefreshToken));
@@ -46,7 +50,7 @@ public class TokenServiceTests
     }
 
     [Fact]
-    public void Issue_GeneratesUniqueRefreshTokens()
+    public void Issue_CalledTwice_GeneratesUniqueRefreshTokens()
     {
         // Arrange
         var service = CreateService();
@@ -62,10 +66,14 @@ public class TokenServiceTests
     }
 
     [Fact]
-    public void Issue_RefreshTokenIs64RandomBytesBase64UrlEncoded()
+    public void Issue_NewSession_RefreshTokenIs64RandomBytesBase64UrlEncoded()
     {
+        // Arrange
+        var service = CreateService();
+        var user = CreateUser();
+
         // Act
-        var tokens = CreateService().Issue(CreateUser());
+        var tokens = service.Issue(user);
 
         // Assert: 512 bits of entropy, URL-safe encoding.
         Base64UrlEncoder.DecodeBytes(tokens.RefreshToken).Should().HaveCount(64);
@@ -90,10 +98,14 @@ public class TokenServiceTests
     }
 
     [Fact]
-    public void Issue_AccessTokenLivesExactly15Minutes()
+    public void Issue_FifteenMinuteOption_AccessTokenLivesExactly15Minutes()
     {
+        // Arrange
+        var service = CreateService();
+        var user = CreateUser();
+
         // Act
-        var tokens = CreateService().Issue(CreateUser());
+        var tokens = service.Issue(user);
         var jwt = new JsonWebTokenHandler().ReadJsonWebToken(tokens.AccessToken);
 
         // Assert
@@ -102,8 +114,15 @@ public class TokenServiceTests
     }
 
     [Fact]
-    public void RefreshTokenLifetime_IsSevenDays()
+    public void RefreshTokenLifetime_Default_IsSevenDays()
     {
-        TokenService.RefreshTokenLifetime.Should().Be(TimeSpan.FromDays(7));
+        // Arrange
+        var expected = TimeSpan.FromDays(7);
+
+        // Act
+        var lifetime = TokenService.RefreshTokenLifetime;
+
+        // Assert
+        lifetime.Should().Be(expected);
     }
 }

@@ -6,7 +6,7 @@ namespace Quotes.Tests.Unit;
 public class SystemClockTests
 {
     [Fact]
-    public void UtcNow_ReturnsCurrentUtcTime()
+    public void UtcNow_Called_ReturnsCurrentUtcTime()
     {
         // Arrange
         var clock = new SystemClock();
