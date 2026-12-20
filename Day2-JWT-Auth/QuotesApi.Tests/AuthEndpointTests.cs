@@ -4,6 +4,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.JsonWebTokens;
 using QuotesApi.Data;
 using QuotesApi.Auth;
 using QuotesApi.Models;
@@ -184,8 +185,23 @@ public class AuthEndpointTests
         Assert.Contains("error=\"invalid_token\"", parameter);
         Assert.Contains("expired", parameter);
     }
+
     [Fact]
-    
+    public async Task CreateQuote_WithTokenExpiredSecondsAgo_Returns401BecauseClockSkewIsZero()
+    {
+        // The default JWT ClockSkew is 5 minutes, which would still accept this token.
+        // ClockSkew = 0 makes the 15-minute lifetime exact: rejected as soon as exp passes.
+        var client = _factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+            "Bearer", AuthTestHelpers.CreateExpiredToken(expiredFor: TimeSpan.FromSeconds(2)));
+
+        var response = await client.PostAsJsonAsync("/api/quotes", ValidQuote);
+
+        AssertBearerChallenge(response);
+        Assert.Contains("expired", response.Headers.WwwAuthenticate.Single().Parameter);
+    }
+
+    [Fact]
     public async Task Refresh_WithValidToken_RotatesRefreshToken()
     {
         var client = _factory.CreateClient();
@@ -332,7 +348,8 @@ public async Task Login_StoresHashedRefreshTokenInDatabase()
         TokenService.HashRefreshToken(tokens.RefreshToken),
         storedToken.Token);
 
-    Assert.True(storedToken.ExpiresAt > DateTime.UtcNow);
+    // Refresh-token times come from the injected IClock, not the wall clock.
+    Assert.True(storedToken.ExpiresAt > _factory.Clock.UtcNow.UtcDateTime);
     Assert.Null(storedToken.RevokedAt);
 }
     [Fact]
@@ -497,4 +514,249 @@ public async Task Refresh_WithLoggedOutToken_Returns401WithoutReplacement()
     Assert.Equal(1, await dbContext.RefreshTokens.CountAsync(
         token => token.FamilyId == persistedToken.FamilyId));
 }
+
+    // Refresh-token rotation: requirement evidence (see REFRESH-TOKEN-EVIDENCE.md)
+
+    [Fact]
+    public async Task Login_AccessToken_ExpiresExactly15MinutesAfterIssue()
+    {
+        var tokens = await LoginWithTokensAsync();
+
+        var jwt = new JsonWebTokenHandler().ReadJsonWebToken(tokens.AccessToken);
+
+        Assert.Equal(TimeSpan.FromMinutes(15), jwt.ValidTo - jwt.IssuedAt);
+        Assert.Equal(jwt.IssuedAt, jwt.ValidFrom);
+    }
+
+    [Fact]
+    public async Task Login_RefreshToken_ExpiresExactlySevenDaysAfterIssue()
+    {
+        var issuedAt = new DateTimeOffset(2026, 12, 10, 9, 0, 0, TimeSpan.Zero);
+        _factory.Clock.UtcNow = issuedAt;
+
+        var tokens = await LoginWithTokensAsync();
+
+        await using var scope = _factory.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var stored = await dbContext.RefreshTokens
+            .AsNoTracking()
+            .SingleAsync(token => token.Token == TokenService.HashRefreshToken(tokens.RefreshToken));
+
+        Assert.Equal(issuedAt.UtcDateTime.AddDays(7), stored.ExpiresAt);
+    }
+
+    [Fact]
+    public async Task Refresh_AtSevenDayBoundary_AcceptsJustBeforeAndRejectsAtExpiry()
+    {
+        var client = _factory.CreateClient();
+        var issuedAt = new DateTimeOffset(2026, 12, 10, 9, 0, 0, TimeSpan.Zero);
+        _factory.Clock.UtcNow = issuedAt;
+        var beforeExpiryToken = (await LoginWithTokensAsync()).RefreshToken;
+        var atExpiryToken = (await LoginWithTokensAsync()).RefreshToken;
+
+        // One second before 7 days have passed the token is still valid.
+        _factory.Clock.UtcNow = issuedAt.AddDays(7).AddSeconds(-1);
+        var (beforeStatus, _, _) = await RefreshAsync(client, beforeExpiryToken);
+        Assert.Equal(HttpStatusCode.OK, beforeStatus);
+
+        // At exactly issue time + 7 days it is expired and nothing is issued.
+        _factory.Clock.UtcNow = issuedAt.AddDays(7);
+        var (atStatus, _, atRefreshToken) = await RefreshAsync(client, atExpiryToken);
+        Assert.Equal(HttpStatusCode.Unauthorized, atStatus);
+        Assert.Null(atRefreshToken);
+
+        await using var scope = _factory.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var expired = await dbContext.RefreshTokens.AsNoTracking()
+            .SingleAsync(token => token.Token == TokenService.HashRefreshToken(atExpiryToken));
+        Assert.Null(expired.RevokedAt);
+        Assert.Null(expired.ReplacedByToken);
+        Assert.Equal(1, await dbContext.RefreshTokens.CountAsync(token => token.FamilyId == expired.FamilyId));
+    }
+
+    [Fact]
+    public async Task Logout_StampsRevokedAtFromClock()
+    {
+        var client = _factory.CreateClient();
+        var loggedOutAt = new DateTimeOffset(2026, 12, 11, 8, 30, 0, TimeSpan.Zero);
+        _factory.Clock.UtcNow = loggedOutAt.AddHours(-1);
+        var tokens = await LoginWithTokensAsync();
+
+        _factory.Clock.UtcNow = loggedOutAt;
+        var response = await client.PostAsJsonAsync("/api/auth/logout", new { refreshToken = tokens.RefreshToken });
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        await using var scope = _factory.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var stored = await dbContext.RefreshTokens.AsNoTracking()
+            .SingleAsync(token => token.Token == TokenService.HashRefreshToken(tokens.RefreshToken));
+        Assert.Equal(loggedOutAt.UtcDateTime, stored.RevokedAt);
+        Assert.Null(stored.ReplacedByToken);
+    }
+
+    [Fact]
+    public async Task Refresh_WithValidToken_RevokesOldTokenAndStoresReplacementHash()
+    {
+        var client = _factory.CreateClient();
+        var loginAt = new DateTimeOffset(2026, 12, 10, 9, 0, 0, TimeSpan.Zero);
+        var rotatedAt = loginAt.AddHours(3);
+        _factory.Clock.UtcNow = loginAt;
+        var original = await LoginWithTokensAsync();
+
+        _factory.Clock.UtcNow = rotatedAt;
+        var (status, newAccessToken, newRefreshToken) = await RefreshAsync(client, original.RefreshToken);
+
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.NotEqual(original.RefreshToken, newRefreshToken);
+        Assert.NotEqual(original.AccessToken, newAccessToken);
+
+        var oldHash = TokenService.HashRefreshToken(original.RefreshToken);
+        var newHash = TokenService.HashRefreshToken(newRefreshToken!);
+
+        await using (var scope = _factory.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var oldRow = await dbContext.RefreshTokens.AsNoTracking()
+                .SingleAsync(token => token.Token == oldHash);
+            var newRow = await dbContext.RefreshTokens.AsNoTracking()
+                .SingleAsync(token => token.Token == newHash);
+
+            // The old token is consumed at the rotation instant and points at its
+            // replacement by hash.
+            Assert.Equal(rotatedAt.UtcDateTime, oldRow.RevokedAt);
+            Assert.Equal(newHash, oldRow.ReplacedByToken);
+            Assert.Equal(loginAt.UtcDateTime.AddDays(7), oldRow.ExpiresAt);
+
+            // The replacement is stored hashed, active, and in the same family.
+            Assert.NotEqual(newRefreshToken, newRow.Token);
+            Assert.Equal(64, newRow.Token.Length);
+            Assert.Null(newRow.RevokedAt);
+            Assert.Null(newRow.ReplacedByToken);
+            Assert.Equal(oldRow.FamilyId, newRow.FamilyId);
+            Assert.Equal(oldRow.UserId, newRow.UserId);
+
+            // The replacement lives exactly 7 days from the rotation instant.
+            Assert.Equal(rotatedAt.UtcDateTime.AddDays(7), newRow.ExpiresAt);
+
+            // Neither raw value is stored anywhere.
+            Assert.False(await dbContext.RefreshTokens.AnyAsync(token =>
+                token.Token == original.RefreshToken ||
+                token.Token == newRefreshToken ||
+                token.ReplacedByToken == newRefreshToken));
+        }
+
+        // The new access token authorizes a protected endpoint.
+        var authorized = _factory.CreateClient();
+        authorized.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", newAccessToken);
+        var created = await authorized.PostAsJsonAsync("/api/quotes", ValidQuote);
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+    }
+
+    [Fact]
+    public async Task Refresh_WhenEarlierTokenInChainIsReused_RevokesEveryTokenInFamilyAndForcesLogin()
+    {
+        var client = _factory.CreateClient();
+
+        var loginAt = new DateTimeOffset(2026, 12, 10, 9, 0, 0, TimeSpan.Zero);
+        var rotatedToBAt = loginAt.AddHours(1);
+        var rotatedToCAt = loginAt.AddHours(2);
+        var reusedAt = loginAt.AddHours(3);
+
+        // Chain A -> B -> C in one family, plus an unrelated session.
+        _factory.Clock.UtcNow = loginAt;
+        var tokenA = (await LoginWithTokensAsync()).RefreshToken;
+        var unrelatedSession = await LoginWithTokensAsync();
+        _factory.Clock.UtcNow = rotatedToBAt;
+        var (statusB, _, tokenB) = await RefreshAsync(client, tokenA);
+        _factory.Clock.UtcNow = rotatedToCAt;
+        var (statusC, _, tokenC) = await RefreshAsync(client, tokenB!);
+        Assert.Equal(HttpStatusCode.OK, statusB);
+        Assert.Equal(HttpStatusCode.OK, statusC);
+
+        Guid familyId;
+        await using (var scope = _factory.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            familyId = (await dbContext.RefreshTokens.AsNoTracking()
+                .SingleAsync(token => token.Token == TokenService.HashRefreshToken(tokenA))).FamilyId;
+        }
+
+        // Reuse A, which was rotated two generations ago.
+        _factory.Clock.UtcNow = reusedAt;
+        var (reuseStatus, reuseAccess, reuseRefresh) = await RefreshAsync(client, tokenA);
+        Assert.Equal(HttpStatusCode.Unauthorized, reuseStatus);
+        Assert.Null(reuseAccess);
+        Assert.Null(reuseRefresh);
+
+        await using (var scope = _factory.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var family = await dbContext.RefreshTokens.AsNoTracking()
+                .Where(token => token.FamilyId == familyId)
+                .ToListAsync();
+
+            // Every token in the family is revoked and no new token was issued.
+            Assert.Equal(3, family.Count);
+            Assert.All(family, token => Assert.NotNull(token.RevokedAt));
+
+            // The rotation chain is preserved: A -> B -> C, C was never rotated.
+            var hashA = TokenService.HashRefreshToken(tokenA);
+            var hashB = TokenService.HashRefreshToken(tokenB!);
+            var hashC = TokenService.HashRefreshToken(tokenC!);
+            var rowA = family.Single(token => token.Token == hashA);
+            var rowB = family.Single(token => token.Token == hashB);
+            var rowC = family.Single(token => token.Token == hashC);
+            Assert.Equal(hashB, rowA.ReplacedByToken);
+            Assert.Equal(hashC, rowB.ReplacedByToken);
+            Assert.Null(rowC.ReplacedByToken);
+
+            // Family revocation only stamps still-active rows: A and B keep their
+            // rotation times, and C, the active token, is revoked at the reuse instant.
+            Assert.Equal(rotatedToBAt.UtcDateTime, rowA.RevokedAt);
+            Assert.Equal(rotatedToCAt.UtcDateTime, rowB.RevokedAt);
+            Assert.Equal(reusedAt.UtcDateTime, rowC.RevokedAt);
+
+            // Another family is not affected.
+            var unrelated = await dbContext.RefreshTokens.AsNoTracking()
+                .SingleAsync(token => token.Token == TokenService.HashRefreshToken(unrelatedSession.RefreshToken));
+            Assert.Null(unrelated.RevokedAt);
+        }
+
+        // No token from the family can be used again, including the reused one.
+        foreach (var token in new[] { tokenA, tokenB!, tokenC! })
+        {
+            var (status, _, _) = await RefreshAsync(client, token);
+            Assert.Equal(HttpStatusCode.Unauthorized, status);
+        }
+
+        // The user has to authenticate again; a fresh login starts a new family.
+        var relogin = await LoginWithTokensAsync();
+        var (reloginRefreshStatus, _, _) = await RefreshAsync(client, relogin.RefreshToken);
+        Assert.Equal(HttpStatusCode.OK, reloginRefreshStatus);
+
+        await using (var scope = _factory.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var reloginRow = await dbContext.RefreshTokens.AsNoTracking()
+                .SingleAsync(token => token.Token == TokenService.HashRefreshToken(relogin.RefreshToken));
+            Assert.NotEqual(familyId, reloginRow.FamilyId);
+        }
+    }
+
+    private static async Task<(HttpStatusCode Status, string? AccessToken, string? RefreshToken)> RefreshAsync(
+        HttpClient client,
+        string refreshToken)
+    {
+        var response = await client.PostAsJsonAsync("/api/auth/refresh", new { refreshToken });
+
+        if (response.StatusCode != HttpStatusCode.OK)
+            return (response.StatusCode, null, null);
+
+        using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        return (
+            response.StatusCode,
+            body.RootElement.GetProperty("access_token").GetString(),
+            body.RootElement.GetProperty("refresh_token").GetString());
+    }
 }

@@ -86,18 +86,22 @@ public static string CreateTokenWithSubject(
         return client;
     }
 
-    /// <summary>A correctly signed token whose expiry is already in the past.</summary>
-    public static string CreateExpiredToken()
+    /// <summary>
+    /// A correctly signed 15-minute token whose expiry is already in the past,
+    /// by <paramref name="expiredFor"/> (default 5 minutes).
+    /// </summary>
+    public static string CreateExpiredToken(TimeSpan? expiredFor = null)
     {
-        var now = DateTime.UtcNow;
+        var expires = DateTime.UtcNow - (expiredFor ?? TimeSpan.FromMinutes(5));
+        var issuedAt = expires.AddMinutes(-15);
         return new JsonWebTokenHandler().CreateToken(new SecurityTokenDescriptor
         {
             Issuer = Issuer,
             Audience = Audience,
             Subject = new ClaimsIdentity([new Claim(JwtRegisteredClaimNames.Sub, "1")]),
-            IssuedAt = now.AddMinutes(-20),
-            NotBefore = now.AddMinutes(-20),
-            Expires = now.AddMinutes(-5),
+            IssuedAt = issuedAt,
+            NotBefore = issuedAt,
+            Expires = expires,
             SigningCredentials = new SigningCredentials(
                 TokenService.CreateSigningKey(Key), SecurityAlgorithms.HmacSha256)
         });

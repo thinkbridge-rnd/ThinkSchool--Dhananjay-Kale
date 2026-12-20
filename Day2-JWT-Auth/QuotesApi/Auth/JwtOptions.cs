@@ -21,6 +21,9 @@ public sealed class JwtOptions : IValidatableObject
     [Required]
     public string Key { get; init; } = string.Empty;
 
+    // Access tokens live 15 minutes (also set in appsettings.json). The range only
+    // guards against misconfiguration; short-lived access tokens are what make
+    // refresh-token rotation worthwhile.
     [Range(1, 1440)]
     public int AccessTokenMinutes { get; init; } = 15;
 
