@@ -1,0 +1,29 @@
+$ find dist (after clean production build)
+dist
+dist/quotes-dashboard
+dist/quotes-dashboard/3rdpartylicenses.txt
+dist/quotes-dashboard/browser
+dist/quotes-dashboard/browser/favicon.ico
+dist/quotes-dashboard/browser/index.html
+dist/quotes-dashboard/browser/main-74J6ZEGC.js
+dist/quotes-dashboard/browser/styles-544PJSPP.css
+dist/quotes-dashboard/prerendered-routes.json
+
+$ cat dist/quotes-dashboard/prerendered-routes.json
+{
+  "routes": {}
+}
+$ cat dist/quotes-dashboard/browser/index.html
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>Quotes Dashboard</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<style>:root{--bg:#f6f7f9;--surface:#ffffff;--text:#1c1f24;--muted:#5b6470;--border:#dde1e6;--accent:#3b5bdb;--danger:#c92a2a;color-scheme:light;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg)}*{box-sizing:border-box}body{margin:0}</style><link rel="stylesheet" href="styles-544PJSPP.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-544PJSPP.css"></noscript></head>
+<body>
+  <app-root></app-root>
+<script src="main-74J6ZEGC.js" type="module"></script></body>
+</html>
