@@ -1,30 +1,49 @@
+# DAY 8 — COVERING INDEXES AND INCLUDED COLUMNS
 
-DAY 8 — COVERING INDEXES + INCLUDED COLUMNS
-============================================
+Database: `ThinkSchoolDay8`  
+Table: `dbo.SalesRecords`  
+Total records: 100,000  
+Test CustomerId: 424  
+Rows returned: 100
 
-Database: ThinkSchoolDay8
-Table: dbo.SalesRecords
-Total Records: 100,000
-Test CustomerId: 424
-Rows Returned: 100
+## OBJECTIVE
 
-OBJECTIVE
----------
-The objective was to identify a Key Lookup in a query execution plan,
-create a covering nonclustered index using INCLUDE columns, and verify
-the execution plan and performance.
+The objective was to identify a Key Lookup in a query execution plan, create a covering nonclustered index using INCLUDE columns, and compare the execution plan and performance.
 
 The review also evaluates:
-1. Whether SELECT * should be used.
+
+1. Why `SELECT *` should be avoided in production queries.
 2. Whether the original CustomerId index is redundant.
-3. Additional index storage.
+3. Additional index storage requirements.
 4. Write-side index maintenance overhead.
 
+---
 
-1. BEFORE CREATING THE COVERING INDEX
---------------------------------------
+## 1. BEFORE CREATING THE COVERING INDEX
 
-Query:
+### 1.1 Remove the existing covering index
+
+**Query executed:**
+
+```sql
+DROP INDEX IF EXISTS
+    IX_SalesRecords_CustomerId_Covering
+ON dbo.SalesRecords;
+```
+
+**Purpose:**
+
+This ensures that the baseline query runs without the covering index.
+
+**Output:**
+
+PENDING: the Messages output for this statement was not saved as evidence.
+
+### 1.2 Execute the baseline SELECT query
+
+**Query executed:**
+
+```sql
 SELECT
     CustomerId,
     OrderDate,
@@ -34,293 +53,539 @@ SELECT
     Status
 FROM dbo.SalesRecords
 WHERE CustomerId = 424;
+```
 
+**Purpose:**
+
+Retrieve the required columns for CustomerId 424 using the original index configuration.
+
+Explicitly selecting the required columns avoids retrieving unnecessary data through `SELECT *`.
+
+**Output:**
+
+```text
+Rows returned:       100
+Scan count:          1
+Logical reads:       579
+Physical reads:      3
+Read-ahead reads:    104
+CPU time:            0 ms
+Elapsed time:        307 ms
+```
+
+**Execution plan analysis:**
+
+The original CustomerId index does not contain all six selected columns.
+
+The actual execution plan contains a Key Lookup:
+
+- Index Seek (NonClustered) on the original CustomerId index: 1% of the estimated cost.
+- Key Lookup (Clustered) on the clustered index: 99% of the estimated cost.
+- Nested Loops (Inner Join) combining the two.
+
+SQL Server finds the 100 matching rows in the nonclustered index, then looks up the missing columns in the clustered index for each row.
+
+**Evidence:**
+
+- `Evidence/Before_CoveringIndex_Plan.png`
+- `Evidence/Before_LogicalReads.png`
+
+---
+
+## 2. CREATE THE COVERING INDEX
+
+### 2.1 Create a nonclustered covering index
+
+**Query executed:**
+
+```sql
+CREATE NONCLUSTERED INDEX
+    IX_SalesRecords_CustomerId_Covering
+ON dbo.SalesRecords (CustomerId)
+INCLUDE
+(
+    OrderDate,
+    ProductName,
+    Amount,
+    City,
+    Status
+);
+```
+
+**Purpose:**
+
+Create an index that contains the search column and all the additional columns required by the SELECT query.
+
+**Output:**
+
+PENDING: the Messages output for this statement was not saved as evidence.
+
+**Index design:**
+
+- `CustomerId` is the index key.
+- `OrderDate`, `ProductName`, `Amount`, `City`, and `Status` are included columns.
+- `RecordId`, the clustered index key, is automatically carried in the nonclustered index row.
+
+**Explanation:**
+
+The included columns allow SQL Server to retrieve the selected columns directly from the covering index.
+
+The after execution plan in section 4 confirms that this eliminated the Key Lookup.
+
+---
+
+## 3. VERIFY THE COVERING INDEX
+
+### 3.1 Inspect index key and included columns
+
+**Query executed:**
+
+```sql
+SELECT
+    i.name AS IndexName,
+    c.name AS ColumnName,
+    ic.key_ordinal AS KeyOrdinal,
+    ic.is_included_column AS IsIncludedColumn
+FROM sys.indexes AS i
+INNER JOIN sys.index_columns AS ic
+    ON i.object_id = ic.object_id
+    AND i.index_id = ic.index_id
+INNER JOIN sys.columns AS c
+    ON ic.object_id = c.object_id
+    AND ic.column_id = c.column_id
+WHERE i.object_id = OBJECT_ID('dbo.SalesRecords')
+  AND i.name = 'IX_SalesRecords_CustomerId_Covering'
+ORDER BY
+    ic.key_ordinal,
+    ic.index_column_id;
+```
+
+**Purpose:**
+
+Verify that CustomerId is the index key and the remaining required columns are included columns.
+
+**Recorded output:**
+
+Result-grid evidence: PENDING. Source output not saved; values were recorded during execution.
+
+| IndexName | ColumnName | KeyOrdinal | IsIncludedColumn |
+|---|---|---:|---:|
+| IX_SalesRecords_CustomerId_Covering | CustomerId | 1 | 0 |
+| IX_SalesRecords_CustomerId_Covering | OrderDate | 0 | 1 |
+| IX_SalesRecords_CustomerId_Covering | ProductName | 0 | 1 |
+| IX_SalesRecords_CustomerId_Covering | Amount | 0 | 1 |
+| IX_SalesRecords_CustomerId_Covering | City | 0 | 1 |
+| IX_SalesRecords_CustomerId_Covering | Status | 0 | 1 |
+
+**Analysis:**
+
+- `KeyOrdinal = 1` identifies CustomerId as the first index key.
+- `IsIncludedColumn = 1` identifies the included columns.
+- The index contains all the columns required by the SELECT query.
+
+---
+
+## 4. AFTER CREATING THE COVERING INDEX
+
+### 4.1 Execute the same SELECT query
+
+**Query executed:**
+
+```sql
+SELECT
+    CustomerId,
+    OrderDate,
+    ProductName,
+    Amount,
+    City,
+    Status
+FROM dbo.SalesRecords
+WHERE CustomerId = 424;
+```
+
+**Purpose:**
+
+Execute the same query again after creating the covering index to compare the observed results.
+
+**Output:**
+
+```text
 Rows returned:       100
 Scan count:          1
 Logical reads:       4
 Physical reads:      2
 Read-ahead reads:    1
 CPU time:            0 ms
-Elapsed time:        73 ms
+Elapsed time:        64 ms
+```
 
-Execution plan:
-The original CustomerId index does not contain all the selected
-columns. The execution plan should therefore be checked for a
-Key Lookup to retrieve the remaining columns from the clustered
-index.
+**Execution plan analysis:**
 
-Evidence:
-- Before_CoveringIndex_Plan.png
-- Before_LogicalReads.png
+The actual execution plan uses the covering index and eliminates the Key Lookup:
 
+- The only data-access operator is an Index Seek (NonClustered) on `IX_SalesRecords_CustomerId_Covering`.
+- The seek returns all six selected columns.
+- There is no Key Lookup and no Nested Loops join.
 
-2. COVERING INDEX IMPLEMENTATION
----------------------------------
+**Evidence:**
 
-Index created:
+- `Evidence/After_CoveringIndex_Plan.png`
+- `Evidence/After_LogicalReads.png`
 
-CREATE NONCLUSTERED INDEX
-    IX_SalesRecords_CustomerId_Covering
-ON dbo.SalesRecords (CustomerId)
-INCLUDE (OrderDate, ProductName, Amount, City, Status);
+---
 
-Index design:
-- CustomerId is the index key.
-- OrderDate, ProductName, Amount, City, and Status are included
-  columns.
-- RecordId is the clustered key and is automatically carried in
-  the nonclustered index row.
+## 5. BEFORE AND AFTER PERFORMANCE COMPARISON
 
-The included columns allow the index to provide the selected
-query columns without needing to retrieve those columns through
-an additional Key Lookup.
+| Metric | Before | After |
+|---|---:|---:|
+| Rows returned | 100 | 100 |
+| Scan count | 1 | 1 |
+| Logical reads | 579 | 4 |
+| Physical reads | 3 | 2 |
+| Read-ahead reads | 104 | 1 |
+| CPU time | 0 ms | 0 ms |
+| Elapsed time | 307 ms | 64 ms |
+| Key Lookup in plan | Present | Eliminated |
 
-
-3. AFTER CREATING THE COVERING INDEX
--------------------------------------
-
-The same query was executed again:
-
-SELECT
-    CustomerId,
-    OrderDate,
-    ProductName,
-    Amount,
-    City,
-    Status
-FROM dbo.SalesRecords
-WHERE CustomerId = 424;
-
-Rows returned:       100
-Scan count:          1
-Logical reads:       4
-Physical reads:      0
-Read-ahead reads:    0
-CPU time:            0 ms
-Elapsed time:        56 ms
-
-Execution plan:
-Check the actual execution plan screenshot to confirm that the
-covering index is used and the Key Lookup is eliminated.
-
-Evidence:
-- After_CoveringIndex_Plan.png
-- After_LogicalReads.png
-
-
-4. BEFORE AND AFTER PERFORMANCE COMPARISON
---------------------------------------------
-
-Metric                 Before       After
---------------------------------------------
-Rows returned          100          100
-Scan count             1            1
-Logical reads          4            4
-Physical reads         2            0
-Read-ahead reads       1            0
-CPU time               0 ms         0 ms
-Elapsed time           73 ms        56 ms
-
-Analysis:
+**Analysis:**
 
 - Both executions returned the same 100 rows.
-- Logical reads remained unchanged at 4.
-- Physical reads decreased from 2 to 0 in the observed executions.
-- Read-ahead reads decreased from 1 to 0.
-- Elapsed time decreased from 73 ms to 56 ms.
+- Logical reads decreased from 579 to 4, a reduction of 575 (approximately 99.3%).
+- Physical reads decreased from 3 to 2, and read-ahead reads from 104 to 1.
+- Elapsed time decreased from 307 ms to 64 ms.
 - CPU time was 0 ms in both executions.
 
-The results do not demonstrate a reduction in logical reads.
-The difference in physical reads and elapsed time is an observation
-from these individual executions and may be affected by SQL Server
-buffer-cache state and other runtime conditions.
+The logical-read reduction matches the plan change: the query no longer performs a lookup into the clustered index for each of the 100 rows.
 
-The main benefit to verify is the execution-plan improvement:
-the covering index should allow the query to retrieve its required
-columns without a Key Lookup.
+Each figure comes from a single execution. Physical reads, read-ahead reads, and elapsed time depend on buffer-cache state and other runtime conditions, so they are not treated as proof of improvement on their own.
 
+---
 
-5. INDEX STORAGE ANALYSIS
---------------------------
+## 6. INDEX STORAGE ANALYSIS
 
-Index storage was measured using SQL Server index partition
-statistics.
+### 6.1 Query to measure index storage
 
-Index Name:
-IX_SalesRecords_CustomerId
+**Query executed:**
 
-Total rows:             100,000
-Reserved pages:         273
-Reserved size:          2.13 MB
-Used pages:             189
-Used size:              1.48 MB
+```sql
+SELECT
+    i.name AS IndexName,
+    SUM(ps.row_count) AS TotalRows,
+    SUM(ps.reserved_page_count) AS ReservedPages,
+    CAST(
+        SUM(ps.reserved_page_count) * 8.0 / 1024
+        AS DECIMAL(10, 2)
+    ) AS ReservedSizeMB,
+    SUM(ps.used_page_count) AS UsedPages,
+    CAST(
+        SUM(ps.used_page_count) * 8.0 / 1024
+        AS DECIMAL(10, 2)
+    ) AS UsedSizeMB
+FROM sys.dm_db_partition_stats AS ps
+INNER JOIN sys.indexes AS i
+    ON ps.object_id = i.object_id
+    AND ps.index_id = i.index_id
+WHERE ps.object_id = OBJECT_ID('dbo.SalesRecords')
+  AND i.name IN
+  (
+      'IX_SalesRecords_CustomerId',
+      'IX_SalesRecords_CustomerId_Covering'
+  )
+GROUP BY i.name
+ORDER BY i.name;
+```
 
+**Purpose:**
 
-Index Name:
-IX_SalesRecords_CustomerId_Covering
+Compare the storage occupied by the original CustomerId index and the covering index.
 
-Total rows:             100,000
-Reserved pages:         969
-Reserved size:          7.57 MB
-Used pages:             891
-Used size:              6.96 MB
+**Recorded output:**
 
+Result-grid evidence: PENDING. Source output not saved; values were recorded during execution.
 
-Additional storage:
+| Index Name | Total Rows | Reserved Pages | Reserved Size | Used Pages | Used Size |
+|---|---:|---:|---:|---:|---:|
+| IX_SalesRecords_CustomerId | 100,000 | 273 | 2.13 MB | 189 | 1.48 MB |
+| IX_SalesRecords_CustomerId_Covering | 100,000 | 969 | 7.57 MB | 891 | 6.96 MB |
+
+### 6.2 Calculate additional storage
 
 Additional reserved storage:
+
+```text
 7.57 MB - 2.13 MB = 5.44 MB
+```
 
 Additional used storage:
+
+```text
 6.96 MB - 1.48 MB = 5.48 MB
+```
 
-Analysis:
+**Analysis:**
 
-The covering index uses more storage because it stores the
-additional included columns.
+The covering index requires more storage because it stores the additional included columns.
 
-In this measurement, the covering index occupies approximately
-3.56 times the reserved storage of the original index.
+In this measurement, the covering index occupies approximately 3.55 times (969 / 273 pages) the reserved storage of the original index.
 
-This is the storage trade-off for reducing the need to retrieve
-additional columns through a Key Lookup.
+This is the storage trade-off for eliminating the Key Lookup.
 
-Storage values are observed DMV measurements and can vary with
-allocation and index maintenance.
+---
 
+## 7. INDEX USAGE AND REDUNDANCY ANALYSIS
 
-6. INDEX USAGE AND REDUNDANCY ANALYSIS
----------------------------------------
+### 7.1 Query to inspect index usage
 
-Index usage statistics at the time of measurement:
+**Query executed:**
 
-Index Name                              Seeks   Scans   Lookups   Updates
----------------------------------------------------------------------------
-IX_SalesRecords_CustomerId              4       0       0         0
-IX_SalesRecords_CustomerId_Covering      1       0       0         0
+```sql
+SELECT
+    i.name AS IndexName,
+    COALESCE(us.user_seeks, 0) AS UserSeeks,
+    COALESCE(us.user_scans, 0) AS UserScans,
+    COALESCE(us.user_lookups, 0) AS UserLookups,
+    COALESCE(us.user_updates, 0) AS UserUpdates
+FROM sys.indexes AS i
+LEFT JOIN sys.dm_db_index_usage_stats AS us
+    ON i.object_id = us.object_id
+    AND i.index_id = us.index_id
+    AND us.database_id = DB_ID()
+WHERE i.object_id = OBJECT_ID('dbo.SalesRecords')
+  AND i.name IN
+  (
+      'IX_SalesRecords_CustomerId',
+      'IX_SalesRecords_CustomerId_Covering'
+  )
+ORDER BY i.name;
+```
 
-Analysis:
+**Purpose:**
+
+Inspect whether both indexes have recorded usage and evaluate whether the original index may be redundant.
+
+**Recorded output:**
+
+Result-grid evidence: PENDING. Source output not saved; values were recorded during execution. The capture time and SQL Server start time were also not saved.
+
+| Index Name | User Seeks | User Scans | User Lookups | User Updates |
+|---|---:|---:|---:|---:|
+| IX_SalesRecords_CustomerId | 4 | 0 | 0 | 0 |
+| IX_SalesRecords_CustomerId_Covering | 1 | 0 | 0 | 0 |
+
+**Analysis:**
 
 - The original CustomerId index recorded 4 user seeks.
 - The covering index recorded 1 user seek.
-- Both indexes have recorded usage.
-- The original index is narrower and may be useful for queries
-  that need only CustomerId or a smaller set of columns.
+- Both indexes have CustomerId as their only key column, so they overlap: the covering index can also serve queries that the original index serves.
 
-Decision:
+**Potential advantages of the narrower original index:**
 
-The original index is retained.
+- It is smaller: 189 used pages compared with 891, so scans and range reads that need only CustomerId (and RecordId) read fewer pages and use less buffer cache.
+- It needs no maintenance when only Amount or another non-key column changes. The write test recorded 0 leaf updates for it.
 
-The current usage statistics are not enough to conclude that the
-original index is redundant. Index usage counters are cumulative
-since the last SQL Server service restart or statistics reset and
-do not represent every possible production workload.
+**What the usage statistics do not prove:**
 
-A longer workload observation is needed before considering
-dropping the original index.
+- The 4 seeks do not prove that the original index is necessary. The counters do not identify which queries caused them, and they may include baseline runs of the test query made before the covering index existed.
+- The single seek on the covering index does not prove that the original index is redundant.
+- The counters are cleared when SQL Server restarts, and an index's counters are lost when it is dropped. They represent only this limited test workload.
 
+**Decision:**
 
-7. WRITE-SIDE INDEX MAINTENANCE TEST
--------------------------------------
+The original CustomerId index is retained. The available evidence proves neither that it is necessary nor that it is redundant. Observation over a longer, representative workload is needed to settle this.
 
-To evaluate the write overhead, an UPDATE affecting the 100 rows
-for CustomerId = 424 was tested with and without the covering
-index.
+---
 
-UPDATE query:
+## 8. WRITE-SIDE INDEX MAINTENANCE TEST
 
+The write-side impact was evaluated using two separate scripts:
+
+- `WriteMaintenance_WithCoveringIndex.sql`
+- `WriteMaintenance_WithoutCoveringIndex.sql`
+
+Each script executed the same UPDATE statement five times.
+
+### 8.1 UPDATE query
+
+**Query executed in each test:**
+
+```sql
 UPDATE dbo.SalesRecords
 SET Amount = Amount + 0.01
 WHERE CustomerId = 424;
+```
 
-Both tests were performed inside a transaction and rolled back
-after execution to preserve the original data.
+**Purpose:**
 
+Measure index operational activity when updating the Amount column with and without the covering index.
 
-A. WITH COVERING INDEX
-----------------------
+Each execution affected 100 rows and was rolled back to preserve the original data.
 
-Logical reads:       1,148
-Physical reads:      103
-Read-ahead reads:    53
-CPU time:            125 ms
-Elapsed time:        18,663 ms
-Rows affected:       100
+**Counter comparison query:**
 
-Transaction: Rolled back
+Each script saves the `sys.dm_db_index_operational_stats` counters before and after the five runs, then calculates the difference:
 
-Evidence:
-- WriteMaintenance_WithCoveringIndex.txt
+```sql
+SELECT
+    b.IndexName,
+    a.LeafInsertCount - b.LeafInsertCount
+        AS LeafInsertDelta,
+    a.LeafUpdateCount - b.LeafUpdateCount
+        AS LeafUpdateDelta,
+    a.LeafDeleteCount - b.LeafDeleteCount
+        AS LeafDeleteDelta,
+    a.LeafAllocationCount - b.LeafAllocationCount
+        AS LeafAllocationDelta
+FROM #BeforeStats AS b
+INNER JOIN #AfterStats AS a
+    ON b.IndexId = a.IndexId
+ORDER BY b.IndexName;
+```
 
+**Data verification query:**
 
-B. WITHOUT COVERING INDEX
---------------------------
+```sql
+SELECT
+    COUNT(*) AS MatchingRows,
+    MIN(Amount) AS MinimumAmount,
+    MAX(Amount) AS MaximumAmount
+FROM dbo.SalesRecords
+WHERE CustomerId = 424;
+```
 
-Logical reads:       917
-Physical reads:      0
-Read-ahead reads:    0
-CPU time:            0 ms
-Elapsed time:        17 ms
-Rows affected:       100
+**Evidence status:**
 
-Transaction: Rolled back
+- Run messages and logical reads: captured in the two evidence text files.
+- Counter-delta and data-verification result grids: PENDING. The evidence files contain only the Messages output. For the grid values in sections 8.2 and 8.3: Source output not saved; values were recorded during execution.
 
-Evidence:
-- WriteMaintenance_WithoutCoveringIndex.txt
+### 8.2 With covering index
 
+**Test execution output:**
 
-Write-side analysis:
+```text
+Run 1: 100 rows updated and rolled back.
+Run 2: 100 rows updated and rolled back.
+Run 3: 100 rows updated and rolled back.
+Run 4: 100 rows updated and rolled back.
+Run 5: 100 rows updated and rolled back.
+```
 
-- The UPDATE modified the Amount column.
-- Amount is an included column in the covering index.
-- SQL Server must maintain the covering index when an included
-  column value changes.
-- The test with the covering index recorded 231 more logical
-  reads than the test without it (1,148 - 917).
+**Recorded index maintenance counter deltas (result-grid evidence: PENDING):**
 
-The elapsed-time comparison is not a controlled benchmark.
-The test with the index also recorded 103 physical reads,
-whereas the test without it recorded none. Cache state and
-other execution conditions may have affected the timings.
+| Index Name | Leaf Insert Delta | Leaf Update Delta | Leaf Delete Delta | Leaf Allocation Delta |
+|---|---:|---:|---:|---:|
+| CX_SalesRecords_RecordId | 0 | 500 | 0 | 0 |
+| IX_SalesRecords_CustomerId | 0 | 0 | 0 | 0 |
+| IX_SalesRecords_CustomerId_Covering | 0 | 500 | 0 | 0 |
+| IX_SalesRecords_OrderDate | 0 | 500 | 0 | 0 |
 
-The test demonstrates the additional maintenance work that
-can be associated with the covering index, but repeated
-controlled tests would be needed to quantify its write overhead
-reliably.
+**Recorded data verification values (result-grid evidence: PENDING):**
 
-Both transactions were rolled back, so the test changes were
-not committed to the table.
+- MatchingRows: 100
+- MinimumAmount: 12.08
+- MaximumAmount: 992.08
 
+**Evidence (Messages output):**
 
-8. FINAL CONCLUSION
---------------------
+`Evidence/WriteMaintenance_WithCoveringIndex.txt`
 
-The covering index was created using CustomerId as the key
-column and the required query columns as included columns.
+### 8.3 Without covering index
 
-The same six-column SELECT query was used before and after
-creating the index, making the read comparison consistent.
+**Test execution output:**
 
-Observed findings:
+```text
+Run 1: 100 rows updated and rolled back.
+Run 2: 100 rows updated and rolled back.
+Run 3: 100 rows updated and rolled back.
+Run 4: 100 rows updated and rolled back.
+Run 5: 100 rows updated and rolled back.
+```
 
-1. Both queries returned 100 rows.
-2. Logical reads remained at 4 in both executions.
-3. Physical reads decreased from 2 to 0 in the observed runs.
-4. Elapsed time decreased from 73 ms to 56 ms in the observed runs.
-5. The actual execution plans should demonstrate whether the
-   Key Lookup was eliminated.
-6. The covering index requires approximately 5.48 MB more
-   used storage than the original index in the measured results.
-7. The original CustomerId index is retained because it has
-   recorded usage and may serve narrower queries.
-8. Updating an included column requires additional index
-   maintenance.
+**Recorded index maintenance counter deltas (result-grid evidence: PENDING):**
 
-Overall, a covering index can improve read efficiency by
-allowing SQL Server to retrieve all required query columns
-from the nonclustered index. However, this benefit must be
-balanced against additional storage and write-maintenance costs.
+| Index Name | Leaf Insert Delta | Leaf Update Delta | Leaf Delete Delta | Leaf Allocation Delta |
+|---|---:|---:|---:|---:|
+| CX_SalesRecords_RecordId | 0 | 500 | 0 | 0 |
+| IX_SalesRecords_CustomerId | 0 | 0 | 0 | 0 |
+| IX_SalesRecords_OrderDate | 0 | 500 | 0 | 0 |
 
-The decision to retain both indexes is based on the observed
-usage and the limited workload tested. Further workload
-monitoring is recommended before removing the original index.
+**Recorded data verification values (result-grid evidence: PENDING):**
+
+- MatchingRows: 100
+- MinimumAmount: 12.08
+- MaximumAmount: 992.08
+
+**Evidence (Messages output):**
+
+`Evidence/WriteMaintenance_WithoutCoveringIndex.txt`
+
+### 8.4 Logical reads per UPDATE run
+
+These values come from the captured Messages output:
+
+| Run | With covering index | Without covering index |
+|---:|---:|---:|
+| 1 | 1,180 | 1,202 |
+| 2 | 1,240 | 917 |
+| 3 | 1,210 | 917 |
+| 4 | 1,210 | 917 |
+| 5 | 1,211 | 917 |
+
+Run 1 was affected by a cold cache in both tests (109 physical reads each). In runs 2 to 5, the UPDATE averaged about 1,218 logical reads with the covering index and 917 without it: about 301 more per UPDATE (approximately 33%).
+
+### 8.5 Write-side analysis
+
+- Both tests executed five UPDATE statements affecting 100 rows each.
+- The clustered index recorded 500 leaf updates in both tests.
+- The original CustomerId index recorded 0 leaf updates in both tests.
+- The OrderDate index recorded 500 leaf updates in both tests.
+- The covering index recorded 500 leaf updates when it was present.
+- The covering index was absent during the without-index test.
+
+The covering index includes Amount as an included column. Therefore, updating Amount requires SQL Server to change the matching covering-index row as well as the clustered-index row. The original CustomerId index does not contain Amount, so it needs no change.
+
+The additional 500 leaf updates represent the observed counter delta across the five test executions. They are not 500 additional transactions or a direct measurement of physical disk writes.
+
+These DMV counters measure observed index operational activity. They do not independently quantify total write cost or permanent disk I/O.
+
+Both tests were rolled back. The recorded verification values show the same 100 matching rows and the same minimum and maximum Amount values.
+
+### 8.6 OrderDate index definition discrepancy
+
+The repository and the live database define `IX_SalesRecords_OrderDate` differently:
+
+| Source | Key column | Included columns |
+|---|---|---|
+| `Day8/ClusteredVsNonClusteredIndexes/Indexes.sql` | OrderDate | None |
+| Live `ThinkSchoolDay8` database (catalog views, checked 2026-12-16) | OrderDate | CustomerId, ProductName, Amount, City, Status |
+
+The live index includes Amount, which is consistent with its recorded 500 leaf updates. With the repository definition, updating Amount would not be expected to change this index.
+
+**Status: UNRESOLVED.** `Indexes.sql` has not been changed. A database rebuilt from the repository scripts is therefore expected to show a different OrderDate result.
+
+---
+
+## 9. FINAL CONCLUSION
+
+The covering index was created using CustomerId as the key column and the required query columns as included columns.
+
+The same six-column SELECT query was executed before and after creating the index.
+
+**Key findings:**
+
+1. Both SELECT executions returned 100 rows.
+2. The before plan contains a Key Lookup. The after plan eliminates it by using the covering index.
+3. Logical reads decreased from 579 to 4 (approximately 99.3%).
+4. Elapsed time decreased from 307 ms to 64 ms in the observed runs, but single timings are not proof on their own.
+5. The covering index reserves approximately 3.55 times the storage of the original index.
+6. The covering index required approximately 5.48 MB more used storage than the original index.
+7. The original CustomerId index was retained. It is narrower and avoids Amount maintenance, but its usage statistics alone do not prove that it is necessary.
+8. The five-run write-maintenance test recorded 500 leaf updates for the covering index when it was present.
+9. Updating an included column such as Amount requires additional maintenance of the covering index: about 301 more logical reads per UPDATE in runs 2 to 5.
+10. The live OrderDate index definition differs from the repository script. This is unresolved.
+11. Result-grid evidence for index columns, storage, usage, counter deltas, and data verification is PENDING. The live `IX_SalesRecords_OrderDate` definition is also PENDING: it was observed through a read-only catalog query, but the query output was not saved.
+
+Overall, the covering index allowed SQL Server to retrieve all required query columns directly from a nonclustered index, without a Key Lookup.
+
+However, this read benefit must be balanced against additional storage and write-maintenance costs.
+
+Both indexes are retained because the limited workload tested is not enough to decide whether the original CustomerId index is redundant. Further workload monitoring is recommended.

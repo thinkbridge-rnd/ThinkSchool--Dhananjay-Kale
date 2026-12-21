@@ -170,14 +170,21 @@ GO
 -- 7. WRITE-SIDE MAINTENANCE TEST
 ------------------------------------------------------------
 
--- The controlled write tests were executed separately.
+-- The controlled write tests are in two separate scripts:
+--
+-- WriteMaintenance_WithCoveringIndex.sql
+--     Creates the covering index if it does not exist.
+-- WriteMaintenance_WithoutCoveringIndex.sql
+--     Drops the covering index and leaves it dropped.
+--
+-- Each script runs the same UPDATE of Amount five times for
+-- CustomerId 424. Each run updates 100 rows inside a
+-- transaction and rolls it back to preserve the original data.
+--
+-- Each script compares sys.dm_db_index_operational_stats
+-- counters from before and after the five runs.
+--
 -- Their Messages outputs are preserved in:
 --
 -- Evidence/WriteMaintenance_WithCoveringIndex.txt
 -- Evidence/WriteMaintenance_WithoutCoveringIndex.txt
---
--- Each test updated 100 rows inside a transaction and
--- rolled back the transaction to preserve the original data.
---
--- The write tests are not repeated here because the
--- covering index is currently required for the read test.
