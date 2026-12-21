@@ -1,8 +1,8 @@
-
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using QuotesApi.Data;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Quotes.Tests.Integration.Support;
 using Xunit;
 
 namespace Quotes.Tests.Integration;
@@ -10,6 +10,14 @@ namespace Quotes.Tests.Integration;
 [Collection("SQL Server collection")]
 public sealed class SqlServerIntegrationTests
 {
+    // The SQL Server migration set (QuotesApi.SqlServerMigrations) is separate
+    // from the SQLite one, so it is pinned separately. A deleted or renamed
+    // migration fails this test.
+    private static readonly string[] ExpectedSqlServerMigrations =
+    [
+        "20261209184550_InitialSqlServer"
+    ];
+
     private readonly MsSqlContainerFixture _fixture;
 
     public SqlServerIntegrationTests(MsSqlContainerFixture fixture)
@@ -18,62 +26,54 @@ public sealed class SqlServerIntegrationTests
     }
 
     [Fact]
-    public async Task SqlServerStartup_AppliesMigrations()
+    public async Task SqlServerStartup_AppliesSqlServerMigrationSet_WithNoPendingModelChanges()
     {
-        var databaseName = $"QuotesTest_{Guid.NewGuid():N}";
+        await using var database = await SqlServerTestDatabase.CreateAsync(_fixture);
+        using var factory = new IntegrationWebApplicationFactory(database.ConnectionString);
+        using var client = factory.CreateClient(); // starts Program, which runs MigrateAsync
 
-        var adminBuilder =
-            new SqlConnectionStringBuilder(_fixture.Container.GetConnectionString())
-            {
-                InitialCatalog = "master"
-            };
-
-        await using var adminConnection =
-            new SqlConnection(adminBuilder.ConnectionString);
-
-        await adminConnection.OpenAsync();
-
-        await using (var createCommand = adminConnection.CreateCommand())
+        await factory.WithDbContextAsync(async db =>
         {
-            createCommand.CommandText = $"CREATE DATABASE [{databaseName}]";
-            await createCommand.ExecuteNonQueryAsync();
-        }
+            // The app really runs on SQL Server, on this test's own database in the
+            // container. It has not fallen back to SQLite or quotes.db.
+            Assert.Equal("Microsoft.EntityFrameworkCore.SqlServer", db.Database.ProviderName);
+            var connection = Assert.IsType<SqlConnection>(db.Database.GetDbConnection());
+            Assert.Equal(database.Name, connection.Database);
+            Assert.Equal(
+                new SqlConnectionStringBuilder(_fixture.ConnectionString).DataSource,
+                connection.DataSource);
 
-        try
-        {
-            var databaseBuilder =
-                new SqlConnectionStringBuilder(_fixture.Container.GetConnectionString())
-                {
-                    InitialCatalog = databaseName
-                };
+            // SQL Server 2022 is major version 16.
+            Assert.Equal("16", await db.Database.SqlQuery<string>(
+                $"SELECT CAST(SERVERPROPERTY('ProductMajorVersion') AS nvarchar(16)) AS Value").SingleAsync());
 
-            using var factory =
-                new IntegrationWebApplicationFactory(databaseBuilder.ConnectionString);
+            // Migrations come from the SQL Server set configured by AddInfrastructure,
+            // not from the SQLite migrations compiled into QuotesApi.
+            Assert.Equal(
+                "QuotesApi.SqlServerMigrations",
+                db.GetService<IMigrationsAssembly>().Assembly.GetName().Name);
 
-            using var client = factory.CreateClient();
+            var applied = (await db.Database.GetAppliedMigrationsAsync()).ToArray();
+            Assert.Equal(ExpectedSqlServerMigrations, applied);
+            Assert.Equal(db.Database.GetMigrations().ToArray(), applied);
+            Assert.Empty(await db.Database.GetPendingMigrationsAsync());
+            Assert.False(
+                db.Database.HasPendingModelChanges(),
+                "The EF model has changes that the SQL Server migration set does not capture.");
 
-            using var scope = factory.Services.CreateScope();
+            var tables = await db.Database
+                .SqlQueryRaw<string>(
+                    "SELECT TABLE_NAME AS Value FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE'")
+                .ToListAsync();
+            Assert.Equal(
+                new[] { "__EFMigrationsHistory", "CollectionItems", "Collections", "Quotes", "RefreshTokens", "Users" }
+                    .Order(StringComparer.Ordinal),
+                tables.Order(StringComparer.Ordinal));
 
-            var dbContext =
-                scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-
-            var migrations =
-                await dbContext.Database.GetAppliedMigrationsAsync();
-
-            Assert.NotEmpty(migrations);
-            Assert.True(await dbContext.Database.CanConnectAsync());
-        }
-        finally
-        {
-            await using var dropCommand = adminConnection.CreateCommand();
-
-            dropCommand.CommandText = $"""
-                ALTER DATABASE [{databaseName}]
-                SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-                DROP DATABASE [{databaseName}];
-                """;
-
-            await dropCommand.ExecuteNonQueryAsync();
-        }
+            // The development seeder ran against the migrated schema.
+            Assert.Equal(
+                [IntegrationWebApplicationFactory.TestEmail],
+                await db.Users.Select(user => user.Email).ToArrayAsync());
+        });
     }
 }

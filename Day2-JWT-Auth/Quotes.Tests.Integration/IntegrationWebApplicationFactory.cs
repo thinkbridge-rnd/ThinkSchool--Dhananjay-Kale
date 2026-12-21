@@ -1,12 +1,14 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
+using Microsoft.Data.SqlClient;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using QuotesApi.Abstractions;
 using QuotesApi.Auth;
@@ -28,7 +30,9 @@ namespace Quotes.Tests.Integration;
 ///
 /// SQL Server mode (connection-string constructor, Testcontainers tests):
 /// the production registration is kept and pointed at the container through
-/// configuration (DatabaseProvider=SqlServer), exactly as before.
+/// host settings (DatabaseProvider=SqlServer, ConnectionStrings:Quotes), so the
+/// production UseSqlServer branch and the SQL Server migration set are used.
+/// CreateHost verifies the provider and database before any test runs.
 ///
 /// In both modes only IClock is replaced (FakeClock). Authentication,
 /// authorization, middleware, endpoints and migrations are the real ones.
@@ -69,6 +73,18 @@ public sealed class IntegrationWebApplicationFactory
     {
         var useSqlServer = _sqlServerConnectionString is not null;
 
+        if (useSqlServer)
+        {
+            // AddInfrastructure reads the provider and connection string from
+            // builder.Configuration *before* Build(). ConfigureAppConfiguration
+            // callbacks are only applied at Build(), too late for that read, so
+            // the app silently fell back to "Data Source=quotes.db" (SQLite).
+            // UseSetting values are visible to Program from the start, so the
+            // production UseSqlServer branch (with its migrations assembly) runs.
+            builder.UseSetting("DatabaseProvider", "SqlServer");
+            builder.UseSetting("ConnectionStrings:Quotes", _sqlServerConnectionString);
+        }
+
         builder.ConfigureAppConfiguration((_, configuration) =>
         {
             configuration.AddInMemoryCollection(new Dictionary<string, string?>
@@ -108,6 +124,34 @@ public sealed class IntegrationWebApplicationFactory
                     options => options.UseSqlite(_connection!));
             }
         });
+    }
+
+    /// <summary>
+    /// In SQL Server mode, refuses to hand out a host that is not running on the
+    /// requested SQL Server database, so a configuration regression fails every
+    /// SQL Server test instead of letting them pass on another provider.
+    /// </summary>
+    protected override IHost CreateHost(IHostBuilder builder)
+    {
+        var host = base.CreateHost(builder);
+
+        if (_sqlServerConnectionString is not null)
+        {
+            using var scope = host.Services.CreateScope();
+            var database = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Database;
+            var expected = new SqlConnectionStringBuilder(_sqlServerConnectionString).InitialCatalog;
+
+            if (database.ProviderName != "Microsoft.EntityFrameworkCore.SqlServer" ||
+                database.GetDbConnection().Database != expected)
+            {
+                host.Dispose();
+                throw new InvalidOperationException(
+                    $"Expected SQL Server database '{expected}', but the app uses " +
+                    $"{database.ProviderName} '{database.GetDbConnection().Database}'.");
+            }
+        }
+
+        return host;
     }
 
     /// <summary>Runs <paramref name="action"/> with a fresh DbContext from the app's container.</summary>
