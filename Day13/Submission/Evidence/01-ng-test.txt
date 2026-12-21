@@ -1,0 +1,13 @@
+Command:
+npx ng test --watch=false
+
+Result:
+Test Files: 4 passed (4)
+Tests: 23 passed (23)
+Status: SUCCESS
+
+Test files:
+- quote.model.spec.ts (7 tests)
+- quotes-api.service.spec.ts (3 tests)
+- app.spec.ts (2 tests)
+- quotes-dashboard.spec.ts (11 tests)

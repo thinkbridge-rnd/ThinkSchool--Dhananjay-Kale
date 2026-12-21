@@ -1,0 +1,99 @@
+<main class="dashboard">
+  <header class="header">
+    <div>
+      <h1>Quotes Dashboard</h1>
+      <p class="subtitle">Read-only view of the Quotes API</p>
+    </div>
+    <dl class="stats">
+      <div class="stat">
+        <dt>Total quotes</dt>
+        <dd data-testid="total-count">
+          @if (status() === 'loaded') {
+            {{ totalCount() }}
+          } @else {
+            –
+          }
+        </dd>
+      </div>
+      <div class="stat">
+        <dt>Shown</dt>
+        <dd data-testid="shown-count">
+          @if (status() === 'loaded') {
+            {{ filteredQuotes().length }} / {{ quotes().length }}
+          } @else {
+            –
+          }
+        </dd>
+      </div>
+    </dl>
+  </header>
+
+  <section class="toolbar" aria-label="Search quotes">
+    <label class="search">
+      <span class="visually-hidden">Search by author or text</span>
+      <input
+        type="search"
+        placeholder="Search by author or text…"
+        autocomplete="off"
+        [value]="searchTerm()"
+        (input)="onSearch($event)"
+      />
+    </label>
+    @if (searchTerm()) {
+      <button type="button" class="secondary" (click)="clearSearch()">Clear</button>
+    }
+    <button type="button" class="secondary" (click)="load()" [disabled]="status() === 'loading'">
+      Refresh
+    </button>
+  </section>
+
+  <section class="content" aria-live="polite">
+    @switch (viewState()) {
+      @case ('loading') {
+        <div class="state" data-testid="state-loading">
+          <span class="spinner" aria-hidden="true"></span>
+          Loading quotes…
+        </div>
+      }
+      @case ('error') {
+        <div class="state state-error" role="alert" data-testid="state-error">
+          <p>{{ errorMessage() }}</p>
+          <button type="button" (click)="retry()">Retry</button>
+        </div>
+      }
+      @case ('empty') {
+        <div class="state" data-testid="state-empty">
+          <p>The API returned no quotes.</p>
+        </div>
+      }
+      @case ('no-results') {
+        <div class="state" data-testid="state-no-results">
+          <p>No quotes on this page match “{{ searchTerm() }}”.</p>
+          <button type="button" class="secondary" (click)="clearSearch()">Clear search</button>
+        </div>
+      }
+      @case ('results') {
+        <ul class="quote-grid" data-testid="quote-list">
+          @for (quote of filteredQuotes(); track quote.id) {
+            <li class="quote-card">
+              <blockquote>{{ quote.text }}</blockquote>
+              <p class="author">— {{ quote.author }}</p>
+            </li>
+          }
+        </ul>
+      }
+    }
+  </section>
+
+  @if (status() === 'loaded' && totalPages() > 1) {
+    <nav class="pager" aria-label="Pagination">
+      <button type="button" class="secondary" (click)="previousPage()" [disabled]="!hasPreviousPage()">
+        Previous
+      </button>
+      <span>Page {{ page() }} of {{ totalPages() }}</span>
+      <button type="button" class="secondary" (click)="nextPage()" [disabled]="!hasNextPage()">
+        Next
+      </button>
+    </nav>
+  }
+</main>

@@ -1,0 +1,15 @@
+Command:
+npx ng build
+
+Result:
+Application bundle generation complete.
+Status: SUCCESS
+
+Bundle details:
+- Main JavaScript: 230.64 kB
+- Stylesheet: 756 bytes
+- Initial total: 231.40 kB
+- Estimated transfer size: 63.50 kB
+
+Output location:
+dist/quotes-dashboard

@@ -1,0 +1,30 @@
+$ curl -s -i "http://localhost:4200/api/quotes?page=1&size=20"  (through Angular dev-server proxy)
+HTTP/1.1 200 OK
+Vary: Origin
+connection: close
+content-type: application/json; charset=utf-8
+date: Mon, 21 Dec 2026 08:14:13 GMT
+server: Kestrel
+Transfer-Encoding: chunked
+
+{"items":[{"id":1,"author":"Test Author","text":"Testing with valid JWT"},{"id":2,"author":"Test Author","text":"Testing with valid JWT"},{"id":3,"author":"Entra ID Test","text":"Testing Quotes API with Microsoft Entra authentication."},{"id":4,"author":"Entra ID Test","text":"Testing Quotes API with Microsoft Entra authentication."}],"page":1,"size":20,"totalCount":4}
+
+$ curl -s -o /dev/null -w "%{http_code}" "http://localhost:4200/api/quotes?page=1&size=500"  (backend validation passes through proxy)
+400
+
+$ curl -s http://localhost:4200/  (SPA shell)
+<!doctype html>
+<html lang="en">
+<head>
+  <script type="module" src="/@vite/client"></script>
+
+  <meta charset="utf-8">
+  <title>Quotes Dashboard</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+  <app-root></app-root>
+<script src="main.js" type="module"></script></body>
+</html>
