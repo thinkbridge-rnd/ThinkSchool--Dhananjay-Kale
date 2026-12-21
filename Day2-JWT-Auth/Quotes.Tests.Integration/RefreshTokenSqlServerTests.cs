@@ -1,9 +1,9 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Quotes.Tests.Integration.Support;
 using QuotesApi.Auth;
 using QuotesApi.Data;
 using Xunit;
@@ -26,7 +26,7 @@ public sealed class RefreshTokenSqlServerTests
     [Fact]
     public async Task RotationAndReuse_OnSqlServer_RevokesEveryTokenInFamily()
     {
-        await using var database = await TestDatabase.CreateAsync(_fixture);
+        await using var database = await SqlServerTestDatabase.CreateAsync(_fixture);
         using var factory = new IntegrationWebApplicationFactory(database.ConnectionString);
         using var client = factory.CreateClient();
 
@@ -76,7 +76,7 @@ public sealed class RefreshTokenSqlServerTests
     [Fact]
     public async Task ConcurrentRefreshWithSameToken_OnSqlServer_OnlyOneWinsAndFamilyIsRevoked()
     {
-        await using var database = await TestDatabase.CreateAsync(_fixture);
+        await using var database = await SqlServerTestDatabase.CreateAsync(_fixture);
         using var factory = new IntegrationWebApplicationFactory(database.ConnectionString);
         using var client = factory.CreateClient();
 
@@ -146,58 +146,4 @@ public sealed class RefreshTokenSqlServerTests
         DateTime ExpiresAt,
         DateTime? RevokedAt,
         string? ReplacedByToken);
-
-    // A throwaway database per test, created and dropped on the shared container.
-    private sealed class TestDatabase : IAsyncDisposable
-    {
-        private readonly SqlConnection _adminConnection;
-        private readonly string _name;
-
-        private TestDatabase(SqlConnection adminConnection, string name, string connectionString)
-        {
-            _adminConnection = adminConnection;
-            _name = name;
-            ConnectionString = connectionString;
-        }
-
-        public string ConnectionString { get; }
-
-        public static async Task<TestDatabase> CreateAsync(MsSqlContainerFixture fixture)
-        {
-            var name = $"QuotesRefresh_{Guid.NewGuid():N}";
-            var adminConnection = new SqlConnection(
-                new SqlConnectionStringBuilder(fixture.Container.GetConnectionString())
-                {
-                    InitialCatalog = "master"
-                }.ConnectionString);
-            await adminConnection.OpenAsync();
-
-            await using (var create = adminConnection.CreateCommand())
-            {
-                create.CommandText = $"CREATE DATABASE [{name}]";
-                await create.ExecuteNonQueryAsync();
-            }
-
-            var connectionString = new SqlConnectionStringBuilder(fixture.Container.GetConnectionString())
-            {
-                InitialCatalog = name
-            }.ConnectionString;
-
-            return new TestDatabase(adminConnection, name, connectionString);
-        }
-
-        public async ValueTask DisposeAsync()
-        {
-            await using (var drop = _adminConnection.CreateCommand())
-            {
-                drop.CommandText = $"""
-                    ALTER DATABASE [{_name}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-                    DROP DATABASE [{_name}];
-                    """;
-                await drop.ExecuteNonQueryAsync();
-            }
-
-            await _adminConnection.DisposeAsync();
-        }
-    }
 }

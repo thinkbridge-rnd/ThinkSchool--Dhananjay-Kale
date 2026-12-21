@@ -29,5 +29,11 @@ jobs:
       - name: Run Quotes unit tests
         run: dotnet test "Day2-JWT-Auth/Quotes.Tests.Unit/Quotes.Tests.Unit.csproj" --configuration Release
 
+      # The SQL Server tests start mcr.microsoft.com/mssql/server:2022-latest through
+      # Testcontainers; ubuntu-latest ships a running Docker engine. Fail fast with a
+      # clear message if it is ever missing instead of a Testcontainers stack trace.
+      - name: Verify Docker for SQL Server Testcontainers
+        run: docker version && docker info --format 'Docker {{.ServerVersion}} ({{.OSType}})'
+
       - name: Run Quotes integration tests (SQLite and SQL Server)
         run: dotnet test "Day2-JWT-Auth/Quotes.Tests.Integration/Quotes.Tests.Integration.csproj" --configuration Release

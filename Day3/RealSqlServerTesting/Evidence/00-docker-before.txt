@@ -1,0 +1,7 @@
+85bbe9f63004 jaegertracing/all-in-one:1.76.0 Up 2 hours
+5ab04aeb0712 jaegertracing/jaeger:latest Exited (255) 8 days ago
+3258026e183e thinkschool-day4-tests:latest Exited (1) 10 days ago
+a4756bc0fd41 hello-world Created
+b5b4a625a59e hello-world Created
+a81f32ff09ee hello-world Created
+408f2f507c6f hello-world Created
