@@ -5,7 +5,7 @@ namespace QuotesApi.Contracts;
 //     int OwnerId
 // );
 public sealed record CreateCollectionRequest(
-    string Name
+    [property: System.ComponentModel.DataAnnotations.Required] string Name
 );
 
 public sealed record AddCollectionItemRequest(
