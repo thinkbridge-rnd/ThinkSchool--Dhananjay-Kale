@@ -9,7 +9,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { EMPTY, Observable, Subject, Subscription, catchError, map, of, switchMap } from 'rxjs';
 
 import { Quote, filterQuotes } from '../quotes/quote.model';
 import { QuotesApiService } from '../quotes/quotes-api.service';
@@ -19,6 +20,11 @@ export const PAGE_SIZE = 20;
 
 type LoadStatus = 'loading' | 'loaded' | 'error';
 export type ViewState = 'loading' | 'error' | 'empty' | 'no-results' | 'results';
+
+/** Outcome of one `GET /api/quotes/{id}` call, so errors stay inside the selection stream. */
+type DetailResult =
+  | { readonly kind: 'loaded'; readonly quote: Quote }
+  | { readonly kind: 'failed'; readonly message: string };
 
 @Component({
   selector: 'app-quotes-dashboard',
@@ -41,6 +47,20 @@ export class QuotesDashboard implements OnInit {
   readonly totalCount = signal(0);
   readonly status = signal<LoadStatus>('loading');
   readonly errorMessage = signal('');
+
+  // --- Detail state ---------------------------------------------------------
+  /** The id the user picked most recently; the detail panel only ever shows this quote. */
+  readonly selectedQuoteId = signal<number | null>(null);
+  readonly selectedQuote = signal<Quote | null>(null);
+  readonly detailLoading = signal(false);
+  readonly detailError = signal('');
+
+  /**
+   * Every selection (or `null` to clear) goes through this stream. `switchMap` unsubscribes from
+   * the previous `getQuoteById` call when a new id arrives, which cancels that HTTP request, so a
+   * slower response for an earlier selection can never overwrite the current one.
+   */
+  private readonly selections = new Subject<number | null>();
 
   // --- Derived state --------------------------------------------------------
   /** Re-evaluates whenever either `quotes` or `searchTerm` changes. */
@@ -77,6 +97,20 @@ export class QuotesDashboard implements OnInit {
     });
 
     this.destroyRef.onDestroy(() => this.request?.unsubscribe());
+
+    this.selections
+      .pipe(
+        switchMap((id) => (id === null ? EMPTY : this.fetchDetail(id))),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((result) => {
+        this.detailLoading.set(false);
+        if (result.kind === 'loaded') {
+          this.selectedQuote.set(result.quote);
+        } else {
+          this.detailError.set(result.message);
+        }
+      });
   }
 
   ngOnInit(): void {
@@ -125,6 +159,40 @@ export class QuotesDashboard implements OnInit {
   clearSearch(): void {
     this.searchTerm.set('');
   }
+
+  /** Shows the detail panel for `id`, replacing (and cancelling) any earlier selection. */
+  selectQuote(id: number): void {
+    this.selectedQuoteId.set(id);
+    this.selectedQuote.set(null);
+    this.detailError.set('');
+    this.detailLoading.set(true);
+    this.selections.next(id);
+  }
+
+  retryDetail(): void {
+    const id = this.selectedQuoteId();
+    if (id !== null) {
+      this.selectQuote(id);
+    }
+  }
+
+  clearSelection(): void {
+    this.selectedQuoteId.set(null);
+    this.selectedQuote.set(null);
+    this.detailError.set('');
+    this.detailLoading.set(false);
+    this.selections.next(null); // switchMap to EMPTY cancels any in-flight detail request
+  }
+
+  private fetchDetail(id: number): Observable<DetailResult> {
+    return this.api.getQuoteById(id).pipe(
+      map((quote): DetailResult => ({ kind: 'loaded', quote })),
+      // Caught per request so one failure does not terminate the selection stream.
+      catchError((error: unknown) =>
+        of<DetailResult>({ kind: 'failed', message: describeDetailError(id, error) }),
+      ),
+    );
+  }
 }
 
 function readSavedSearchTerm(): string {
@@ -141,10 +209,19 @@ function describeError(error: unknown): string {
       return 'Could not reach the Quotes API. Make sure it is running on http://localhost:5029.';
     }
     const status = `${error.status}${error.statusText ? ` ${error.statusText}` : ''}`;
-    // The dev-server proxy answers 5xx when the backend is down.
-    return error.status >= 500
-      ? `The Quotes API returned ${status}. Check that the backend is running on http://localhost:5029.`
+    if (error.status === 500) {
+      return `The Quotes API returned ${status}. The server hit an internal error while handling the request.`;
+    }
+    return error.status > 500
+      ? `The Quotes API returned ${status}. The server is temporarily unable to handle the request.`
       : `The Quotes API returned ${status}.`;
   }
   return 'Something went wrong while loading quotes.';
+}
+
+function describeDetailError(id: number, error: unknown): string {
+  if (error instanceof HttpErrorResponse && error.status === 404) {
+    return `Quote #${id} was not found. It may have been deleted.`;
+  }
+  return `Could not load quote #${id}. ${describeError(error)}`;
 }

@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { QuotePage } from './quote.model';
+import { Quote, QuotePage } from './quote.model';
 
 /** The backend rejects sizes outside 1..100 with a 400 ValidationProblem. */
 export const MAX_PAGE_SIZE = 100;
@@ -21,5 +21,10 @@ export class QuotesApiService {
       .set('page', Math.max(1, page))
       .set('size', Math.min(Math.max(1, size), MAX_PAGE_SIZE));
     return this.http.get<QuotePage>(this.baseUrl, { params });
+  }
+
+  /** `GET /api/quotes/{id}`. Errors with an HttpErrorResponse (status 404) when the quote does not exist. */
+  getQuoteById(id: number): Observable<Quote> {
+    return this.http.get<Quote>(`${this.baseUrl}/${id}`);
   }
 }

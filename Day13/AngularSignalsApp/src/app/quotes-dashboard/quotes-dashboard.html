@@ -75,9 +75,18 @@
       @case ('results') {
         <ul class="quote-grid" data-testid="quote-list">
           @for (quote of filteredQuotes(); track quote.id) {
-            <li class="quote-card">
+            <li class="quote-card" [class.selected]="selectedQuoteId() === quote.id">
               <blockquote>{{ quote.text }}</blockquote>
               <p class="author">— {{ quote.author }}</p>
+              <button
+                type="button"
+                class="secondary view-detail"
+                [attr.aria-pressed]="selectedQuoteId() === quote.id"
+                [attr.data-testid]="'select-quote-' + quote.id"
+                (click)="selectQuote(quote.id)"
+              >
+                View details
+              </button>
             </li>
           }
         </ul>
@@ -96,4 +105,33 @@
       </button>
     </nav>
   }
+
+  <aside class="detail" aria-label="Quote details" aria-live="polite" data-testid="quote-detail">
+    <h2>Quote details</h2>
+    @if (detailLoading()) {
+      <div class="state" data-testid="detail-loading">
+        <span class="spinner" aria-hidden="true"></span>
+        Loading quote #{{ selectedQuoteId() }}…
+      </div>
+    } @else if (detailError()) {
+      <div class="state state-error" role="alert" data-testid="detail-error">
+        <p>{{ detailError() }}</p>
+        <div class="detail-actions">
+          <button type="button" (click)="retryDetail()">Retry</button>
+          <button type="button" class="secondary" (click)="clearSelection()">Close</button>
+        </div>
+      </div>
+    } @else if (selectedQuote(); as quote) {
+      <article class="detail-card" data-testid="detail-quote">
+        <p class="detail-id">Quote #{{ quote.id }}</p>
+        <blockquote>{{ quote.text }}</blockquote>
+        <p class="author">— {{ quote.author }}</p>
+        <button type="button" class="secondary" (click)="clearSelection()">Close</button>
+      </article>
+    } @else {
+      <div class="state" data-testid="detail-empty">
+        <p>Select a quote to see its details.</p>
+      </div>
+    }
+  </aside>
 </main>
