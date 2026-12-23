@@ -1,0 +1,91 @@
+<section class="create-quote" aria-labelledby="create-quote-title">
+  <h2 id="create-quote-title">Create a quote</h2>
+  <p class="form-note">All fields are required.</p>
+
+  <form
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+    (input)="fieldAnnouncement.set('')"
+    [attr.aria-busy]="submitting()"
+  >
+    <div class="field">
+      <label for="create-quote-author">Author</label>
+      <input
+        #authorInput
+        id="create-quote-author"
+        type="text"
+        formControlName="author"
+        autocomplete="off"
+        aria-required="true"
+        [readonly]="submitting()"
+        [attr.aria-invalid]="!!errorFor('author')"
+        [attr.aria-describedby]="
+          errorFor('author')
+            ? 'create-quote-author-hint create-quote-author-error'
+            : 'create-quote-author-hint'
+        "
+      />
+      <p class="hint" id="create-quote-author-hint">Up to {{ maxAuthorLength }} characters.</p>
+      @if (errorFor('author'); as message) {
+        <p class="field-error" id="create-quote-author-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="create-quote-text">Quote text</label>
+      <textarea
+        #textInput
+        id="create-quote-text"
+        rows="3"
+        formControlName="text"
+        aria-required="true"
+        [readonly]="submitting()"
+        [attr.aria-invalid]="!!errorFor('text')"
+        [attr.aria-describedby]="
+          errorFor('text')
+            ? 'create-quote-text-hint create-quote-text-error'
+            : 'create-quote-text-hint'
+        "
+      ></textarea>
+      <p class="hint" id="create-quote-text-hint">Up to {{ maxTextLength }} characters.</p>
+      @if (errorFor('text'); as message) {
+        <p class="field-error" id="create-quote-text-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="actions">
+      <!--
+        aria-disabled rather than disabled, so keyboard focus is not lost while saving.
+        Cancelling mousedown keeps focus in the field until the click: otherwise its blur can render
+        an error that moves the button away from the pointer, and the browser drops the click.
+      -->
+      <button
+        type="submit"
+        [attr.aria-disabled]="submitting()"
+        (mousedown)="$event.preventDefault()"
+      >
+        @if (submitting()) {
+          <span class="spinner" aria-hidden="true"></span>
+          Creating…
+        } @else {
+          Create quote
+        }
+      </button>
+    </div>
+  </form>
+
+  <!-- Both regions stay in the DOM so screen readers announce text added to them. -->
+  <!-- The submitting text is for screen readers only; the button already shows it visually. -->
+  <!-- No whitespace around the text: the CSS hides these regions with :empty. -->
+  <p class="message message-success" role="status" [class.visually-hidden]="submitting()">{{
+    submitting() ? 'Creating quote…' : successMessage()
+  }}</p>
+  <p class="message message-error" role="alert">{{ submitError() }}</p>
+
+  <!-- Field errors when focus does not move. A new element each time, so repeats are announced. -->
+  <div class="visually-hidden" role="alert" data-testid="field-announcer">
+    @if (fieldAnnouncement(); as message) {
+      <span>{{ message }}</span>
+    }
+  </div>
+</section>

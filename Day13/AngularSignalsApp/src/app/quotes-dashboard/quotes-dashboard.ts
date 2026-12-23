@@ -3,15 +3,22 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
+  Injector,
   OnInit,
+  afterNextRender,
   computed,
   effect,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { EMPTY, Observable, Subject, Subscription, catchError, map, of, switchMap } from 'rxjs';
 
+import { AuthService } from '../auth/auth.service';
+import { CreateQuoteForm } from '../create-quote-form/create-quote-form';
 import { Quote, filterQuotes } from '../quotes/quote.model';
 import { QuotesApiService } from '../quotes/quotes-api.service';
 
@@ -28,14 +35,20 @@ type DetailResult =
 
 @Component({
   selector: 'app-quotes-dashboard',
+  imports: [CreateQuoteForm, RouterLink],
   templateUrl: './quotes-dashboard.html',
   styleUrl: './quotes-dashboard.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class QuotesDashboard implements OnInit {
   private readonly api = inject(QuotesApiService);
+  private readonly auth = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
+  private readonly loginLink = viewChild<ElementRef<HTMLAnchorElement>>('loginLink');
   private request?: Subscription;
+
+  readonly isAuthenticated = this.auth.isAuthenticated;
 
   // --- Writable state -------------------------------------------------------
   /** Signal 1: the quotes returned by the API for the current page. */
@@ -182,6 +195,12 @@ export class QuotesDashboard implements OnInit {
     this.detailError.set('');
     this.detailLoading.set(false);
     this.selections.next(null); // switchMap to EMPTY cancels any in-flight detail request
+  }
+
+  logout(): void {
+    this.auth.logout();
+    // The focused Logout button is about to disappear; keep keyboard focus in the same place.
+    afterNextRender(() => this.loginLink()?.nativeElement.focus(), { injector: this.injector });
   }
 
   private fetchDetail(id: number): Observable<DetailResult> {

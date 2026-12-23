@@ -7,14 +7,20 @@
   grid-template-columns: minmax(0, 1fr) 20rem;
   grid-template-areas:
     'header header'
+    'create create'
     'toolbar toolbar'
     'content detail'
     'pager detail';
-  grid-template-rows: auto auto auto 1fr;
+  grid-template-rows: auto auto auto auto 1fr;
   column-gap: 1.5rem;
   max-width: 84rem;
   margin: 0 auto;
   padding: 1.5rem 1rem 3rem;
+}
+
+.create {
+  grid-area: create;
+  margin-bottom: 1.5rem;
 }
 
 .content {
@@ -111,6 +117,30 @@ h1 {
   margin: 0.25rem 0 0;
   font-size: 1.5rem;
   font-weight: 600;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.account-status {
+  color: var(--muted);
+}
+
+.login-link {
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.login-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .toolbar {
@@ -212,7 +242,7 @@ blockquote {
 @media (max-width: 56rem) {
   .dashboard {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'header' 'toolbar' 'detail' 'content' 'pager';
+    grid-template-areas: 'header' 'create' 'toolbar' 'detail' 'content' 'pager';
     grid-template-rows: none;
   }
 
@@ -223,8 +253,13 @@ blockquote {
 }
 
 @media (max-width: 40rem) {
-  .stats {
+  .stats,
+  .account {
     width: 100%;
+  }
+
+  .account {
+    justify-content: space-between;
   }
 
   .stat {

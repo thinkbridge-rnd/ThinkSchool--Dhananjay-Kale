@@ -1,9 +1,12 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, TestRequest, provideHttpClientTesting } from '@angular/common/http/testing';
 import { isStandalone } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Observable, Subject, of } from 'rxjs';
 
+import { authInterceptor } from '../auth/auth.interceptor';
+import { AUTH_STORAGE_KEY } from '../auth/auth.service';
 import { Quote, QuotePage } from '../quotes/quote.model';
 import { QuotesApiService } from '../quotes/quotes-api.service';
 import { PAGE_SIZE, QuotesDashboard, SEARCH_TERM_STORAGE_KEY } from './quotes-dashboard';
@@ -44,9 +47,14 @@ describe('QuotesDashboard', () => {
 
   beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
     TestBed.configureTestingModule({
       imports: [QuotesDashboard],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(withInterceptors([authInterceptor])),
+        provideHttpClientTesting(),
+        provideRouter([]),
+      ],
     });
     http = TestBed.inject(HttpTestingController);
   });
@@ -202,6 +210,26 @@ describe('QuotesDashboard', () => {
     expect(ids()).toEqual([3]);
   });
 
+  it('reloads the list when the create form saves a quote', async () => {
+    await createWith(page(sample));
+    const setValue = (selector: string, value: string) => {
+      const field = el.querySelector<HTMLInputElement | HTMLTextAreaElement>(selector)!;
+      field.value = value;
+      field.dispatchEvent(new Event('input'));
+    };
+    const saved: Quote = { id: 4, author: 'Edsger Dijkstra', text: 'Simplicity is prerequisite.' };
+    setValue('#create-quote-author', saved.author);
+    setValue('#create-quote-text', saved.text);
+    el.querySelector<HTMLButtonElement>('app-create-quote-form button')!.click();
+
+    http.expectOne({ method: 'POST', url: '/api/quotes' }).flush(saved);
+    expectQuotesRequest().flush(page([...sample, saved]));
+    await fixture.whenStable();
+
+    expect(renderedAuthors()).toContain('— Edsger Dijkstra');
+    expect(testId('total-count')?.textContent?.trim()).toBe('4');
+  });
+
   it('pages through results using totalCount', async () => {
     await createWith(page(sample, PAGE_SIZE + 1));
     expect(component.totalPages()).toBe(2);
@@ -213,6 +241,38 @@ describe('QuotesDashboard', () => {
     expect(component.page()).toBe(2);
     expect(component.hasNextPage()).toBe(false);
     expect(renderedAuthors()).toEqual(['— Last']);
+  });
+
+  describe('account controls', () => {
+    const account = () => testId('account')!;
+
+    it('links to the login page and still loads quotes when signed out', async () => {
+      await createWith(page(sample));
+
+      expect(account().querySelector('a')?.getAttribute('href')).toBe('/login');
+      expect(account().querySelector('button')).toBeNull();
+      expect(renderedAuthors().length).toBe(3);
+    });
+
+    it('shows the status and logs out when signed in', async () => {
+      sessionStorage.setItem(
+        AUTH_STORAGE_KEY,
+        JSON.stringify({ accessToken: 'access-1', refreshToken: 'refresh-1' }),
+      );
+      await createWith(page(sample));
+      document.body.appendChild(el); // focus() only works on attached elements
+      expect(account().textContent).toContain('Logged in');
+      expect(account().querySelector('a')).toBeNull();
+
+      account().querySelector('button')!.click();
+      http.expectOne('/api/auth/logout').flush(null);
+      await fixture.whenStable();
+
+      expect(account().textContent).not.toContain('Logged in');
+      expect(document.activeElement).toBe(account().querySelector('a'));
+      expect(renderedAuthors().length).toBe(3);
+      el.remove();
+    });
   });
 
   describe('quote detail', () => {
@@ -411,6 +471,7 @@ describe('QuotesDashboard stale detail responses', () => {
 
   beforeEach(async () => {
     localStorage.clear();
+    sessionStorage.clear();
     pending = new Map();
     const stub: Pick<QuotesApiService, 'getQuotes' | 'getQuoteById'> = {
       getQuotes: (): Observable<QuotePage> => of(page(sample)),
@@ -422,7 +483,7 @@ describe('QuotesDashboard stale detail responses', () => {
     };
     TestBed.configureTestingModule({
       imports: [QuotesDashboard],
-      providers: [{ provide: QuotesApiService, useValue: stub }],
+      providers: [provideRouter([]), { provide: QuotesApiService, useValue: stub }],
     });
     fixture = TestBed.createComponent(QuotesDashboard);
     component = fixture.componentInstance;

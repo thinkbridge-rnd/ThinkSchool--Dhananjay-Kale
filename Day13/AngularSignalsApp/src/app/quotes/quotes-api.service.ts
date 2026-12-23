@@ -2,13 +2,13 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { Quote, QuotePage } from './quote.model';
+import { CreateQuoteRequest, Quote, QuotePage } from './quote.model';
 
 /** The backend rejects sizes outside 1..100 with a 400 ValidationProblem. */
 export const MAX_PAGE_SIZE = 100;
 
 /**
- * Read-only client for the Week-1 Quotes API.
+ * Client for the Week-1 Quotes API.
  * URLs stay relative so `ng serve` forwards them through proxy.conf.json.
  */
 @Injectable({ providedIn: 'root' })
@@ -26,5 +26,10 @@ export class QuotesApiService {
   /** `GET /api/quotes/{id}`. Errors with an HttpErrorResponse (status 404) when the quote does not exist. */
   getQuoteById(id: number): Observable<Quote> {
     return this.http.get<Quote>(`${this.baseUrl}/${id}`);
+  }
+
+  /** `POST /api/quotes`. The backend requires a bearer token with write access (401/403 otherwise). */
+  createQuote(request: CreateQuoteRequest): Observable<Quote> {
+    return this.http.post<Quote>(this.baseUrl, request);
   }
 }

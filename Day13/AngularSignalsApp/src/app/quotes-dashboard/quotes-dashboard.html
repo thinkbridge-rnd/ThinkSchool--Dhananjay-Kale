@@ -2,7 +2,7 @@
   <header class="header">
     <div>
       <h1>Quotes Dashboard</h1>
-      <p class="subtitle">Read-only view of the Quotes API</p>
+      <p class="subtitle">Browse and add quotes from the Quotes API</p>
     </div>
     <dl class="stats">
       <div class="stat">
@@ -26,7 +26,17 @@
         </dd>
       </div>
     </dl>
+    <div class="account" data-testid="account">
+      @if (isAuthenticated()) {
+        <span class="account-status">Logged in</span>
+        <button type="button" class="secondary" (click)="logout()">Log out</button>
+      } @else {
+        <a #loginLink class="login-link" routerLink="/login">Log in</a>
+      }
+    </div>
   </header>
+
+  <app-create-quote-form class="create" (created)="load()" />
 
   <section class="toolbar" aria-label="Search quotes">
     <label class="search">
