@@ -7,6 +7,7 @@ import { Observable, Subject, of } from 'rxjs';
 
 import { authInterceptor } from '../auth/auth.interceptor';
 import { AUTH_STORAGE_KEY } from '../auth/auth.service';
+import { errorInterceptor } from '../core/http/interceptors/error.interceptor';
 import { Quote, QuotePage } from '../quotes/quote.model';
 import { QuotesApiService } from '../quotes/quotes-api.service';
 import { PAGE_SIZE, QuotesDashboard, SEARCH_TERM_STORAGE_KEY } from './quotes-dashboard';
@@ -51,7 +52,7 @@ describe('QuotesDashboard', () => {
     TestBed.configureTestingModule({
       imports: [QuotesDashboard],
       providers: [
-        provideHttpClient(withInterceptors([authInterceptor])),
+        provideHttpClient(withInterceptors([errorInterceptor, authInterceptor])),
         provideHttpClientTesting(),
         provideRouter([]),
       ],
@@ -190,6 +191,24 @@ describe('QuotesDashboard', () => {
       'The Quotes API returned 500 Internal Server Error. The server hit an internal error while handling the request.',
     );
     expect(component.errorMessage()).not.toContain('running');
+  });
+
+  it.each([
+    [400, { errors: { page: ['Page must be greater than zero.'] } }, 'Page must be greater than zero.'],
+    [
+      503,
+      null,
+      'The Quotes API returned 503 Status. The server is temporarily unable to handle the request.',
+    ],
+  ])('shows the mapped message for HTTP %i', async (status, body, message) => {
+    fixture = TestBed.createComponent(QuotesDashboard);
+    el = fixture.nativeElement;
+    fixture.detectChanges();
+
+    expectQuotesRequest().flush(body, { status, statusText: 'Status' });
+    await fixture.whenStable();
+
+    expect(testId('state-error')?.querySelector('p')?.textContent).toBe(message);
   });
 
   it('persists the search term to localStorage via effect() and restores it', async () => {
