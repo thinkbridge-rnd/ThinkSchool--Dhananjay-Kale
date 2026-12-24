@@ -1,0 +1,125 @@
+<main class="page">
+  <a routerLink="/">Back to dashboard</a>
+  <h1 id="signal-quote-title">Create a quote (Signal Forms)</h1>
+  <p class="form-note">All fields are required.</p>
+
+  <!-- FormRoot adds novalidate and calls submit(), which marks every field as touched. -->
+  <form
+    [formRoot]="quoteForm"
+    (input)="fieldAnnouncement.set('')"
+    aria-labelledby="signal-quote-title"
+    [attr.aria-busy]="quoteForm().submitting()"
+  >
+    <!-- FormField also sets the native required and readonly attributes from the schema. -->
+    <div class="field">
+      <label for="signal-quote-author">Author <span aria-hidden="true">*</span></label>
+      <input
+        id="signal-quote-author"
+        type="text"
+        [formField]="quoteForm.author"
+        autocomplete="off"
+        [attr.aria-invalid]="!!errorFor(quoteForm.author)"
+        [attr.aria-describedby]="
+          errorFor(quoteForm.author)
+            ? 'signal-quote-author-hint signal-quote-author-error'
+            : 'signal-quote-author-hint'
+        "
+      />
+      <p class="hint" id="signal-quote-author-hint">Up to {{ maxAuthorLength }} characters.</p>
+      @if (errorFor(quoteForm.author); as message) {
+        <p class="field-error" id="signal-quote-author-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="signal-quote-text">Quote text <span aria-hidden="true">*</span></label>
+      <textarea
+        id="signal-quote-text"
+        rows="3"
+        [formField]="quoteForm.text"
+        [attr.aria-invalid]="!!errorFor(quoteForm.text)"
+        [attr.aria-describedby]="
+          errorFor(quoteForm.text)
+            ? 'signal-quote-text-hint signal-quote-text-error'
+            : 'signal-quote-text-hint'
+        "
+      ></textarea>
+      <p class="hint" id="signal-quote-text-hint">Up to {{ maxTextLength }} characters.</p>
+      @if (errorFor(quoteForm.text); as message) {
+        <p class="field-error" id="signal-quote-text-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="actions">
+      <!--
+        aria-disabled rather than disabled, so keyboard focus is not lost while saving.
+        Cancelling mousedown keeps focus in the field until the click: otherwise its blur can render
+        an error that moves the button away from the pointer, and the browser drops the click.
+      -->
+      <button
+        type="submit"
+        [attr.aria-disabled]="quoteForm().submitting()"
+        (mousedown)="$event.preventDefault()"
+      >
+        {{ quoteForm().submitting() ? 'Creating…' : 'Create quote' }}
+      </button>
+    </div>
+  </form>
+
+  <!-- Both regions stay in the DOM so screen readers announce text added to them. -->
+  <!-- The submitting text is for screen readers only; the button already shows it visually. -->
+  <!--
+    textContent rather than interpolation: the CSS hides these regions with :empty, which the line
+    breaks that Prettier puts around interpolated text would defeat.
+  -->
+  <p
+    class="message message-success"
+    role="status"
+    [class.visually-hidden]="quoteForm().submitting()"
+    [textContent]="quoteForm().submitting() ? 'Creating quote…' : successMessage()"
+  ></p>
+  <p
+    class="message message-error"
+    role="alert"
+    data-testid="submit-error"
+    [textContent]="submitError()"
+  ></p>
+
+  <!-- Field errors when focus does not move. A new element each time, so repeats are announced. -->
+  <div class="visually-hidden" role="alert" data-testid="field-announcer">
+    @if (fieldAnnouncement(); as message) {
+      <span>{{ message }}</span>
+    }
+  </div>
+
+  <!-- Learning aid: reads the field state signals directly. Deliberately not a live region. -->
+  <details class="states">
+    <summary>Field states</summary>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Field</th>
+          <th scope="col">Changed</th>
+          <th scope="col">Visited</th>
+          <th scope="col">Validity</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (
+          row of [
+            { id: 'author', label: 'Author', state: quoteForm.author() },
+            { id: 'text', label: 'Quote text', state: quoteForm.text() },
+          ];
+          track row.id
+        ) {
+          <tr [attr.data-testid]="'state-' + row.id">
+            <th scope="row">{{ row.label }}</th>
+            <td>{{ row.state.dirty() ? 'Dirty' : 'Pristine' }}</td>
+            <td>{{ row.state.touched() ? 'Touched' : 'Untouched' }}</td>
+            <td>{{ row.state.valid() ? 'Valid' : 'Invalid' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </details>
+</main>

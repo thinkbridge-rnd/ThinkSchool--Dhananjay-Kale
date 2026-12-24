@@ -6,11 +6,13 @@ import { RouterTestingHarness } from '@angular/router/testing';
 
 import { App } from './app';
 import { routes } from './app.routes';
+import { Login } from './login/login';
 import { QuotesDashboard } from './quotes-dashboard/quotes-dashboard';
 
 describe('App', () => {
   beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
     TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
@@ -31,5 +33,10 @@ describe('App', () => {
     TestBed.inject(HttpTestingController)
       .expectOne((req) => req.url === '/api/quotes')
       .flush({ items: [], page: 1, size: 20, totalCount: 0 });
+  });
+
+  it('routes /login to the login page', async () => {
+    const harness = await RouterTestingHarness.create();
+    expect(await harness.navigateByUrl('/login', Login)).toBeInstanceOf(Login);
   });
 });

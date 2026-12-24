@@ -19,6 +19,12 @@ export interface QuotePage {
   readonly totalCount: number;
 }
 
+/** Mirrors `CreateQuoteRequest`, the body of `POST /api/quotes`. */
+export interface CreateQuoteRequest {
+  readonly author: string;
+  readonly text: string;
+}
+
 /** Case-insensitive match on author or text. A blank term returns every quote. */
 export function filterQuotes(quotes: readonly Quote[], searchTerm: string): readonly Quote[] {
   const term = searchTerm.trim().toLocaleLowerCase();
