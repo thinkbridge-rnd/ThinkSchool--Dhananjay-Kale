@@ -6,6 +6,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { throwError } from 'rxjs';
 
 import { routes } from '../app.routes';
+import { AUTH_STORAGE_KEY } from '../auth/auth.service';
 import { MAX_AUTHOR_LENGTH, MAX_TEXT_LENGTH } from '../create-quote-form/create-quote-form';
 import { QuotesApiService } from '../quotes/quotes-api.service';
 import { QuotesDashboard } from '../quotes-dashboard/quotes-dashboard';
@@ -312,7 +313,13 @@ describe('SignalQuoteForm', () => {
 });
 
 describe('SignalQuoteForm routing', () => {
+  afterEach(() => sessionStorage.clear());
+
   it('is linked from the dashboard, which keeps the Reactive Forms version, and links back', async () => {
+    sessionStorage.setItem(
+      AUTH_STORAGE_KEY,
+      JSON.stringify({ accessToken: 'access-1', refreshToken: 'refresh-1' }),
+    );
     TestBed.configureTestingModule({
       providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     });

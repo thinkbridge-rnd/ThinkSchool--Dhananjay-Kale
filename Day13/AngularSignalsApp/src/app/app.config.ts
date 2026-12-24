@@ -9,12 +9,13 @@ import {
   withFetch,
   withInterceptors,
 } from '@angular/common/http';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 
 import { routes } from './app.routes';
 import { authInterceptor } from './auth/auth.interceptor';
 import { errorInterceptor } from './core/http/interceptors/error.interceptor';
 import { retryInterceptor } from './core/http/interceptors/retry.interceptor';
+import { skipForReducedMotion } from './quotes-browser/view-transitions';
 
 /**
  * Requests pass through in this order and errors come back in reverse. Transient failures are
@@ -33,6 +34,14 @@ export const appConfig: ApplicationConfig = {
     // Signal-driven change detection; zone.js is not installed or loaded.
     provideZonelessChangeDetection(),
     provideHttpClient(withFetch(), withInterceptors(httpInterceptors)),
-    provideRouter(routes),
+    provideRouter(
+      routes,
+      // Opens each new page at the top, and returns to the earlier position on browser Back/Forward.
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+      withViewTransitions({
+        skipInitialTransition: true,
+        onViewTransitionCreated: skipForReducedMotion,
+      }),
+    ),
   ],
 };

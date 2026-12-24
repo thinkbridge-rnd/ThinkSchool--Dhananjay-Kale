@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, PRIMARY_OUTLET, Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../auth/auth.service';
 
@@ -24,6 +24,7 @@ import { AuthService } from '../auth/auth.service';
 export class Login {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly emailInput = viewChild.required<ElementRef<HTMLInputElement>>('emailInput');
@@ -76,12 +77,38 @@ export class Login {
       .login(email, password)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => void this.router.navigateByUrl('/'),
+        next: () => void this.leave(),
         error: (error: unknown) => {
           this.submitting.set(false);
           this.submitError.set(describeLoginError(error));
         },
       });
+  }
+
+  /**
+   * Opens the return URL. A URL can be well formed and still match no route, such as `/(x:y)`; the
+   * router then rejects, and the dashboard opens instead. The button never stays busy.
+   */
+  private async leave(): Promise<void> {
+    try {
+      await this.router.navigateByUrl(this.returnUrl()).catch(() => this.router.navigateByUrl('/'));
+    } finally {
+      this.submitting.set(false);
+    }
+  }
+
+  /**
+   * The page to open after logging in. `returnUrl` comes from the address bar, so anyone can craft
+   * it: only a path inside this app is accepted, and anything else opens the dashboard.
+   */
+  private returnUrl(): string {
+    const url = this.route.snapshot.queryParamMap.get('returnUrl') ?? '';
+    if (!/^\/(?!\/)/.test(url) || url.includes('\\')) {
+      return '/';
+    }
+    const tree = this.router.parseUrl(url); // Falls back to '/' when the URL is malformed.
+    const isLogin = tree.root.children[PRIMARY_OUTLET]?.segments[0]?.path === 'login';
+    return isLogin ? '/' : this.router.serializeUrl(tree);
   }
 }
 

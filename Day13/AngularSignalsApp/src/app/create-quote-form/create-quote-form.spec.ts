@@ -1,7 +1,9 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 
+import { AUTH_STORAGE_KEY, AuthService } from '../auth/auth.service';
 import { Quote } from '../quotes/quote.model';
 import { CreateQuoteForm, MAX_AUTHOR_LENGTH, MAX_TEXT_LENGTH } from './create-quote-form';
 
@@ -35,9 +37,13 @@ describe('CreateQuoteForm', () => {
   }
 
   beforeEach(async () => {
+    sessionStorage.setItem(
+      AUTH_STORAGE_KEY,
+      JSON.stringify({ accessToken: 'access-1', refreshToken: 'refresh-1' }),
+    );
     TestBed.configureTestingModule({
       imports: [CreateQuoteForm],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(CreateQuoteForm);
@@ -51,6 +57,28 @@ describe('CreateQuoteForm', () => {
   afterEach(() => {
     http.verify();
     el.remove();
+    sessionStorage.clear();
+  });
+
+  describe('when signed out', () => {
+    const notice = () => el.querySelector('[data-testid="login-notice"]');
+
+    it('sends the user to the login page instead of posting the quote', async () => {
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+      expect(notice()).toBeNull();
+      TestBed.inject(AuthService).logout();
+      http.expectOne('/api/auth/logout').flush(null);
+      await submitValid();
+
+      http.expectNone('/api/quotes');
+      expect(navigate).toHaveBeenCalledExactlyOnceWith(['/login'], {
+        queryParams: { returnUrl: '/' },
+      });
+      expect(notice()?.querySelector('a')?.getAttribute('href')).toBe('/login?returnUrl=%2F');
+      // Submitting while signed out does not clear the form itself. Navigation is mocked here; opening
+      // the login page for real destroys this form, and the draft with it.
+      expect(text().value).toBe('A quote.');
+    });
   });
 
   it('labels both fields and shows no errors initially', () => {

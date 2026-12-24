@@ -220,6 +220,7 @@ describe('appConfig HTTP pipeline', () => {
       ['create-quote form', CreateQuoteForm, 'create-quote'],
       ['signal-quote form', SignalQuoteForm, 'signal-quote'],
     ] as const)('%s: shows server validation errors on their fields', async (_, form, prefix) => {
+      signIn();
       await create(form);
       await fillAndSubmit({ [`#${prefix}-author`]: 'Ada', [`#${prefix}-text`]: 'A quote.' });
       http

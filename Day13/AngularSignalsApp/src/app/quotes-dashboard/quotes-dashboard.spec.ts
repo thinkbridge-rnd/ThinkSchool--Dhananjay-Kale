@@ -230,6 +230,10 @@ describe('QuotesDashboard', () => {
   });
 
   it('reloads the list when the create form saves a quote', async () => {
+    sessionStorage.setItem(
+      AUTH_STORAGE_KEY,
+      JSON.stringify({ accessToken: 'access-1', refreshToken: 'refresh-1' }),
+    );
     await createWith(page(sample));
     const setValue = (selector: string, value: string) => {
       const field = el.querySelector<HTMLInputElement | HTMLTextAreaElement>(selector)!;

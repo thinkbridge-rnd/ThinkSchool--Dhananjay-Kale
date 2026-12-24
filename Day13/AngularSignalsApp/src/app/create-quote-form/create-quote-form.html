@@ -1,6 +1,11 @@
 <section class="create-quote" aria-labelledby="create-quote-title">
   <h2 id="create-quote-title">Create a quote</h2>
   <p class="form-note">All fields are required.</p>
+  @if (!isAuthenticated()) {
+    <p class="form-note" data-testid="login-notice">
+      <a routerLink="/login" [queryParams]="{ returnUrl: returnUrl() }">Log in</a> to create a quote.
+    </p>
+  }
 
   <form
     [formGroup]="form"

@@ -20,7 +20,9 @@ import {
   ValidationErrors,
   ValidatorFn,
 } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 
+import { AuthService } from '../auth/auth.service';
 import { Quote } from '../quotes/quote.model';
 import { QuotesApiService } from '../quotes/quotes-api.service';
 
@@ -32,18 +34,21 @@ type FieldName = 'author' | 'text';
 
 @Component({
   selector: 'app-create-quote-form',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './create-quote-form.html',
   styleUrl: './create-quote-form.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateQuoteForm {
   private readonly api = inject(QuotesApiService);
+  private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
 
   private readonly authorInput = viewChild.required<ElementRef<HTMLInputElement>>('authorInput');
   private readonly textInput = viewChild.required<ElementRef<HTMLTextAreaElement>>('textInput');
+
+  readonly isAuthenticated = inject(AuthService).isAuthenticated;
 
   /** Emits the saved quote so the parent can refresh its own data. */
   readonly created = output<Quote>();
@@ -76,8 +81,17 @@ export class CreateQuoteForm {
     return control.touched ? (control.getError('message') ?? '') : '';
   }
 
+  /** Where the login page sends the user back to: the page this form is on. */
+  returnUrl(): string {
+    return this.router.url;
+  }
+
   submit(): void {
     if (this.submitting()) {
+      return;
+    }
+    if (!this.isAuthenticated()) {
+      void this.router.navigate(['/login'], { queryParams: { returnUrl: this.returnUrl() } });
       return;
     }
     this.submitError.set('');
