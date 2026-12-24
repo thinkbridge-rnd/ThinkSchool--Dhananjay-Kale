@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,6 +17,7 @@ import { RouterLink } from '@angular/router';
 import { EMPTY, Observable, Subject, Subscription, catchError, map, of, switchMap } from 'rxjs';
 
 import { AuthService } from '../auth/auth.service';
+import { ApiError } from '../core/http/models/api-error.model';
 import { CreateQuoteForm } from '../create-quote-form/create-quote-form';
 import { Quote, filterQuotes } from '../quotes/quote.model';
 import { QuotesApiService } from '../quotes/quotes-api.service';
@@ -223,23 +223,13 @@ function readSavedSearchTerm(): string {
 }
 
 function describeError(error: unknown): string {
-  if (error instanceof HttpErrorResponse) {
-    if (error.status === 0) {
-      return 'Could not reach the Quotes API. Make sure it is running on http://localhost:5029.';
-    }
-    const status = `${error.status}${error.statusText ? ` ${error.statusText}` : ''}`;
-    if (error.status === 500) {
-      return `The Quotes API returned ${status}. The server hit an internal error while handling the request.`;
-    }
-    return error.status > 500
-      ? `The Quotes API returned ${status}. The server is temporarily unable to handle the request.`
-      : `The Quotes API returned ${status}.`;
-  }
-  return 'Something went wrong while loading quotes.';
+  return error instanceof ApiError
+    ? error.userMessage
+    : 'Something went wrong while loading quotes.';
 }
 
 function describeDetailError(id: number, error: unknown): string {
-  if (error instanceof HttpErrorResponse && error.status === 404) {
+  if (error instanceof ApiError && error.status === 404) {
     return `Quote #${id} was not found. It may have been deleted.`;
   }
   return `Could not load quote #${id}. ${describeError(error)}`;
