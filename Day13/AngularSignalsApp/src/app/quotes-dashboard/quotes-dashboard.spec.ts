@@ -10,7 +10,8 @@ import { AUTH_STORAGE_KEY } from '../auth/auth.service';
 import { errorInterceptor } from '../core/http/interceptors/error.interceptor';
 import { Quote, QuotePage } from '../quotes/quote.model';
 import { QuotesApiService } from '../quotes/quotes-api.service';
-import { PAGE_SIZE, QuotesDashboard, SEARCH_TERM_STORAGE_KEY } from './quotes-dashboard';
+import { PAGE_SIZE, SEARCH_TERM_STORAGE_KEY } from '../quotes-state-management/quotes-state.service';
+import { QuotesDashboard } from './quotes-dashboard';
 
 const sample: Quote[] = [
   { id: 1, author: 'Ada Lovelace', text: 'Imagination is the discovering faculty.' },
@@ -44,7 +45,16 @@ describe('QuotesDashboard', () => {
   const ids = () => component.filteredQuotes().map((q) => q.id);
   const renderedAuthors = () =>
     Array.from(el.querySelectorAll('.quote-card .author')).map((n) => n.textContent?.trim());
+  const renderedIds = () =>
+    Array.from(el.querySelectorAll<HTMLElement>('[data-testid^="select-quote-"]')).map((n) =>
+      Number(n.dataset['testid']!.replace('select-quote-', '')),
+    );
   const testId = (id: string) => el.querySelector(`[data-testid="${id}"]`);
+  const search = (term: string) => {
+    const input = el.querySelector<HTMLInputElement>('input[type="search"]')!;
+    input.value = term;
+    input.dispatchEvent(new Event('input'));
+  };
 
   beforeEach(() => {
     localStorage.clear();
@@ -93,30 +103,31 @@ describe('QuotesDashboard', () => {
     await createWith(page(sample));
     expect(ids()).toEqual([1, 2, 3]);
 
-    component.searchTerm.set('hopper'); // author match
+    search('hopper'); // author match
     expect(ids()).toEqual([2]);
 
-    component.searchTerm.set('DISTANCE'); // text match, case-insensitive
+    search('DISTANCE'); // text match, case-insensitive
     expect(ids()).toEqual([3]);
 
     await fixture.whenStable();
     expect(renderedAuthors()).toEqual(['— Alan Turing']);
   });
 
-  it('recomputes the filtered list when the quotes signal changes independently', async () => {
+  it('recomputes the filtered list when the quotes are reloaded', async () => {
     await createWith(page(sample));
-    component.searchTerm.set('ada');
+    search('ada');
     expect(ids()).toEqual([1]);
 
-    // Only the quotes signal changes; the search term stays "ada".
-    component.quotes.set([
-      ...sample,
-      { id: 4, author: 'Adam Smith', text: 'Labour was the first price.' },
-    ]);
+    // Only the quotes change; the search term stays "ada".
+    component.load();
+    expectQuotesRequest().flush(
+      page([...sample, { id: 4, author: 'Adam Smith', text: 'Labour was the first price.' }]),
+    );
     expect(component.searchTerm()).toBe('ada');
     expect(ids()).toEqual([1, 4]);
 
-    component.quotes.set([{ id: 5, author: 'Someone', text: 'Nothing relevant.' }]);
+    component.load();
+    expectQuotesRequest().flush(page([{ id: 5, author: 'Someone', text: 'Nothing relevant.' }]));
     expect(ids()).toEqual([]);
 
     await fixture.whenStable();
@@ -149,7 +160,7 @@ describe('QuotesDashboard', () => {
 
   it('distinguishes "no search results" from an empty API result', async () => {
     await createWith(page(sample));
-    component.searchTerm.set('no such quote');
+    search('no such quote');
     await fixture.whenStable();
 
     expect(component.viewState()).toBe('no-results');
@@ -214,11 +225,11 @@ describe('QuotesDashboard', () => {
   it('persists the search term to localStorage via effect() and restores it', async () => {
     await createWith(page(sample));
 
-    component.searchTerm.set('grace');
+    search('grace');
     await fixture.whenStable();
     expect(localStorage.getItem(SEARCH_TERM_STORAGE_KEY)).toBe('grace');
 
-    component.searchTerm.set('');
+    component.clearSearch();
     await fixture.whenStable();
     expect(localStorage.getItem(SEARCH_TERM_STORAGE_KEY)).toBeNull();
 
@@ -264,6 +275,32 @@ describe('QuotesDashboard', () => {
     expect(component.page()).toBe(2);
     expect(component.hasNextPage()).toBe(false);
     expect(renderedAuthors()).toEqual(['— Last']);
+  });
+
+  it('shows the last page when the requested page no longer exists', async () => {
+    await createWith(page(sample, 21));
+    expect(component.totalCount()).toBe(21);
+    el.querySelector<HTMLButtonElement>('.pager button:last-of-type')!.click();
+
+    // The only quote on page 2 was deleted after page 1 loaded, so 20 quotes remain on one page.
+    expectQuotesRequest(2).flush(page([], 20, 2));
+    await fixture.whenStable();
+    expect(testId('state-empty')).toBeNull(); // there are still quotes to show
+
+    // Nothing from the invalid page is published: the total stays unset until recovery responds.
+    const recovery = expectQuotesRequest(1);
+    expect(component.status()).toBe('loading');
+    expect(component.totalCount()).toBe(0);
+
+    // The list on page 1 changed too, so these quotes can only come from the recovery request.
+    recovery.flush(page([sample[2], sample[1]], 20));
+    await fixture.whenStable();
+    expect(component.page()).toBe(1);
+    expect(component.totalCount()).toBe(20);
+    expect(testId('total-count')?.textContent?.trim()).toBe('20');
+    expect(renderedIds()).toEqual([3, 2]);
+    expect(renderedAuthors()).toEqual(['— Alan Turing', '— Grace Hopper']);
+    expect(testId('state-empty')).toBeNull();
   });
 
   describe('account controls', () => {
@@ -457,6 +494,21 @@ describe('QuotesDashboard', () => {
       expect(testId('detail-empty')).not.toBeNull();
     });
 
+    it('cancels pending list and detail requests when the dashboard is destroyed', async () => {
+      await createWith(page(sample));
+
+      await select(2);
+      const detailRequest = expectDetailRequest(2);
+      component.load();
+      const listRequest = expectQuotesRequest();
+      expect(listRequest.cancelled).toBe(false);
+      expect(detailRequest.cancelled).toBe(false);
+
+      fixture.destroy();
+      expect(listRequest.cancelled).toBe(true);
+      expect(detailRequest.cancelled).toBe(true);
+    });
+
     it('keeps search and pagination working while a quote is selected', async () => {
       await createWith(page(sample, PAGE_SIZE + 1));
 
@@ -464,7 +516,7 @@ describe('QuotesDashboard', () => {
       expectDetailRequest(1).flush(sample[0]);
       await fixture.whenStable();
 
-      component.searchTerm.set('turing');
+      search('turing');
       await fixture.whenStable();
       expect(ids()).toEqual([3]);
       expect(component.selectedQuote()).toEqual(sample[0]); // detail is independent of the filter
