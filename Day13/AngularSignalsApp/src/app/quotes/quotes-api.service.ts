@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
+import { API_BASE_URL } from '../core/config/api.config';
 import { CreateQuoteRequest, Quote, QuotePage } from './quote.model';
 
 /** The backend rejects sizes outside 1..100 with a 400 ValidationProblem. */
@@ -9,12 +10,12 @@ export const MAX_PAGE_SIZE = 100;
 
 /**
  * Client for the Week-1 Quotes API.
- * URLs stay relative so `ng serve` forwards them through proxy.conf.json.
+ * URLs start with API_BASE_URL: relative in development, the Azure API in production builds.
  */
 @Injectable({ providedIn: 'root' })
 export class QuotesApiService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/api/quotes';
+  private readonly baseUrl = `${inject(API_BASE_URL)}/api/quotes`;
 
   getQuotes(page = 1, size = 20): Observable<QuotePage> {
     const params = new HttpParams()
