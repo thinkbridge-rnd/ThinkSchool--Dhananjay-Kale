@@ -1,0 +1,25 @@
+<main class="browser" [attr.aria-busy]="loading()">
+  <a routerLink="/quotes" queryParamsHandling="preserve">Back to quotes</a>
+  <h1>Quote details</h1>
+  <p class="status" role="status">{{ loading() ? 'Loading…' : '' }}</p>
+
+  @let current = result();
+  @if (current.kind === 'loaded') {
+    <article
+      class="card card-detail"
+      data-testid="quote"
+      [style.view-transition-name]="transitionName(current.quote.id)"
+    >
+      <p class="quote-id">Quote #{{ current.quote.id }}</p>
+      <blockquote>{{ current.quote.text }}</blockquote>
+      <p class="author">— {{ current.quote.author }}</p>
+    </article>
+  } @else {
+    <div class="notice notice-error" role="alert" data-testid="detail-error">
+      <p>{{ current.message }}</p>
+      @if (current.kind === 'failed') {
+        <button type="button" (click)="retry()">Retry</button>
+      }
+    </div>
+  }
+</main>

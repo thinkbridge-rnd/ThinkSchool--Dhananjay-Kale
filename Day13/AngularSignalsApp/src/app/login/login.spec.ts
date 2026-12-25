@@ -1,8 +1,10 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 
+import { routes } from '../app.routes';
 import { AuthService } from '../auth/auth.service';
 import { Login } from './login';
 
@@ -101,6 +103,44 @@ describe('Login', () => {
   });
 
   it.each([
+    ['/signal-quote-form', '/signal-quote-form'],
+    ['/quotes/21?page=2', '/quotes/21?page=2'],
+    ['https://evil.example', '/'],
+    ['//evil.example', '/'],
+    ['/\\\\evil.example', '/'],
+    ['javascript:alert(1)', '/'],
+    ['signal-quote-form', '/'],
+    ['/%', '/'],
+    ['/login?returnUrl=%2Flogin', '/'],
+    ['', '/'],
+  ])('with returnUrl "%s", opens "%s" after logging in', async (returnUrl, expected) => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {}); // the router reports malformed URLs
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    vi.spyOn(TestBed.inject(ActivatedRoute).snapshot, 'queryParamMap', 'get').mockReturnValue(
+      convertToParamMap({ returnUrl }),
+    );
+    await submitValid();
+    http
+      .expectOne('/api/auth/login')
+      .flush({ access_token: 'access-1', refresh_token: 'refresh-1', expires_in: 900 });
+    await fixture.whenStable();
+    expect(navigate).toHaveBeenCalledExactlyOnceWith(expected);
+  });
+
+  it('makes the button usable again when the navigation does not complete', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(false);
+    await submitValid();
+    http
+      .expectOne('/api/auth/login')
+      .flush({ access_token: 'access-1', refresh_token: 'refresh-1', expires_in: 900 });
+    await vi.waitFor(() => expect(button().getAttribute('aria-disabled')).toBe('false'));
+
+    expect(button().textContent?.trim()).toBe('Log in');
+    // Not retried: false can mean that the user has already navigated somewhere else.
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/');
+  });
+
+  it.each([
     [401, 'The email or password is incorrect.'],
     [500, 'The server could not process the login (HTTP 500). Try again later.'],
   ])('explains HTTP %i', async (status, message) => {
@@ -119,5 +159,32 @@ describe('Login', () => {
     await submitValid();
     expect(submitError()).toBe('');
     http.expectOne('/api/auth/login').flush(null, { status: 401, statusText: 'Unauthorized' });
+  });
+});
+
+describe('Login with a returnUrl that matches no route', () => {
+  it.each(['/(x:y)', '/quotes(x:y)'])('opens the dashboard for "%s"', async (returnUrl) => {
+    sessionStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
+    });
+    const http = TestBed.inject(HttpTestingController);
+    const router = TestBed.inject(Router);
+    const harness = await RouterTestingHarness.create();
+    const login = await harness.navigateByUrl(
+      `/login?returnUrl=${encodeURIComponent(returnUrl)}`,
+      Login,
+    );
+    login.form.setValue({ email: 'user@example.com', password: 'test-password' });
+    login.submit();
+    http
+      .expectOne('/api/auth/login')
+      .flush({ access_token: 'access-1', refresh_token: 'refresh-1', expires_in: 900 });
+
+    await vi.waitFor(() => expect(router.url).toBe('/'));
+    await vi.waitFor(() => expect(login.submitting()).toBe(false));
+    http.expectOne('/api/quotes?page=1&size=20'); // the dashboard is open and loading its list
+    http.verify();
+    sessionStorage.clear();
   });
 });

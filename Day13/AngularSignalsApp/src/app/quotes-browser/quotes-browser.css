@@ -1,0 +1,100 @@
+/* Shared by the list and detail pages. Colours come from the variables in src/styles.css. */
+:host {
+  display: block;
+}
+
+.browser {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+h1 {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Keeps its height while empty, so the page does not jump when loading starts. */
+.status {
+  min-height: 1.5rem;
+  margin: 0.25rem 0;
+  color: var(--muted);
+}
+
+/* --- Cards --- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.card-detail {
+  max-width: 44rem;
+  border-color: var(--accent);
+  font-size: 1.25rem;
+}
+
+.quote-id {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+blockquote {
+  flex: 1;
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.author {
+  margin: 0;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.card > a {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+}
+
+/* --- Messages and pagination --- */
+.notice {
+  padding: 2rem 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.75rem;
+  text-align: center;
+}
+
+.notice p {
+  margin: 0 0 0.75rem;
+}
+
+.notice-error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.pager {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}

@@ -1,0 +1,48 @@
+<main class="browser" [attr.aria-busy]="loading()">
+  <a routerLink="/">Back to dashboard</a>
+  <h1>Quotes</h1>
+  <p class="status" role="status">{{ loading() ? 'Loading…' : '' }}</p>
+
+  @let current = result();
+  @if (current.kind === 'failed') {
+    <div class="notice notice-error" role="alert" data-testid="list-error">
+      <p>{{ current.message }}</p>
+      <button type="button" (click)="retry()">Retry</button>
+    </div>
+  } @else {
+    @if (current.quotes.length > 0) {
+      <ul class="cards" data-testid="quote-cards">
+        @for (quote of current.quotes; track quote.id) {
+          <li class="card" [style.view-transition-name]="transitionName(quote.id)">
+            <p class="quote-id">Quote #{{ quote.id }}</p>
+            <blockquote>{{ quote.text }}</blockquote>
+            <p class="author">— {{ quote.author }}</p>
+            <!-- Keeps ?page= in the detail URL, so its "Back to quotes" link returns here. -->
+            <a [routerLink]="['/quotes', quote.id]" queryParamsHandling="preserve">
+              View details<span class="visually-hidden"> of quote #{{ quote.id }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="notice" data-testid="list-empty">
+        <p>There are no quotes on this page.</p>
+        @if (current.page > 1) {
+          <a routerLink="/quotes">Go to page 1</a>
+        }
+      </div>
+    }
+
+    @if (current.page <= current.totalPages && current.totalPages > 1) {
+      <nav class="pager" aria-label="Pagination">
+        @if (current.page > 1) {
+          <a routerLink="/quotes" [queryParams]="{ page: current.page - 1 }">Previous</a>
+        }
+        <span>Page {{ current.page }} of {{ current.totalPages }}</span>
+        @if (current.page < current.totalPages) {
+          <a routerLink="/quotes" [queryParams]="{ page: current.page + 1 }">Next</a>
+        }
+      </nav>
+    }
+  }
+</main>
