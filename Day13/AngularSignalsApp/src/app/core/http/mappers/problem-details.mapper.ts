@@ -41,7 +41,7 @@ function describe(response: HttpErrorResponse, problem: ProblemDetails): string 
   const returned = `The Quotes API returned ${status}${statusText ? ` ${statusText}` : ''}.`;
 
   if (status === 0) {
-    return 'Could not reach the Quotes API. Make sure it is running on http://localhost:5029.';
+    return 'Could not reach the Quotes API. Please try again in a moment.';
   }
   if (status < 400) {
     return 'The Quotes API sent a response that could not be read.';
