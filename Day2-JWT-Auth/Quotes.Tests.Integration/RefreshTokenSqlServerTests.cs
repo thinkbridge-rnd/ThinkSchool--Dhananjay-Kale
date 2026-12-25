@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Quotes.Tests.Integration.Support;
 using QuotesApi.Auth;
 using QuotesApi.Data;
@@ -109,6 +110,51 @@ public sealed class RefreshTokenSqlServerTests
         }
     }
 
+    [Fact]
+    public async Task ReusingRotatedToken_OnSqlServer_LogsSecurityEventWithoutExposingToken()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync(_fixture);
+        using var factory = new IntegrationWebApplicationFactory(database.ConnectionString);
+        using var client = factory.CreateClient();
+
+        var tokenA = await LoginAsync(client);
+        var (rotationStatus, tokenB) = await RefreshAsync(client, tokenA);
+        Assert.Equal(HttpStatusCode.OK, rotationStatus);
+        Assert.False(string.IsNullOrWhiteSpace(tokenB));
+        Assert.NotEqual(tokenA, tokenB);
+
+        await using var scope = factory.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var tokenService = scope.ServiceProvider.GetRequiredService<TokenService>();
+
+        var tokenAHash = TokenService.HashRefreshToken(tokenA);
+        var rowA = await dbContext.RefreshTokens.AsNoTracking()
+            .Where(token => token.Token == tokenAHash)
+            .Select(token => new { token.UserId, token.FamilyId })
+            .SingleAsync();
+
+        using var loggerFactory = new CapturingLoggerFactory();
+        var refreshTokenService = new RefreshTokenService(
+            dbContext,
+            tokenService,
+            factory.Clock,
+            loggerFactory);
+
+        // Token A was already rotated above, so presenting it again is reuse.
+        var result = await refreshTokenService.RefreshAsync(tokenA, CancellationToken.None);
+
+        Assert.Equal(RefreshOutcome.ReuseDetected, result.Outcome);
+        Assert.Null(result.Tokens);
+
+        var entry = Assert.Single(loggerFactory.Entries);
+        Assert.Equal(LogLevel.Warning, entry.Level);
+        Assert.Equal(4001, entry.EventId.Id);
+        Assert.Contains($"UserId: {rowA.UserId},", entry.Message);
+        Assert.Contains($"FamilyId: {rowA.FamilyId}", entry.Message);
+        Assert.DoesNotContain(tokenA, entry.Message);
+        Assert.DoesNotContain(tokenAHash, entry.Message, StringComparison.OrdinalIgnoreCase);
+    }
+
     private static async Task<RefreshTokenRow> FindAsync(ApplicationDbContext dbContext, string rawToken)
     {
         var hash = TokenService.HashRefreshToken(rawToken);
@@ -146,4 +192,37 @@ public sealed class RefreshTokenSqlServerTests
         DateTime ExpiresAt,
         DateTime? RevokedAt,
         string? ReplacedByToken);
+
+    private sealed record LogEntry(LogLevel Level, EventId EventId, string Message);
+
+    // Records every log written through the loggers it creates.
+    private sealed class CapturingLoggerFactory : ILoggerFactory
+    {
+        public List<LogEntry> Entries { get; } = [];
+
+        public ILogger CreateLogger(string categoryName) => new CapturingLogger(Entries);
+
+        public void AddProvider(ILoggerProvider provider)
+        {
+        }
+
+        public void Dispose()
+        {
+        }
+    }
+
+    private sealed class CapturingLogger(List<LogEntry> entries) : ILogger
+    {
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
+        public bool IsEnabled(LogLevel logLevel) => true;
+
+        public void Log<TState>(
+            LogLevel logLevel,
+            EventId eventId,
+            TState state,
+            Exception? exception,
+            Func<TState, Exception?, string> formatter) =>
+            entries.Add(new LogEntry(logLevel, eventId, formatter(state, exception)));
+    }
 }

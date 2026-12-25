@@ -26,4 +26,28 @@
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0-rc.3.26522.148" />
   </ItemGroup>
 
+    <Target Name="BuildSqlServerMigrationsAssembly" AfterTargets="Build">
+    <MSBuild
+      Condition="!Exists('$(MSBuildProjectDirectory)\..\QuotesApi.SqlServerMigrations\obj\project.assets.json')"
+      Projects="$(MSBuildProjectDirectory)\..\QuotesApi.SqlServerMigrations\QuotesApi.SqlServerMigrations.csproj"
+      Targets="Restore"
+      Properties="Configuration=$(Configuration);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())"
+      RemoveProperties="TargetFramework" />
+
+    <MSBuild
+      Projects="$(MSBuildProjectDirectory)\..\QuotesApi.SqlServerMigrations\QuotesApi.SqlServerMigrations.csproj"
+      Targets="Build"
+      Properties="Configuration=$(Configuration);TargetFramework=$(TargetFramework);BuildProjectReferences=false" />
+
+    <Copy
+      SourceFiles="$(MSBuildProjectDirectory)\..\QuotesApi.SqlServerMigrations\bin\$(Configuration)\net10.0\QuotesApi.SqlServerMigrations.dll"
+      DestinationFolder="$(TargetDir)" />
+  </Target>
+
+  <Target Name="CopySqlServerMigrationsAssemblyToPublish" AfterTargets="Publish">
+    <Copy
+      SourceFiles="$(MSBuildProjectDirectory)\..\QuotesApi.SqlServerMigrations\bin\$(Configuration)\net10.0\QuotesApi.SqlServerMigrations.dll"
+      DestinationFolder="$(PublishDir)" />
+  </Target>
+
 </Project>

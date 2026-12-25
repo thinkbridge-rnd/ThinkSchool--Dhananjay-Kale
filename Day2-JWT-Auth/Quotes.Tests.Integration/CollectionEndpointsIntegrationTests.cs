@@ -12,8 +12,35 @@ namespace Quotes.Tests.Integration;
 /// collection endpoint, so persisted state is read through the DbContext.
 /// Missing-scope and missing-token cases are in AuthorizationIntegrationTests.
 /// </summary>
-public sealed class CollectionEndpointsIntegrationTests
+[Collection("SQL Server collection")]
+public sealed class CollectionEndpointsIntegrationTests : IAsyncLifetime
 {
+    private readonly MsSqlContainerFixture _fixture;
+    private SqlServerTestDatabase? _database;
+    private IntegrationWebApplicationFactory? _factory;
+
+    public CollectionEndpointsIntegrationTests(MsSqlContainerFixture fixture)
+    {
+        _fixture = fixture;
+    }
+
+    public async Task InitializeAsync()
+    {
+        _database = await SqlServerTestDatabase.CreateAsync(_fixture);
+
+        _factory = new IntegrationWebApplicationFactory(
+            _database.ConnectionString);
+    }
+
+    public async Task DisposeAsync()
+    {
+        _factory?.Dispose();
+
+        if (_database is not null)
+        {
+            await _database.DisposeAsync();
+        }
+    }
     private const string DomainProblemTitle = "Invalid collection operation.";
 
     // ---- POST /api/collections ------------------------------------------------
@@ -21,7 +48,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [Fact]
     public async Task CreateCollection_WithValidName_ReturnsCreatedOwnedByCaller()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
 
@@ -45,7 +72,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [Fact]
     public async Task CreateCollection_IgnoresClientSuppliedOwnerId()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
 
@@ -61,7 +88,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [InlineData(81)]
     public async Task CreateCollection_WithInvalidNameLength_ReturnsProblemDetailsAndNoRow(int length)
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
 
@@ -79,7 +106,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [InlineData("{\"name\":null}")]
     public async Task CreateCollection_WithMissingName_ReturnsValidationProblem(string json)
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
 
@@ -94,7 +121,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [Fact]
     public async Task AddCollectionItem_WithExistingQuote_ReturnsOkWithFakeClockTimestamp()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
         var first = await client.CreateQuoteAsync(author: "First");
@@ -120,7 +147,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [Fact]
     public async Task AddCollectionItem_WhenAlreadyPresent_ReturnsProblemDetailsAndKeepsSingleRow()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
         var quote = await client.CreateQuoteAsync();
@@ -139,7 +166,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [InlineData(-1)]
     public async Task AddCollectionItem_WithNonPositiveQuoteId_ReturnsProblemDetails(int quoteId)
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
         var collection = await client.CreateCollectionAsync();
@@ -154,7 +181,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [Fact]
     public async Task AddCollectionItem_WhenCollectionHasFiftyItems_ReturnsProblemDetails()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
         var collection = await client.CreateCollectionAsync();
@@ -178,7 +205,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [Fact]
     public async Task AddCollectionItem_ToNonexistentCollection_ReturnsNotFound()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
         var quote = await client.CreateQuoteAsync();
@@ -194,7 +221,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [Fact]
     public async Task RemoveCollectionItem_WhenPresent_ReturnsNoContentAndDeletesOnlyThatItem()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
         var keep = await client.CreateQuoteAsync(author: "Keep");
@@ -213,7 +240,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [Fact]
     public async Task RemoveCollectionItem_WhenNotInCollection_ReturnsProblemDetails()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
         var inCollection = await client.CreateQuoteAsync();
@@ -231,7 +258,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [Fact]
     public async Task RemoveCollectionItem_FromNonexistentCollection_ReturnsNotFound()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
 
@@ -245,7 +272,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [Fact]
     public async Task AddCollectionItem_AsDifferentUser_ReturnsForbiddenAndLeavesCollectionUnchanged()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (owner, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = owner;
         var quote = await owner.CreateQuoteAsync();
@@ -263,7 +290,7 @@ public sealed class CollectionEndpointsIntegrationTests
     [Fact]
     public async Task RemoveCollectionItem_AsDifferentUser_ReturnsForbiddenAndItemRemains()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (owner, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = owner;
         var quote = await owner.CreateQuoteAsync();
