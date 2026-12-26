@@ -3,12 +3,14 @@ using System.Net.Http.Json;
 
 namespace QuotesApi.Tests;
 
-public class CancellationEndpointTests
+[Collection("SQL Server collection")]
+public class CancellationEndpointTests(MsSqlContainerFixture sqlServer)
 {
     [Fact]
     public async Task CreateCollection_WhenCancelled_CancelsAddOperation()
     {
         using var factory = new CancellationWebApplicationFactory(
+            sqlServer,
             CancellationPoint.Add);
 
         using var client = factory.CreateClient();
@@ -31,6 +33,7 @@ public class CancellationEndpointTests
     public async Task AddItem_WhenLookupIsCancelled_CancelsGetByIdOperation()
     {
         using var factory = new CancellationWebApplicationFactory(
+            sqlServer,
             CancellationPoint.GetById);
 
         using var client = factory.CreateClient();
@@ -52,6 +55,7 @@ public class CancellationEndpointTests
     public async Task AddItem_WhenUpdateIsCancelled_CancelsUpdateOperation()
     {
         using var factory = new CancellationWebApplicationFactory(
+            sqlServer,
             CancellationPoint.Update);
 
         using var client = factory.CreateClient();
@@ -73,6 +77,7 @@ public class CancellationEndpointTests
     public async Task DeleteItem_WhenLookupIsCancelled_CancelsGetByIdOperation()
     {
         using var factory = new CancellationWebApplicationFactory(
+            sqlServer,
             CancellationPoint.GetById);
 
         using var client = factory.CreateClient();
@@ -93,6 +98,7 @@ public class CancellationEndpointTests
     public async Task DeleteItem_WhenUpdateIsCancelled_CancelsUpdateOperation()
     {
         using var factory = new CancellationWebApplicationFactory(
+            sqlServer,
             CancellationPoint.Update);
 
         using var client = factory.CreateClient();

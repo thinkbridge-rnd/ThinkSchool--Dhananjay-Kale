@@ -11,13 +11,14 @@ using QuotesApi.Models;
 
 namespace QuotesApi.Tests;
 
-public sealed class RefreshTokenRaceTests
+[Collection("SQL Server collection")]
+public sealed class RefreshTokenRaceTests(MsSqlContainerFixture sqlServer)
 {
     [Fact]
     public async Task Refresh_WhenUserIsDeletedAfterTokenLookup_Returns401()
     {
         var interceptor = new DeleteUserBeforeLookupInterceptor();
-        using var factory = new CustomWebApplicationFactory
+        using var factory = new CustomWebApplicationFactory(sqlServer)
         {
             CommandInterceptor = interceptor
         };
@@ -42,7 +43,7 @@ public sealed class RefreshTokenRaceTests
     public async Task Refresh_WhenAnotherRequestConsumesToken_RejectsAndRevokesFamily()
     {
         var interceptor = new SimulateConcurrentRefreshInterceptor();
-        using var factory = new CustomWebApplicationFactory
+        using var factory = new CustomWebApplicationFactory(sqlServer)
         {
             CommandInterceptor = interceptor
         };
@@ -132,13 +133,13 @@ public sealed class RefreshTokenRaceTests
         {
             if (Volatile.Read(ref _armed) == 1 &&
                 command.CommandText.Contains(
-                    "FROM \"Users\"",
+                    "FROM [Users]",
                     StringComparison.OrdinalIgnoreCase) &&
                 Interlocked.Exchange(ref _armed, 0) == 1)
             {
                 await using var deleteCommand = command.Connection!.CreateCommand();
                 deleteCommand.Transaction = command.Transaction;
-                deleteCommand.CommandText = "DELETE FROM \"Users\"";
+                deleteCommand.CommandText = "DELETE FROM [Users]";
                 await deleteCommand.ExecuteNonQueryAsync(cancellationToken);
                 WasTriggered = true;
             }
@@ -163,9 +164,12 @@ public sealed class RefreshTokenRaceTests
                 InterceptionResult<int> result,
                 CancellationToken cancellationToken = default)
         {
-            var tokenHash = command.CommandText.Contains(
-                "UPDATE \"RefreshTokens\"",
-                StringComparison.OrdinalIgnoreCase)
+            // EF Core on SQL Server: UPDATE [r] SET ... FROM [RefreshTokens] AS [r] ...
+            var tokenHash =
+                command.CommandText.StartsWith("UPDATE ", StringComparison.OrdinalIgnoreCase) &&
+                command.CommandText.Contains(
+                    "FROM [RefreshTokens]",
+                    StringComparison.OrdinalIgnoreCase)
                 ? Interlocked.Exchange(ref _tokenHash, null)
                 : null;
             if (tokenHash is not null)
@@ -174,19 +178,19 @@ public sealed class RefreshTokenRaceTests
                 updateCommand.Transaction = command.Transaction;
                 updateCommand.CommandText =
                     """
-                    UPDATE "RefreshTokens"
-                    SET "RevokedAt" = CURRENT_TIMESTAMP,
-                        "ReplacedByToken" = $replacement
-                    WHERE "Token" = $tokenHash
+                    UPDATE [RefreshTokens]
+                    SET [RevokedAt] = SYSUTCDATETIME(),
+                        [ReplacedByToken] = @replacement
+                    WHERE [Token] = @tokenHash
                     """;
 
                 var replacementParameter = updateCommand.CreateParameter();
-                replacementParameter.ParameterName = "$replacement";
+                replacementParameter.ParameterName = "@replacement";
                 replacementParameter.Value = "concurrent-winner";
                 updateCommand.Parameters.Add(replacementParameter);
 
                 var tokenParameter = updateCommand.CreateParameter();
-                tokenParameter.ParameterName = "$tokenHash";
+                tokenParameter.ParameterName = "@tokenHash";
                 tokenParameter.Value = tokenHash;
                 updateCommand.Parameters.Add(tokenParameter);
 

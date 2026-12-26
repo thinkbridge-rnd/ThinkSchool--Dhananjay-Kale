@@ -3,6 +3,8 @@ using System.Net.Http.Json;
 using Microsoft.EntityFrameworkCore;
 using Quotes.Tests.Integration.Support;
 using QuotesApi.Contracts;
+using Microsoft.Extensions.Logging.Abstractions;
+using QuotesApi.Repositories;
 
 namespace Quotes.Tests.Integration;
 
@@ -11,14 +13,41 @@ namespace Quotes.Tests.Integration;
 /// quotes.write scope (401/403 cases live in AuthorizationIntegrationTests).
 /// Every test has its own factory, database and HttpClient.
 /// </summary>
-public sealed class QuoteEndpointsIntegrationTests
+[Collection("SQL Server collection")]
+public sealed class QuoteEndpointsIntegrationTests : IAsyncLifetime
 {
+    private readonly MsSqlContainerFixture _fixture;
+    private SqlServerTestDatabase? _database;
+    private IntegrationWebApplicationFactory? _factory;
+
+    public QuoteEndpointsIntegrationTests(MsSqlContainerFixture fixture)
+    {
+        _fixture = fixture;
+    }
+
+    public async Task InitializeAsync()
+    {
+        _database = await SqlServerTestDatabase.CreateAsync(_fixture);
+
+        _factory = new IntegrationWebApplicationFactory(
+            _database.ConnectionString);
+    }
+
+    public async Task DisposeAsync()
+    {
+        _factory?.Dispose();
+
+        if (_database is not null)
+        {
+            await _database.DisposeAsync();
+        }
+    }
     // ---- GET /api/quotes ----------------------------------------------------
 
     [Fact]
     public async Task GetQuotes_WithEmptyDatabase_ReturnsEmptyFirstPage()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var client = factory.CreateClient(); // anonymous
 
         var response = await client.GetAsync("/api/quotes");
@@ -34,7 +63,7 @@ public sealed class QuoteEndpointsIntegrationTests
     [Fact]
     public async Task GetQuotes_WithPageAndSize_ReturnsRequestedSliceInIdOrder()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (authed, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = authed;
         await authed.CreateQuoteAsync(author: "First");
@@ -56,7 +85,7 @@ public sealed class QuoteEndpointsIntegrationTests
     [InlineData("size=101", "size")]
     public async Task GetQuotes_WithInvalidPaging_ReturnsValidationProblem(string query, string field)
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var client = factory.CreateClient();
 
         var response = await client.GetAsync($"/api/quotes?{query}");
@@ -69,7 +98,7 @@ public sealed class QuoteEndpointsIntegrationTests
     [Fact]
     public async Task GetQuoteById_WithExistingQuote_ReturnsQuote()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (authed, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = authed;
         var created = await authed.CreateQuoteAsync("Ada Lovelace", "That brain of mine is something more than merely mortal.");
@@ -84,7 +113,7 @@ public sealed class QuoteEndpointsIntegrationTests
     [Fact]
     public async Task GetQuoteById_WithMissingId_Returns404()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var client = factory.CreateClient();
 
         var response = await client.GetAsync($"/api/quotes/{int.MaxValue}");
@@ -98,8 +127,8 @@ public sealed class QuoteEndpointsIntegrationTests
     [Fact]
     public async Task CreateQuote_WithValidData_Returns201Created()
     {
-        // Arrange: real host, private SQLite database, real login.
-        using var factory = new IntegrationWebApplicationFactory();
+        // Arrange: real host, private SQL Server database, real login.
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
 
@@ -132,7 +161,7 @@ public sealed class QuoteEndpointsIntegrationTests
     public async Task CreateQuote_WithInvalidAuthor_Returns400ProblemDetails()
     {
         // Arrange
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
 
@@ -154,7 +183,7 @@ public sealed class QuoteEndpointsIntegrationTests
     [Fact]
     public async Task CreateQuote_WithInvalidText_ReturnsValidationProblemAndNoRow()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
 
@@ -171,7 +200,7 @@ public sealed class QuoteEndpointsIntegrationTests
     [Fact]
     public async Task UpdateQuote_WithValidToken_ChangesAuthor()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
         var created = await client.CreateQuoteAsync();
@@ -191,7 +220,7 @@ public sealed class QuoteEndpointsIntegrationTests
     [Fact]
     public async Task UpdateQuote_WithInvalidAuthor_ReturnsValidationProblemAndKeepsAuthor()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
         var created = await client.CreateQuoteAsync(author: "Original Author");
@@ -207,7 +236,7 @@ public sealed class QuoteEndpointsIntegrationTests
     [Fact]
     public async Task UpdateQuote_WithMissingId_ReturnsNotFound()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
 
@@ -221,7 +250,7 @@ public sealed class QuoteEndpointsIntegrationTests
     [Fact]
     public async Task DeleteQuote_WithValidToken_SoftDeletesQuote()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
         var created = await client.CreateQuoteAsync();
@@ -247,12 +276,102 @@ public sealed class QuoteEndpointsIntegrationTests
     [Fact]
     public async Task DeleteQuote_WithMissingId_ReturnsNotFound()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;
 
         var response = await client.DeleteAsync($"/api/quotes/{int.MaxValue}");
 
         await response.AssertProblemAsync(HttpStatusCode.NotFound);
+    }
+    [Fact]
+    public async Task UpdateQuoteText_ThroughEfCore_Throws()
+    {
+        var factory = _factory!;
+        var (client, _) = await factory.CreateAuthenticatedClientAsync();
+        using var disposeAtEnd = client;
+
+        var created = await client.CreateQuoteAsync(
+            author: "Original Author",
+            text: "Original text");
+
+        await factory.WithDbContextAsync(async db =>
+        {
+            var quote = await db.Quotes.SingleAsync(item => item.Id == created.Id);
+
+            db.Entry(quote).Property(item => item.Text).CurrentValue = "Changed text";
+
+            await Assert.ThrowsAsync<InvalidOperationException>(
+                () => db.SaveChangesAsync());
+        });
+    }
+    [Fact]
+    public async Task QuoteRepository_IgnoresSoftDeletedQuotes()
+    {
+        var factory = _factory!;
+        var (client, _) = await factory.CreateAuthenticatedClientAsync();
+        using var disposeAtEnd = client;
+
+        var created = await client.CreateQuoteAsync();
+
+        var results = await factory.WithDbContextAsync(async db =>
+        {
+            var repository = new QuoteRepository(
+                db,
+                NullLogger<QuoteRepository>.Instance);
+
+            var firstDelete = await repository.DeleteAsync(
+                created.Id, CancellationToken.None);
+
+            var fetched = await repository.GetByIdAsync(
+                created.Id, CancellationToken.None);
+
+            var updated = await repository.UpdateAuthorAsync(
+                created.Id, "New Author", CancellationToken.None);
+
+            var secondDelete = await repository.DeleteAsync(
+                created.Id, CancellationToken.None);
+
+            return (firstDelete, fetched, updated, secondDelete);
+        });
+
+        Assert.True(results.firstDelete);
+        Assert.Null(results.fetched);
+        Assert.Null(results.updated);
+        Assert.False(results.secondDelete);
+    }
+    [Fact]
+    public async Task QuoteRepository_InvalidAuthorUpdate_DoesNotChangeSavedAuthor()
+    {
+        var factory = _factory!;
+        var (client, _) = await factory.CreateAuthenticatedClientAsync();
+        using var disposeAtEnd = client;
+
+        var created = await client.CreateQuoteAsync(
+            author: "Original Author",
+            text: "Original text");
+
+        var result = await factory.WithDbContextAsync(async db =>
+        {
+            var repository = new QuoteRepository(
+                db,
+                NullLogger<QuoteRepository>.Instance);
+
+            return await repository.UpdateAuthorAsync(
+                created.Id,
+                new string('A', 201),
+                CancellationToken.None);
+        });
+
+        Assert.NotNull(result);
+        Assert.False(result.IsSuccess);
+
+        var savedAuthor = await factory.WithDbContextAsync(db =>
+            db.Quotes
+                .Where(item => item.Id == created.Id)
+                .Select(item => item.Author)
+                .SingleAsync());
+
+        Assert.Equal("Original Author", savedAuthor);
     }
 }

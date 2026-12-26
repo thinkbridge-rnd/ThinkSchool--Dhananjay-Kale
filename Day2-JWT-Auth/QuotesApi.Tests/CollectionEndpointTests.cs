@@ -10,16 +10,20 @@ using QuotesApi.Auth;
 
 namespace QuotesApi.Tests;
 
+[Collection("SQL Server collection")]
 public class CollectionEndpointTests
     : IClassFixture<CustomWebApplicationFactory>
 {
     private readonly HttpClient _client;
     private readonly CustomWebApplicationFactory _factory;
+    private readonly MsSqlContainerFixture _sqlServer;
 
     public CollectionEndpointTests(
-        CustomWebApplicationFactory factory)
+        CustomWebApplicationFactory factory,
+        MsSqlContainerFixture sqlServer)
     {
         _factory = factory;
+        _sqlServer = sqlServer;
         // _client = factory.CreateClient();
     }
 
@@ -130,7 +134,8 @@ public class CollectionEndpointTests
     [Fact]
     public async Task AddItem_WhenRequestIsCancelled_CancelsRepositoryOperation()
     {
-        await using var factory = new CancellationWebApplicationFactory(CancellationPoint.GetById);
+        await using var factory = new CancellationWebApplicationFactory(
+            _sqlServer, CancellationPoint.GetById);
         using var client = await factory.CreateAuthenticatedClientAsync();
         using var cancellationTokenSource = new CancellationTokenSource();
 

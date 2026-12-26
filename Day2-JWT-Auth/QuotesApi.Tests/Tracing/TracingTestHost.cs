@@ -49,7 +49,7 @@ public sealed class SimulatedDatabaseException(string message) : Exception(messa
 
 public sealed class TracingTestHost : IDisposable
 {
-    private readonly CustomWebApplicationFactory _baseFactory = new();
+    private readonly CustomWebApplicationFactory _baseFactory;
 
     public CollectingProcessor Processor { get; } = new();
 
@@ -58,10 +58,14 @@ public sealed class TracingTestHost : IDisposable
     public WebApplicationFactory<global::Program> Factory { get; }
 
     public TracingTestHost(
+        MsSqlContainerFixture sqlServer,
         IDictionary<string, string?>? settings = null,
         DbCommandInterceptor? interceptor = null)
     {
-        _baseFactory.CommandInterceptor = interceptor;
+        _baseFactory = new CustomWebApplicationFactory(sqlServer)
+        {
+            CommandInterceptor = interceptor
+        };
 
         Factory = _baseFactory.WithWebHostBuilder(builder =>
         {

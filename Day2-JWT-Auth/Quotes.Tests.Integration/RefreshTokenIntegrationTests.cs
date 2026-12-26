@@ -7,12 +7,39 @@ using QuotesApi.Contracts;
 namespace Quotes.Tests.Integration;
 
 /// <summary>
-/// POST /api/auth/refresh on SQLite (runs without Docker). Refresh-token times
+/// POST /api/auth/refresh on SQL Server (needs Docker). Refresh-token times
 /// come from IClock, so expiry is driven by the factory's FakeClock.
 /// The parallel-race case stays in RefreshTokenSqlServerTests.
 /// </summary>
-public sealed class RefreshTokenIntegrationTests
+[Collection("SQL Server collection")]
+public sealed class RefreshTokenIntegrationTests : IAsyncLifetime
 {
+    private readonly MsSqlContainerFixture _fixture;
+    private SqlServerTestDatabase? _database;
+    private IntegrationWebApplicationFactory? _factory;
+
+    public RefreshTokenIntegrationTests(MsSqlContainerFixture fixture)
+    {
+        _fixture = fixture;
+    }
+
+    public async Task InitializeAsync()
+    {
+        _database = await SqlServerTestDatabase.CreateAsync(_fixture);
+
+        _factory = new IntegrationWebApplicationFactory(
+            _database.ConnectionString);
+    }
+
+    public async Task DisposeAsync()
+    {
+        _factory?.Dispose();
+
+        if (_database is not null)
+        {
+            await _database.DisposeAsync();
+        }
+    }
     private static async Task<RefreshResponse> RefreshOkAsync(HttpClient client, string token)
     {
         var response = await client.RefreshAsync(token);
@@ -23,7 +50,7 @@ public sealed class RefreshTokenIntegrationTests
     [Fact]
     public async Task Refresh_WithActiveToken_RotatesAndLinksReplacement()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var client = factory.CreateClient();
         var login = await client.LoginAsync();
         factory.Clock.Advance(TimeSpan.FromHours(1));
@@ -48,7 +75,7 @@ public sealed class RefreshTokenIntegrationTests
     [Fact]
     public async Task Refresh_IssuedAccessToken_AuthorizesProtectedEndpoint()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var client = factory.CreateClient();
         var login = await client.LoginAsync();
         var refreshed = await RefreshOkAsync(client, login.RefreshToken);
@@ -62,7 +89,7 @@ public sealed class RefreshTokenIntegrationTests
     [Fact]
     public async Task Refresh_AfterSuccessfulRotation_RejectsOldTokenAndRevokesFamily()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var client = factory.CreateClient();
         var tokenA = (await client.LoginAsync()).RefreshToken;
         var tokenB = (await RefreshOkAsync(client, tokenA)).RefreshToken;
@@ -95,7 +122,7 @@ public sealed class RefreshTokenIntegrationTests
     [Fact]
     public async Task Refresh_ReuseInOneFamily_LeavesOtherSessionsUsable()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var client = factory.CreateClient();
         await factory.CreateUserAsync(TestData.SecondUserEmail, TestData.SecondUserPassword);
 
@@ -117,7 +144,7 @@ public sealed class RefreshTokenIntegrationTests
     [InlineData("stored-hash")]
     public async Task Refresh_WithUnrecognisedToken_ReturnsUnauthorizedAndChangesNothing(string kind)
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var client = factory.CreateClient();
         var login = await client.LoginAsync();
 
@@ -137,7 +164,7 @@ public sealed class RefreshTokenIntegrationTests
     [Fact]
     public async Task Refresh_AtSevenDayExpiry_ReturnsUnauthorizedWithoutRevoking()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var client = factory.CreateClient();
         var login = await client.LoginAsync();
 
@@ -154,7 +181,7 @@ public sealed class RefreshTokenIntegrationTests
     [Fact]
     public async Task Refresh_OneTickBeforeExpiry_Succeeds()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var client = factory.CreateClient();
         var login = await client.LoginAsync();
 
@@ -166,7 +193,7 @@ public sealed class RefreshTokenIntegrationTests
     [Fact]
     public async Task Refresh_WithEmptyToken_ReturnsValidationProblem()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var client = factory.CreateClient();
 
         var response = await client.RefreshAsync("");

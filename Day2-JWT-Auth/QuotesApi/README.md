@@ -5,16 +5,46 @@ The .NET 10 Quotes API supports quote CRUD and pagination under `/api/quotes`, p
 ## Requirements
 
 - .NET 10 SDK
+- SQL Server (the only supported database)
+- Docker, for the SQL Server-backed tests only
 
 ## Run
 
 From the repository root:
 
 ```sh
-dotnet run --project Day_2/QuotesApi/QuotesApi.csproj --launch-profile http
+dotnet run --project Day2-JWT-Auth/QuotesApi/QuotesApi.csproj --launch-profile http
 ```
 
-The application uses SQLite and applies EF Core migrations at startup. Its database path is configured in `appsettings.json`; OpenAPI is enabled in Development.
+OpenAPI is enabled in Development. Set up the database (below) and the JWT key first, or the app will not start.
+
+## Database (SQL Server)
+
+| Key | Environment variable | Default |
+|---|---|---|
+| `DatabaseProvider` | `DatabaseProvider` | `SqlServer` in `appsettings.json`; no other value is accepted |
+| `ConnectionStrings:Quotes` | `ConnectionStrings__Quotes` | none: you must set it |
+
+The connection string is not in `appsettings.json`, because it can contain a password. For local development, from the repository root:
+
+```sh
+dotnet user-secrets set "ConnectionStrings:Quotes" "Server=localhost;Database=<your database>;Trusted_Connection=True;TrustServerCertificate=True" --project Day2-JWT-Auth/QuotesApi/QuotesApi.csproj
+```
+
+`TrustServerCertificate=True` is for local servers only. In other environments, set `ConnectionStrings__Quotes`.
+
+- **Fail fast:** if the provider is missing or unsupported, or the connection string is missing, startup stops with an error that names the setting. There is no fallback database.
+- **Migrations run at startup** against the configured database, so check the connection string before you start the app.
+- **Migrations live in `../QuotesApi.SqlServerMigrations`.** Building or publishing `QuotesApi` copies `QuotesApi.SqlServerMigrations.dll` next to the app, which loads it at startup.
+- **Connection retries** for transient errors (`EnableRetryOnFailure`) are not configured.
+
+To add a migration, from `Day2-JWT-Auth`, set `QUOTES_SQLSERVER_CONNECTION_STRING` (used only by the EF Core tools) and run:
+
+```sh
+dotnet ef migrations add <Name> --project QuotesApi.SqlServerMigrations --startup-project QuotesApi.SqlServerMigrations
+```
+
+SQLite was the default until December 2026. An old local `quotes.db` is no longer read, and its data is not copied to SQL Server.
 
 ## Authentication (JWT)
 
@@ -25,10 +55,10 @@ The application uses SQLite and applies EF Core migrations at startup. Its datab
 The signing key is read from `Jwt:Key` and is never stored in `appsettings.json` or code. It must be at least 32 bytes (256 bits), or the app will not start. From the repository root:
 
 ```sh
-dotnet user-secrets set "Jwt:Key" "<at least 32 random characters>" --project Day_2/QuotesApi/QuotesApi.csproj
+dotnet user-secrets set "Jwt:Key" "<at least 32 random characters>" --project Day2-JWT-Auth/QuotesApi/QuotesApi.csproj
 # Development only: creates this user (password stored as a BCrypt hash) at startup
-dotnet user-secrets set "SeedUser:Email" "user@example.com" --project Day_2/QuotesApi/QuotesApi.csproj
-dotnet user-secrets set "SeedUser:Password" "<your development password>" --project Day_2/QuotesApi/QuotesApi.csproj
+dotnet user-secrets set "SeedUser:Email" "user@example.com" --project Day2-JWT-Auth/QuotesApi/QuotesApi.csproj
+dotnet user-secrets set "SeedUser:Password" "<your development password>" --project Day2-JWT-Auth/QuotesApi/QuotesApi.csproj
 ```
 
 In other environments, set the `Jwt__Key` environment variable. Issuer, audience and the access-token lifetime (15 minutes) are in `appsettings.json`. The 7-day refresh-token lifetime is fixed in code (`TokenService.RefreshTokenLifetime`).
@@ -105,9 +135,17 @@ Replace the token placeholders with locally generated tokens. Never include real
 
 ## Tests
 
+From the repository root:
+
 ```sh
-dotnet test Day_2/QuotesApi.Tests/QuotesApi.Tests.csproj
+dotnet test Day2-JWT-Auth/Quotes.Tests.Unit/Quotes.Tests.Unit.csproj                 # no database
+dotnet test Day2-JWT-Auth/QuotesApi.Tests/QuotesApi.Tests.csproj                     # needs Docker
+dotnet test Day2-JWT-Auth/Quotes.Tests.Integration/Quotes.Tests.Integration.csproj   # needs Docker
 ```
+
+The last two each start one SQL Server 2022 container through Testcontainers and give every test its own `QuotesTest_...` database. They never use your configured connection string: a guard blocks any other database.
+
+Run them one at a time, because each container needs about 2 GB of memory. For a solution-wide run, add `-m:1`, as `ci.yml` does.
 
 
 ## Quote business rules
@@ -169,5 +207,5 @@ curl http://localhost:5029/api/quotes                   # then open Jaeger, serv
 docker compose -f docker-compose.jaeger.yml down
 ```
 
-Tracing tests: `dotnet test QuotesApi.Tests --filter "FullyQualifiedName~Tracing"`. They need no Jaeger.
+Tracing tests: `dotnet test QuotesApi.Tests --filter "FullyQualifiedName~Tracing"`. They need Docker for SQL Server, but no Jaeger.
 Evidence: `Day4/Submission/OpenTelemetryQuotesApiEvidence.md`.

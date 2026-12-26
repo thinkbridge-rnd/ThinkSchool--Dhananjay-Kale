@@ -1,4 +1,3 @@
-
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using QuotesApi.Data;
@@ -10,9 +9,18 @@ public sealed class SqlServerDesignTimeFactory
 {
     public ApplicationDbContext CreateDbContext(string[] args)
     {
+        var connectionString =
+            Environment.GetEnvironmentVariable("QUOTES_SQLSERVER_CONNECTION_STRING");
+
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            throw new InvalidOperationException(
+                "The QUOTES_SQLSERVER_CONNECTION_STRING environment variable is not set.");
+        }
+
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()
             .UseSqlServer(
-                "Server=localhost;Database=QuotesDesignTime;User Id=sa;Password=DesignTime_Password123!;TrustServerCertificate=True",
+                connectionString,
                 sql => sql.MigrationsAssembly("QuotesApi.SqlServerMigrations"))
             .Options;
 

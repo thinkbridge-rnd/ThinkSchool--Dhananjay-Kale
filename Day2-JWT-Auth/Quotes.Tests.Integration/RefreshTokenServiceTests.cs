@@ -5,22 +5,24 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NSubstitute;
+using Quotes.Tests.Integration.Support;
 using QuotesApi.Auth;
 using QuotesApi.Data;
 using QuotesApi.Models;
 
-namespace Quotes.Tests.Unit;
+namespace Quotes.Tests.Integration;
 
 /// <summary>
 /// The refresh-token security workflow, end to end through RefreshTokenService:
 /// login → rotation → reuse → family revocation, plus every rejection path and the
 /// 7-day expiry driven only by the injected FakeClock.
 ///
-/// Real collaborators: TokenService (hashing, CSPRNG tokens) and EF Core on SQLite
-/// :memory: (transaction + conditional UPDATE). Substituted with NSubstitute: the
+/// Real collaborators: TokenService (hashing, CSPRNG tokens) and EF Core on SQL
+/// Server (transaction + conditional UPDATE). Substituted with NSubstitute: the
 /// logger, which is where the security event leaves the service.
 /// </summary>
-public class RefreshTokenServiceTests
+[Collection("SQL Server collection")]
+public sealed class RefreshTokenServiceTests(MsSqlContainerFixture sqlServer)
 {
     // Far from real time on purpose: if the service read DateTime.UtcNow instead of
     // IClock, every token issued at this instant would already be expired.
@@ -35,9 +37,9 @@ public class RefreshTokenServiceTests
     public async Task StartSessionAsync_AuthenticatedUser_PersistsOnlyHashExpiringSevenDaysFromClock()
     {
         // Arrange
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out _);
 
@@ -59,9 +61,9 @@ public class RefreshTokenServiceTests
     public async Task RefreshAsync_ActiveToken_RotatesAndPersistsSingleUseChain()
     {
         // Arrange
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out var logger);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -96,9 +98,9 @@ public class RefreshTokenServiceTests
     public async Task RefreshAsync_ReplacementToken_CanBeRotatedAgainWithinSameFamily()
     {
         // Arrange
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out _);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -121,9 +123,9 @@ public class RefreshTokenServiceTests
     public async Task RefreshAsync_ConsumedTokenReused_RevokesWholeFamilyAndLogsSecurityEvent()
     {
         // Arrange
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out var logger);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -166,9 +168,9 @@ public class RefreshTokenServiceTests
     public async Task RefreshAsync_AfterReuseDetected_LegitimateReplacementIsRejectedForcingLogin()
     {
         // Arrange
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out _);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -188,9 +190,9 @@ public class RefreshTokenServiceTests
     public async Task RefreshAsync_EarlierTokenInChainReused_RevokesEveryActiveTokenInFamily()
     {
         // Arrange: A → B → C, then A is replayed.
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out _);
         var tokenA = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -211,9 +213,9 @@ public class RefreshTokenServiceTests
     public async Task RefreshAsync_ReuseDetectedInOneFamily_LeavesUsersOtherSessionsActive()
     {
         // Arrange: two independent logins (e.g. laptop and phone) for the same user.
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out _);
         var compromised = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -237,13 +239,13 @@ public class RefreshTokenServiceTests
         // Arrange: between this request's lookup and its conditional UPDATE, another
         // request rotates the same token (simulated by an interceptor on the UPDATE).
         var race = new ConsumeBeforeUpdateInterceptor(replacedBy: "concurrent-winner-hash");
-        await using var database = await SecurityTestDatabase.CreateAsync(race);
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer, race);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out var logger);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
-        race.Arm(login.RefreshTokenHash, clock.UtcNow.UtcDateTime);
+        race.Arm(database, login.RefreshTokenHash, clock.UtcNow.UtcDateTime);
 
         // Act
         var result = await sut.RefreshAsync(login.RefreshToken, CancellationToken.None);
@@ -264,13 +266,13 @@ public class RefreshTokenServiceTests
     {
         // Arrange: the competing request revokes without a replacement (a logout).
         var race = new ConsumeBeforeUpdateInterceptor(replacedBy: null);
-        await using var database = await SecurityTestDatabase.CreateAsync(race);
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer, race);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out var logger);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
-        race.Arm(login.RefreshTokenHash, clock.UtcNow.UtcDateTime);
+        race.Arm(database, login.RefreshTokenHash, clock.UtcNow.UtcDateTime);
 
         // Act
         var result = await sut.RefreshAsync(login.RefreshToken, CancellationToken.None);
@@ -288,13 +290,13 @@ public class RefreshTokenServiceTests
         // Arrange: the row vanishes before the conditional UPDATE (e.g. the user is
         // deleted concurrently and the FK cascade removes their tokens).
         var race = new ConsumeBeforeUpdateInterceptor(replacedBy: null, deleteRow: true);
-        await using var database = await SecurityTestDatabase.CreateAsync(race);
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer, race);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out var logger);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
-        race.Arm(login.RefreshTokenHash, clock.UtcNow.UtcDateTime);
+        race.Arm(database, login.RefreshTokenHash, clock.UtcNow.UtcDateTime);
 
         // Act
         var result = await sut.RefreshAsync(login.RefreshToken, CancellationToken.None);
@@ -316,9 +318,9 @@ public class RefreshTokenServiceTests
     public async Task RefreshAsync_UnknownOrMalformedToken_RejectsAndChangesNothing(string presented)
     {
         // Arrange
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out var logger);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -338,9 +340,9 @@ public class RefreshTokenServiceTests
     public async Task RefreshAsync_StoredHashPresentedInsteadOfRawToken_IsRejected()
     {
         // Arrange: an attacker who leaked the RefreshTokens table only has hashes.
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out _);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -357,9 +359,9 @@ public class RefreshTokenServiceTests
     public async Task RefreshAsync_LoggedOutToken_RejectsWithoutTreatingAsReuse()
     {
         // Arrange: same family holds the logged-out token and an untouched sibling.
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out var logger);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -385,16 +387,11 @@ public class RefreshTokenServiceTests
     public async Task RefreshAsync_UserNoLongerExists_RejectsWithoutConsumingToken()
     {
         // Arrange: a token row whose user id does not exist (user deleted).
-        await using var database = await SecurityTestDatabase.CreateAsync();
-        var clock = new FakeClock(LoginTime);
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
+        var clock = new FakeClock { UtcNow = LoginTime };
         const string raw = "orphaned-raw-token";
-        await using (var seed = database.NewContext())
-        {
-            await seed.Database.ExecuteSqlRawAsync("PRAGMA foreign_keys = OFF;");
-            seed.RefreshTokens.Add(new RefreshToken(
-                TokenService.HashRefreshToken(raw), 999, Guid.NewGuid(), LoginTime.UtcDateTime.Add(Lifetime)));
-            await seed.SaveChangesAsync();
-        }
+        await database.AddOrphanedTokenAsync(new RefreshToken(
+            TokenService.HashRefreshToken(raw), 999, Guid.NewGuid(), LoginTime.UtcDateTime.Add(Lifetime)));
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out _);
 
@@ -411,9 +408,9 @@ public class RefreshTokenServiceTests
     public async Task RevokeAsync_ActiveToken_StampsRevokedAtFromClockAndRejectsSecondLogout()
     {
         // Arrange
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out _);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -435,8 +432,8 @@ public class RefreshTokenServiceTests
     public async Task RevokeAsync_UnknownToken_ReturnsFalse()
     {
         // Arrange
-        await using var database = await SecurityTestDatabase.CreateAsync();
-        var clock = new FakeClock(LoginTime);
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out _);
 
@@ -459,9 +456,9 @@ public class RefreshTokenServiceTests
         long ticksFromExpiry, RefreshOutcome expected)
     {
         // Arrange
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out _);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -480,9 +477,9 @@ public class RefreshTokenServiceTests
     public async Task RefreshAsync_SameTokenAsClockMoves_OutcomeFollowsInjectedClock()
     {
         // Arrange
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out _);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -502,9 +499,9 @@ public class RefreshTokenServiceTests
     public async Task RefreshAsync_ClockYearsBeforeRealTime_UsesInjectedClockNotSystemTime()
     {
         // Arrange: by real system time this 2001 token expired decades ago.
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out _);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -523,9 +520,9 @@ public class RefreshTokenServiceTests
     public async Task RefreshAsync_ReplacementAfterOriginalExpiry_HasItsOwnSevenDayWindow()
     {
         // Arrange: rotate on day 6, then move past the original token's day-7 expiry.
-        await using var database = await SecurityTestDatabase.CreateAsync();
+        await using var database = await SecurityTestDatabase.CreateAsync(sqlServer);
         var user = await database.AddUserAsync("alice@example.com");
-        var clock = new FakeClock(LoginTime);
+        var clock = new FakeClock { UtcNow = LoginTime };
         await using var context = database.NewContext();
         var sut = CreateService(context, clock, out _);
         var login = await sut.StartSessionAsync(user, CancellationToken.None);
@@ -579,18 +576,22 @@ public class RefreshTokenServiceTests
     /// <summary>
     /// Simulates a competing request: just before this request's conditional
     /// UPDATE runs, the same row is revoked (with or without a replacement) or deleted.
+    /// The competing change is committed on its own connection, outside this
+    /// request's open transaction, as a second API request would do it.
     /// </summary>
     private sealed class ConsumeBeforeUpdateInterceptor(string? replacedBy, bool deleteRow = false) : DbCommandInterceptor
     {
+        private SecurityTestDatabase? _database;
         private string? _tokenHash;
         private DateTime _revokedAt;
 
         public bool WasTriggered { get; private set; }
 
-        public void Arm(string tokenHash, DateTime revokedAt)
+        public void Arm(SecurityTestDatabase database, string tokenHash, DateTime revokedAt)
         {
-            _tokenHash = tokenHash;
+            _database = database;
             _revokedAt = revokedAt;
+            _tokenHash = tokenHash;
         }
 
         public override async ValueTask<InterceptionResult<int>> NonQueryExecutingAsync(
@@ -599,43 +600,32 @@ public class RefreshTokenServiceTests
             InterceptionResult<int> result,
             CancellationToken cancellationToken = default)
         {
-            var tokenHash = command.CommandText.Contains("UPDATE \"RefreshTokens\"", StringComparison.Ordinal)
-                ? Interlocked.Exchange(ref _tokenHash, null)
-                : null;
+            // EF Core on SQL Server: UPDATE [r] SET ... FROM [RefreshTokens] AS [r] ...
+            // Exchange disarms first, so the competing UPDATE does not trigger this again.
+            var tokenHash =
+                command.CommandText.StartsWith("UPDATE ", StringComparison.Ordinal) &&
+                command.CommandText.Contains("FROM [RefreshTokens]", StringComparison.Ordinal)
+                    ? Interlocked.Exchange(ref _tokenHash, null)
+                    : null;
 
             if (tokenHash is not null)
             {
-                await using var competing = command.Connection!.CreateCommand();
-                competing.Transaction = command.Transaction;
-                if (deleteRow)
-                {
-                    competing.CommandText = """DELETE FROM "RefreshTokens" WHERE "Token" = $tokenHash""";
-                }
-                else
-                {
-                    competing.CommandText =
-                        """
-                        UPDATE "RefreshTokens"
-                        SET "RevokedAt" = $revokedAt, "ReplacedByToken" = $replacedBy
-                        WHERE "Token" = $tokenHash
-                        """;
-                    AddParameter(competing, "$revokedAt", _revokedAt);
-                    AddParameter(competing, "$replacedBy", (object?)replacedBy ?? DBNull.Value);
-                }
-                AddParameter(competing, "$tokenHash", tokenHash);
+                command.Transaction.Should().NotBeNull("the conditional UPDATE belongs to the rotation transaction");
 
-                WasTriggered = await competing.ExecuteNonQueryAsync(cancellationToken) == 1;
+                await using var competing = _database!.NewContext();
+                var row = competing.RefreshTokens.Where(token => token.Token == tokenHash);
+                var changed = deleteRow
+                    ? await row.ExecuteDeleteAsync(cancellationToken)
+                    : await row.ExecuteUpdateAsync(
+                        setters => setters
+                            .SetProperty(token => token.RevokedAt, (DateTime?)_revokedAt)
+                            .SetProperty(token => token.ReplacedByToken, replacedBy),
+                        cancellationToken);
+
+                WasTriggered = changed == 1;
             }
 
             return result;
-        }
-
-        private static void AddParameter(DbCommand command, string name, object value)
-        {
-            var parameter = command.CreateParameter();
-            parameter.ParameterName = name;
-            parameter.Value = value;
-            command.Parameters.Add(parameter);
         }
     }
 }

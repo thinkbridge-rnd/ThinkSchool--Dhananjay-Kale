@@ -10,9 +10,8 @@ namespace Quotes.Tests.Integration;
 [Collection("SQL Server collection")]
 public sealed class SqlServerIntegrationTests
 {
-    // The SQL Server migration set (QuotesApi.SqlServerMigrations) is separate
-    // from the SQLite one, so it is pinned separately. A deleted or renamed
-    // migration fails this test.
+    // QuotesApi.SqlServerMigrations holds the application's only migration set.
+    // A deleted or renamed migration fails this test.
     private static readonly string[] ExpectedSqlServerMigrations =
     [
         "20261209184550_InitialSqlServer"
@@ -35,7 +34,7 @@ public sealed class SqlServerIntegrationTests
         await factory.WithDbContextAsync(async db =>
         {
             // The app really runs on SQL Server, on this test's own database in the
-            // container. It has not fallen back to SQLite or quotes.db.
+            // container.
             Assert.Equal("Microsoft.EntityFrameworkCore.SqlServer", db.Database.ProviderName);
             var connection = Assert.IsType<SqlConnection>(db.Database.GetDbConnection());
             Assert.Equal(database.Name, connection.Database);
@@ -47,8 +46,8 @@ public sealed class SqlServerIntegrationTests
             Assert.Equal("16", await db.Database.SqlQuery<string>(
                 $"SELECT CAST(SERVERPROPERTY('ProductMajorVersion') AS nvarchar(16)) AS Value").SingleAsync());
 
-            // Migrations come from the SQL Server set configured by AddInfrastructure,
-            // not from the SQLite migrations compiled into QuotesApi.
+            // Migrations come from the separate assembly configured by
+            // AddInfrastructure, not from QuotesApi itself.
             Assert.Equal(
                 "QuotesApi.SqlServerMigrations",
                 db.GetService<IMigrationsAssembly>().Assembly.GetName().Name);

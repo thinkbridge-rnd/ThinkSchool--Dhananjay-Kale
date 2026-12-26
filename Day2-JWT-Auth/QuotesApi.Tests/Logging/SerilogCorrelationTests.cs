@@ -22,7 +22,8 @@ using Serilog.Extensions.Logging;
 
 namespace QuotesApi.Tests.Logging;
 
-public sealed class SerilogCorrelationTests
+[Collection("SQL Server collection")]
+public sealed class SerilogCorrelationTests(MsSqlContainerFixture sqlServer)
 {
     private const string CorrelationId = CorrelationIdLoggingMiddleware.CorrelationIdPropertyName;
     private const string EfCommandCategory = "Microsoft.EntityFrameworkCore.Database.Command";
@@ -32,7 +33,7 @@ public sealed class SerilogCorrelationTests
     [Fact]
     public async Task SuccessfulRequest_AllApplicationLogs_CarryExactHttpContextTraceIdentifier()
     {
-        using var host = new LoggingTestHost();
+        using var host = new LoggingTestHost(sqlServer);
         var client = host.Factory.CreateClient();
 
         var response = await client.GetAsync("/api/quotes");
@@ -59,7 +60,7 @@ public sealed class SerilogCorrelationTests
     [Fact]
     public async Task CorrelationId_IsHttpContextTraceIdentifier_NotActivityTraceId()
     {
-        using var host = new LoggingTestHost();
+        using var host = new LoggingTestHost(sqlServer);
         var client = host.Factory.CreateClient();
 
         await client.GetAsync("/api/quotes");
@@ -81,7 +82,7 @@ public sealed class SerilogCorrelationTests
     [Fact]
     public async Task TwoRequests_GetDistinctCorrelationIds_AndDoNotShareEvents()
     {
-        using var host = new LoggingTestHost();
+        using var host = new LoggingTestHost(sqlServer);
         var client = host.Factory.CreateClient();
 
         await client.GetAsync("/api/quotes?page=1");
@@ -102,7 +103,7 @@ public sealed class SerilogCorrelationTests
     [Fact]
     public async Task LogsOutsideRequests_HaveNoCorrelationId()
     {
-        using var host = new LoggingTestHost();
+        using var host = new LoggingTestHost(sqlServer);
         var client = host.Factory.CreateClient();
         await client.GetAsync("/api/quotes");
 
@@ -117,7 +118,7 @@ public sealed class SerilogCorrelationTests
     [Fact]
     public async Task SuccessfulPost_ProducesAtLeastFiveMeaningfulStructuredLogs()
     {
-        using var host = new LoggingTestHost();
+        using var host = new LoggingTestHost(sqlServer);
         var client = await host.Factory.CreateAuthenticatedClientAsync();
 
         var response = await client.PostAsJsonAsync("/api/quotes",
@@ -156,7 +157,7 @@ public sealed class SerilogCorrelationTests
     [Fact]
     public async Task InvalidPost_LogsFieldOnly_AndStillReturnsValidationProblem()
     {
-        using var host = new LoggingTestHost();
+        using var host = new LoggingTestHost(sqlServer);
         var client = await host.Factory.CreateAuthenticatedClientAsync();
 
         var response = await client.PostAsJsonAsync("/api/quotes",
@@ -177,7 +178,7 @@ public sealed class SerilogCorrelationTests
     [Fact]
     public async Task Logs_DoNotContainPasswordsTokensOrQuoteText()
     {
-        using var host = new LoggingTestHost();
+        using var host = new LoggingTestHost(sqlServer);
         var client = host.Factory.CreateClient();
 
         var login = await client.PostAsJsonAsync("/api/auth/login",
@@ -224,7 +225,7 @@ public sealed class SerilogCorrelationTests
     [Fact]
     public async Task RefreshTokenReuse_LogsSecurityEventWithUserAndFamily()
     {
-        using var host = new LoggingTestHost();
+        using var host = new LoggingTestHost(sqlServer);
         var client = host.Factory.CreateClient();
 
         var login = await client.PostAsJsonAsync("/api/auth/login",
@@ -283,7 +284,7 @@ public sealed class SerilogCorrelationTests
     [Fact]
     public async Task Development_EmitsEfCoreSqlAtDebug_WithCorrelationId()
     {
-        using var host = new LoggingTestHost(); // WebApplicationFactory defaults to Development.
+        using var host = new LoggingTestHost(sqlServer); // WebApplicationFactory defaults to Development.
         var client = host.Factory.CreateClient();
 
         await client.GetAsync("/api/quotes");
@@ -296,7 +297,7 @@ public sealed class SerilogCorrelationTests
     [Fact]
     public async Task Production_DoesNotEmitEfCoreSqlDebugLogs()
     {
-        using var host = new LoggingTestHost("Production");
+        using var host = new LoggingTestHost(sqlServer, "Production");
         var client = host.Factory.CreateClient();
 
         var response = await client.GetAsync("/api/quotes");
@@ -399,13 +400,13 @@ public sealed class SerilogCorrelationTests
         return (sink, serilogLogger, new Logger<CorrelationIdLoggingMiddleware>(factory));
     }
 
-    // Wraps the existing CustomWebApplicationFactory (unchanged) and adds, for
+    // Wraps the existing CustomWebApplicationFactory and adds, for
     // tests only: an in-memory Serilog sink (picked up by ReadFrom.Services) and a
     // startup filter that records HttpContext.TraceIdentifier on the server, so
     // no production response header is needed.
     private sealed class LoggingTestHost : IDisposable
     {
-        private readonly CustomWebApplicationFactory _baseFactory = new();
+        private readonly CustomWebApplicationFactory _baseFactory;
 
         public InMemoryLogSink Sink { get; } = new();
 
@@ -413,8 +414,9 @@ public sealed class SerilogCorrelationTests
 
         public WebApplicationFactory<global::Program> Factory { get; }
 
-        public LoggingTestHost(string? environment = null)
+        public LoggingTestHost(MsSqlContainerFixture sqlServer, string? environment = null)
         {
+            _baseFactory = new CustomWebApplicationFactory(sqlServer);
             Factory = _baseFactory.WithWebHostBuilder(builder =>
             {
                 if (environment is not null)

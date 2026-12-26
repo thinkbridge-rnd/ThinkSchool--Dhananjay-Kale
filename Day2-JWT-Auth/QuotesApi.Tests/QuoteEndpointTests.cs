@@ -8,6 +8,7 @@ using QuotesApi.Repositories;
 
 namespace QuotesApi.Tests;
 
+[Collection("SQL Server collection")]
 public class QuoteEndpointTests
     : IClassFixture<CustomWebApplicationFactory>, IAsyncLifetime
 {

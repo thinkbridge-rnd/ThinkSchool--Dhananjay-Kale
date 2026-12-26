@@ -11,8 +11,35 @@ namespace Quotes.Tests.Integration;
 /// 401 = no or invalid credentials; 403 = valid token without the required scope.
 /// Every rejected request must leave the database unchanged.
 /// </summary>
-public sealed class AuthorizationIntegrationTests
+[Collection("SQL Server collection")]
+public sealed class AuthorizationIntegrationTests : IAsyncLifetime
 {
+    private readonly MsSqlContainerFixture _fixture;
+    private SqlServerTestDatabase? _database;
+    private IntegrationWebApplicationFactory? _factory;
+
+    public AuthorizationIntegrationTests(MsSqlContainerFixture fixture)
+    {
+        _fixture = fixture;
+    }
+
+    public async Task InitializeAsync()
+    {
+        _database = await SqlServerTestDatabase.CreateAsync(_fixture);
+
+        _factory = new IntegrationWebApplicationFactory(
+            _database.ConnectionString);
+    }
+
+    public async Task DisposeAsync()
+    {
+        _factory?.Dispose();
+
+        if (_database is not null)
+        {
+            await _database.DisposeAsync();
+        }
+    }
     private const string DifferentKey = "a-completely-different-signing-key-of-32-bytes!";
 
     public static TheoryData<string> ProtectedRoutes =>
@@ -68,7 +95,7 @@ public sealed class AuthorizationIntegrationTests
     [MemberData(nameof(ProtectedRoutes))]
     public async Task ProtectedEndpoint_WithoutToken_ReturnsUnauthorizedAndChangesNothing(string route)
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var arranged = await ArrangeAsync(factory);
         var before = await SnapshotAsync(factory);
         using var anonymous = factory.CreateClient();
@@ -89,7 +116,7 @@ public sealed class AuthorizationIntegrationTests
     [InlineData("wrong-audience")]
     public async Task CreateQuote_WithInvalidAccessToken_ReturnsUnauthorized(string kind)
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var loginClient = factory.CreateClient();
         var realToken = (await loginClient.LoginAsync()).AccessToken;
         var options = factory.JwtOptions;
@@ -120,7 +147,7 @@ public sealed class AuthorizationIntegrationTests
     [InlineData(2)]   // expired two seconds ago: ClockSkew is zero
     public async Task CreateQuote_WithExpiredAccessToken_ReturnsUnauthorized(int expiredSecondsAgo)
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var disposeAtEnd = factory.CreateClient();
         var token = JwtTestTokens.Create(
             factory.JwtOptions,
@@ -142,7 +169,7 @@ public sealed class AuthorizationIntegrationTests
     [Fact]
     public async Task CreateQuote_WithValidMintedToken_ReturnsCreated()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var disposeAtEnd = factory.CreateClient();
         var token = JwtTestTokens.Create(
             factory.JwtOptions,
@@ -161,7 +188,7 @@ public sealed class AuthorizationIntegrationTests
     [MemberData(nameof(ProtectedRoutes))]
     public async Task ProtectedEndpoint_WithoutRequiredScope_ReturnsForbiddenAndChangesNothing(string route)
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         var arranged = await ArrangeAsync(factory);
         var before = await SnapshotAsync(factory);
 
@@ -181,7 +208,7 @@ public sealed class AuthorizationIntegrationTests
     [Fact]
     public async Task CreateCollection_WithNonNumericSubClaim_ReturnsForbidden()
     {
-        using var factory = new IntegrationWebApplicationFactory();
+        var factory = _factory!;
         using var disposeAtEnd = factory.CreateClient();
         var token = JwtTestTokens.Create(factory.JwtOptions, "not-a-number", [ApiPolicies.CollectionsWriteScope]);
         using var client = factory.CreateClient().UseBearer(token);

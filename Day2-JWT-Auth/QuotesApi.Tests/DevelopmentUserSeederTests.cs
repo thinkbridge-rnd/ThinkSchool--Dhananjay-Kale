@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,7 +9,8 @@ using QuotesApi.Models;
 
 namespace QuotesApi.Tests;
 
-public sealed class DevelopmentUserSeederTests
+[Collection("SQL Server collection")]
+public sealed class DevelopmentUserSeederTests(MsSqlContainerFixture sqlServer)
 {
     [Fact]
     public async Task SeedDevelopmentUserAsync_InProduction_DoesNotRequireDatabase()
@@ -39,10 +39,8 @@ public sealed class DevelopmentUserSeederTests
     {
         const string email = "race@example.com";
         const string password = "test-password";
-        var connectionString =
-            $"Data Source=SeederRace-{Guid.NewGuid()};Mode=Memory;Cache=Shared";
-        await using var keepAlive = new SqliteConnection(connectionString);
-        await keepAlive.OpenAsync();
+        await using var database = await SqlServerTestDatabase.CreateAsync(sqlServer);
+        var connectionString = database.ConnectionString;
 
         var interceptor = new SaveFailureInterceptor(
             connectionString,
@@ -67,10 +65,8 @@ public sealed class DevelopmentUserSeederTests
     public async Task SeedDevelopmentUserAsync_WhenSaveFailsWithoutDuplicate_RethrowsFailure()
     {
         const string email = "failed-seed@example.com";
-        var connectionString =
-            $"Data Source=SeederFailure-{Guid.NewGuid()};Mode=Memory;Cache=Shared";
-        await using var keepAlive = new SqliteConnection(connectionString);
-        await keepAlive.OpenAsync();
+        await using var database = await SqlServerTestDatabase.CreateAsync(sqlServer);
+        var connectionString = database.ConnectionString;
 
         var interceptor = new SaveFailureInterceptor(
             connectionString,
@@ -124,8 +120,8 @@ public sealed class DevelopmentUserSeederTests
             });
         builder.Services.AddDbContext<ApplicationDbContext>(
             options => options
-                .UseSqlite(connectionString)
-                .AddInterceptors(interceptor));
+                .UseSqlServer(connectionString)
+                .AddInterceptors(new SqlServerTestDatabaseGuard(connectionString), interceptor));
 
         return builder.Build();
     }
@@ -150,7 +146,8 @@ public sealed class DevelopmentUserSeederTests
             if (insertExistingUser)
             {
                 var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-                    .UseSqlite(connectionString)
+                    .UseSqlServer(connectionString)
+                    .AddInterceptors(new SqlServerTestDatabaseGuard(connectionString))
                     .Options;
                 await using var racingDbContext = new ApplicationDbContext(options);
                 racingDbContext.Users.Add(
