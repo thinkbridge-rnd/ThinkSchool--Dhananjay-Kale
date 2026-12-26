@@ -2,6 +2,7 @@ import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
+import { API_BASE_URL, PRODUCTION_API_BASE_URL } from '../core/config/api.config';
 import { AUTH_STORAGE_KEY, AuthService, TokenResponse } from './auth.service';
 
 const tokens = (n: number): TokenResponse => ({
@@ -48,6 +49,27 @@ describe('AuthService', () => {
     expect(service.getAccessToken()).toBe('access-1');
     expect(stored()).toEqual(session(1));
     expect(localStorage.length).toBe(0);
+  });
+
+  it('sends login, refresh and logout to the Azure API when that is the configured base URL', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: API_BASE_URL, useValue: PRODUCTION_API_BASE_URL },
+      ],
+    });
+    http = TestBed.inject(HttpTestingController);
+    const service = create();
+    const url = `${PRODUCTION_API_BASE_URL}/api/auth`;
+
+    service.login('user@example.com', 'test-password').subscribe();
+    http.expectOne({ method: 'POST', url: `${url}/login` }).flush(tokens(1));
+    service.refreshAccessToken().subscribe();
+    http.expectOne({ method: 'POST', url: `${url}/refresh` }).flush(tokens(2));
+    service.logout();
+    http.expectOne({ method: 'POST', url: `${url}/logout` }).flush(null);
   });
 
   it('stays signed out and surfaces the 401 for invalid credentials', () => {

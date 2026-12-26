@@ -50,7 +50,7 @@ describe('toApiError', () => {
   });
 
   it.each([
-    [0, 'Could not reach the Quotes API. Make sure it is running on http://localhost:5029.'],
+    [0, 'Could not reach the Quotes API. Please try again in a moment.'],
     [200, 'The Quotes API sent a response that could not be read.'],
     [400, 'The Quotes API did not accept the request.'],
     [401, 'You need to sign in to do that.'],

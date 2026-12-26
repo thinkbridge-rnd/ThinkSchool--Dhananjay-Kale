@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal, untracked } from '@angular/core';
 import { Observable, catchError, map, of, shareReplay, switchMap, tap, throwError } from 'rxjs';
 
+import { API_BASE_URL } from '../core/config/api.config';
+
 export const AUTH_STORAGE_KEY = 'quotes-dashboard.auth';
 
 /**
@@ -26,6 +28,7 @@ interface Session {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
+  private readonly authUrl = `${inject(API_BASE_URL)}/api/auth`;
   private readonly session = signal<Session | null>(readStoredSession());
 
   /** The refresh in progress for the current session, shared by every request that needs it. */
@@ -40,7 +43,7 @@ export class AuthService {
   }
 
   login(email: string, password: string): Observable<void> {
-    return this.http.post<TokenResponse>('/api/auth/login', { email, password }).pipe(
+    return this.http.post<TokenResponse>(`${this.authUrl}/login`, { email, password }).pipe(
       map(toSession),
       tap((session) => this.setSession(session)),
       map(() => undefined),
@@ -78,7 +81,7 @@ export class AuthService {
     // A refresh in progress replaces the refresh token, so wait for the one that must be revoked.
     (pendingRefresh ?? of(session))
       .pipe(
-        switchMap(({ refreshToken }) => this.http.post('/api/auth/logout', { refreshToken })),
+        switchMap(({ refreshToken }) => this.http.post(`${this.authUrl}/logout`, { refreshToken })),
         catchError(() => of(null)), // The user is already signed out here; nothing to recover.
       )
       .subscribe();
@@ -88,7 +91,7 @@ export class AuthService {
     // The user may log out, or in again, before the response arrives. That newer state wins.
     const isCurrent = () => untracked(this.session) === session;
     return this.http
-      .post<TokenResponse>('/api/auth/refresh', { refreshToken: session.refreshToken })
+      .post<TokenResponse>(`${this.authUrl}/refresh`, { refreshToken: session.refreshToken })
       .pipe(
         map(toSession),
         tap({

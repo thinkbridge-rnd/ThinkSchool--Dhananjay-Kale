@@ -18,8 +18,14 @@ A browser-only, zoneless Angular 21 dashboard for the read-only endpoints of the
    from `http://localhost:4200` to `http://localhost:5029`, so the app uses relative URLs and the
    backend needs no CORS configuration.
 
-The proxy only exists in `ng serve`. A deployed production build must be served from the same
-origin as the API, or behind a reverse proxy that forwards `/api`.
+The proxy only exists in `ng serve`. Production builds call the Azure API directly, at the address in
+`src/app/core/config/api.config.ts`, so that API must allow the deployed site's origin through CORS.
+
+## Azure Static Web Apps
+
+`ng build` writes the site to `dist/quotes-dashboard/browser`. That folder is what gets deployed. It
+includes `staticwebapp.config.json` (from `public/`), which serves `index.html` for client-side routes
+such as `/quotes/5`, so refreshing or opening a deep link works.
 
 ## Development server
 

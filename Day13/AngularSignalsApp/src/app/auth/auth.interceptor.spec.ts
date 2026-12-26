@@ -11,6 +11,7 @@ import {
 } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
+import { API_BASE_URL, PRODUCTION_API_BASE_URL } from '../core/config/api.config';
 import { authInterceptor } from './auth.interceptor';
 import { AUTH_STORAGE_KEY, AuthService } from './auth.service';
 
@@ -21,7 +22,7 @@ describe('authInterceptor', () => {
   let client: HttpClient;
   let http: HttpTestingController;
 
-  function setUp(signedIn = true): void {
+  function setUp(signedIn = true, apiBaseUrl = ''): void {
     if (signedIn) {
       sessionStorage.setItem(
         AUTH_STORAGE_KEY,
@@ -32,6 +33,7 @@ describe('authInterceptor', () => {
       providers: [
         provideHttpClient(withInterceptors([authInterceptor])),
         provideHttpClientTesting(),
+        { provide: API_BASE_URL, useValue: apiBaseUrl },
       ],
     });
     client = TestBed.inject(HttpClient);
@@ -137,6 +139,45 @@ describe('authInterceptor', () => {
       expect(outcome.error?.status).toBe(401);
     },
   );
+
+  describe('with the Azure API as the configured base URL', () => {
+    const API = PRODUCTION_API_BASE_URL;
+
+    it('adds the token to the API, and refreshes and retries there after a 401', () => {
+      setUp(true, API);
+      const outcome = send(`${API}/api/quotes`);
+      const first = http.expectOne(`${API}/api/quotes`);
+      expect(bearer(first)).toBe('Bearer access-1');
+      first.flush(null, UNAUTHORIZED);
+
+      const refresh = http.expectOne(`${API}/api/auth/refresh`);
+      expect(bearer(refresh)).toBeNull();
+      refresh.flush(renewed);
+
+      const retry = http.expectOne(`${API}/api/quotes`);
+      expect(bearer(retry)).toBe('Bearer access-2');
+      retry.flush({ id: 1 });
+      expect(outcome.value).toEqual({ id: 1 });
+    });
+
+    it.each([
+      `${API}/api/auth/login`,
+      `${API}/api/auth/refresh`,
+      `${API}/api/auth/logout`,
+      `${API}/health`,
+      '/api/quotes', // the static site's own origin is not the API
+      'https://example.com/api/quotes',
+      `${API}.example.com/api/quotes`,
+      `${API.replace('https:', 'http:')}/api/quotes`,
+    ])('does not add the token to %s, or refresh after its 401', (url) => {
+      setUp(true, API);
+      const outcome = send(url);
+      const req = http.expectOne(url);
+      expect(bearer(req)).toBeNull();
+      req.flush(null, UNAUTHORIZED);
+      expect(outcome.error?.status).toBe(401);
+    });
+  });
 
   it('uses one refresh for simultaneous 401s', () => {
     setUp();
