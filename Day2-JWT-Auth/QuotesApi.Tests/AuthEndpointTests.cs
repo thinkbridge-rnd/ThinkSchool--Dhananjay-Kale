@@ -12,6 +12,7 @@ using QuotesApi.Models;
 
 namespace QuotesApi.Tests;
 
+[Collection("SQL Server collection")]
 public class AuthEndpointTests
     : IClassFixture<CustomWebApplicationFactory>
 {

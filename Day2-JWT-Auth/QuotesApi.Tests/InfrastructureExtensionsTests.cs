@@ -9,21 +9,41 @@ namespace QuotesApi.Tests;
 
 public sealed class InfrastructureExtensionsTests
 {
-    [Fact]
-    public void AddInfrastructure_WithoutConnectionString_UsesSqliteDefault()
+    [Theory]
+    [InlineData(null)]
+    [InlineData("   ")]
+    public void AddInfrastructure_WithoutConnectionString_FailsWithClearError(string? connectionString)
     {
-        using var app = CreateApplication(
+        var error = Assert.Throws<InvalidOperationException>(() => CreateApplication(
             new Dictionary<string, string?>
             {
-                ["ConnectionStrings:Quotes"] = null,
-                ["DatabaseProvider"] = null
-            });
+                ["ConnectionStrings:Quotes"] = connectionString,
+                ["DatabaseProvider"] = "SqlServer"
+            }));
 
-        using var scope = app.Services.CreateScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        Assert.StartsWith("ConnectionStrings:Quotes is not configured.", error.Message, StringComparison.Ordinal);
+    }
 
-        Assert.Equal("Microsoft.EntityFrameworkCore.Sqlite", dbContext.Database.ProviderName);
-        Assert.Equal("Data Source=quotes.db", dbContext.Database.GetDbConnection().ConnectionString);
+    [Theory]
+    [InlineData(null, "DatabaseProvider is not configured.")]
+    [InlineData("   ", "DatabaseProvider is not configured.")]
+    [InlineData("Sqlite", "DatabaseProvider 'Sqlite' is not supported.")]
+    [InlineData("PostgreSQL", "DatabaseProvider 'PostgreSQL' is not supported.")]
+    public void AddInfrastructure_WithoutSupportedProvider_FailsWithClearError(
+        string? provider,
+        string expectedMessage)
+    {
+        var error = Assert.Throws<InvalidOperationException>(() => CreateApplication(
+            new Dictionary<string, string?>
+            {
+                ["ConnectionStrings:Quotes"] = "Server=provider-test.invalid;Password=provider-secret",
+                ["DatabaseProvider"] = provider
+            }));
+
+        Assert.StartsWith(expectedMessage, error.Message, StringComparison.Ordinal);
+        Assert.Contains("'SqlServer'", error.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("provider-test", error.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("provider-secret", error.Message, StringComparison.Ordinal);
     }
 
     [Fact]

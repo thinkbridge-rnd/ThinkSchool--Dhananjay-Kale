@@ -13,10 +13,9 @@ using QuotesApi.Repositories;
 namespace Quotes.Tests.Integration;
 
 /// <summary>
-/// Behaviour that only a real SQL Server can show. The SQLite tests cannot
-/// reproduce any of it: SQLite ignores nvarchar(n) lengths, compares text
-/// binary by default, stores dates as text and serialises all writers on a
-/// single in-memory connection.
+/// Behaviour that only a real SQL Server can show: nvarchar(n) length limits,
+/// case-insensitive collation, datetime2 precision and concurrent writers. An
+/// in-memory or substitute database would not reproduce it.
 ///
 /// Each test creates its own database on the shared container, boots the real
 /// Program against it (migrations applied at start-up) and seeds its own data.
@@ -72,8 +71,8 @@ public sealed class SqlServerBehaviourTests : IDisposable
 
             // User.NormalizeEmail would lower-case and trim, so the variant is written
             // directly. Under _CI_ the index treats it as the seeded address, and SQL
-            // Server ignores trailing spaces when comparing. SQLite (binary) would
-            // accept every one of these rows.
+            // Server ignores trailing spaces when comparing. A binary comparison
+            // would accept every one of these rows.
             var error = await Assert.ThrowsAnyAsync<Exception>(() => db.Database.ExecuteSqlAsync(
                 $"INSERT INTO Users (Email, PasswordHash) VALUES ({variant}, {"hash"})", Ct));
             Assert.Equal(SqlServerErrors.DuplicateKeyInUniqueIndex, SqlServerErrors.NumberOf(error));
@@ -124,7 +123,7 @@ public sealed class SqlServerBehaviourTests : IDisposable
                 .SingleAsync(Ct));
 
             // One unit over the column size is refused by SQL Server itself, so the
-            // schema and the domain limits agree. SQLite would store it silently.
+            // schema and the domain limits agree.
             var authorTooLong = await Assert.ThrowsAnyAsync<Exception>(() => db.Database.ExecuteSqlAsync(
                 $"INSERT INTO Quotes (Author, Text, IsDeleted) VALUES ({author + "x"}, {"ok"}, 0)", Ct));
             Assert.Equal(SqlServerErrors.StringTruncated, SqlServerErrors.NumberOf(authorTooLong));

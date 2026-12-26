@@ -21,9 +21,10 @@ using Serilog.Events;
 namespace QuotesApi.Tests.Tracing;
 
 // Integration tests: the real QuotesApi pipeline (JWT auth, EF Core migrations
-// on in-memory SQLite, Serilog from configuration, exception handler) with the
+// on SQL Server, Serilog from configuration, exception handler) with the
 // real OpenTelemetry TracerProvider. Spans are captured in memory.
-public sealed class OpenTelemetryTracingTests
+[Collection("SQL Server collection")]
+public sealed class OpenTelemetryTracingTests(MsSqlContainerFixture sqlServer)
 {
     private const string EfCoreSource = "OpenTelemetry.Instrumentation.EntityFrameworkCore";
 
@@ -32,7 +33,7 @@ public sealed class OpenTelemetryTracingTests
     [Fact]
     public void Registration_TracerProviderAndDecoratedRepositoriesAreResolvable()
     {
-        using var host = new TracingTestHost();
+        using var host = new TracingTestHost(sqlServer);
         using var scope = host.Factory.Services.CreateScope();
 
         Assert.NotNull(host.Factory.Services.GetService<TracerProvider>());
@@ -43,7 +44,7 @@ public sealed class OpenTelemetryTracingTests
     [Fact]
     public async Task MissingOtlpEndpoint_AppStarts_ExportDisabled_SpansStillCreated()
     {
-        using var host = new TracingTestHost();
+        using var host = new TracingTestHost(sqlServer);
 
         var status = host.Factory.Services.GetRequiredService<TracingExportStatus>();
         Assert.False(status.Enabled);
@@ -63,7 +64,7 @@ public sealed class OpenTelemetryTracingTests
     [InlineData("ftp://collector:4317")]
     public async Task InvalidOtlpEndpoint_AppStillStartsAndServes_WarningLogged(string endpoint)
     {
-        using var host = new TracingTestHost(new Dictionary<string, string?>
+        using var host = new TracingTestHost(sqlServer, new Dictionary<string, string?>
         {
             [TelemetryExtensions.OtlpEndpointKey] = endpoint
         });
@@ -85,7 +86,7 @@ public sealed class OpenTelemetryTracingTests
     {
         // Port 1 on loopback: nothing listens, so the exporter's background
         // sends fail quietly. The request path must not be affected.
-        using var host = new TracingTestHost(new Dictionary<string, string?>
+        using var host = new TracingTestHost(sqlServer, new Dictionary<string, string?>
         {
             [TelemetryExtensions.OtlpEndpointKey] = "http://127.0.0.1:1",
             [TelemetryExtensions.OtlpProtocolKey] = "grpc"
@@ -121,7 +122,7 @@ public sealed class OpenTelemetryTracingTests
         await receiver.StartAsync();
 
         ActivityTraceId traceId;
-        using (var host = new TracingTestHost(new Dictionary<string, string?>
+        using (var host = new TracingTestHost(sqlServer, new Dictionary<string, string?>
         {
             // Base address only: the app appends /v1/traces for http/protobuf.
             [TelemetryExtensions.OtlpEndpointKey] = receiver.Urls.First(),
@@ -147,7 +148,7 @@ public sealed class OpenTelemetryTracingTests
     [Fact]
     public void EndpointWithUserInfo_IsNeverLogged_WithCredentials()
     {
-        using var host = new TracingTestHost(new Dictionary<string, string?>
+        using var host = new TracingTestHost(sqlServer, new Dictionary<string, string?>
         {
             [TelemetryExtensions.OtlpEndpointKey] = "http://otel-user:s3cr3t-value@127.0.0.1:1"
         });
@@ -164,7 +165,7 @@ public sealed class OpenTelemetryTracingTests
     [Fact]
     public async Task GetQuotes_ProducesServerSpan_WithCustomChild_AndEfCoreGrandchildren()
     {
-        using var host = new TracingTestHost();
+        using var host = new TracingTestHost(sqlServer);
 
         var response = await host.Factory.CreateClient().GetAsync("/api/quotes?page=1&size=5");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -200,7 +201,7 @@ public sealed class OpenTelemetryTracingTests
     [Fact]
     public async Task AuthenticatedCreate_ProducesCreateSpan_WithQuoteId_AndNoSensitiveTags()
     {
-        using var host = new TracingTestHost();
+        using var host = new TracingTestHost(sqlServer);
         var client = host.Factory.CreateClient();
         var token = await host.Factory.LoginAsync(client);
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
@@ -243,7 +244,7 @@ public sealed class OpenTelemetryTracingTests
     [Fact]
     public async Task SerilogEvents_CarrySameTraceIdAsExportedServerSpan_AndSpanIdOfEnclosingSpan()
     {
-        using var host = new TracingTestHost();
+        using var host = new TracingTestHost(sqlServer);
         var client = await host.Factory.CreateAuthenticatedClientAsync();
 
         var response = await client.PostAsJsonAsync("/api/quotes",
@@ -283,7 +284,7 @@ public sealed class OpenTelemetryTracingTests
     [Fact]
     public async Task TwoRequests_HaveDistinctTraceIds_InSpansAndLogs()
     {
-        using var host = new TracingTestHost();
+        using var host = new TracingTestHost(sqlServer);
         var client = host.Factory.CreateClient();
 
         await client.GetAsync("/api/quotes");
@@ -302,7 +303,7 @@ public sealed class OpenTelemetryTracingTests
     public async Task DatabaseFailure_CustomSpanIsError_WithRedactedExceptionEvent_ServerSpanIs500()
     {
         var interceptor = new FailingCommandInterceptor();
-        using var host = new TracingTestHost(interceptor: interceptor);
+        using var host = new TracingTestHost(sqlServer, interceptor: interceptor);
         var client = host.Factory.CreateClient();
         await client.GetAsync("/api/quotes/1"); // warm-up: startup done, interceptor still off
 
@@ -345,7 +346,7 @@ public sealed class OpenTelemetryTracingTests
     public async Task OutboundHttpClient_IsTraced_PropagatesContext_AndDownstreamFailureMarksCustomSpanError()
     {
         await using var downstream = await StartDownstreamAsync();
-        using var host = new TracingTestHost();
+        using var host = new TracingTestHost(sqlServer);
         _ = host.Factory.Services.GetRequiredService<TracerProvider>();
 
         using var http = new HttpClient { BaseAddress = downstream.BaseAddress };
@@ -392,7 +393,7 @@ public sealed class OpenTelemetryTracingTests
     [Fact]
     public async Task UnauthenticatedWrite_Still401_TracedWithoutReachingRepository()
     {
-        using var host = new TracingTestHost();
+        using var host = new TracingTestHost(sqlServer);
         var response = await host.Factory.CreateClient()
             .PostAsJsonAsync("/api/quotes", new { author = "A", text = "Unauthenticated attempt text." });
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
@@ -405,7 +406,7 @@ public sealed class OpenTelemetryTracingTests
     [Fact]
     public async Task TokenWithoutRequiredScope_Still403_TracedWithoutReachingRepository()
     {
-        using var host = new TracingTestHost();
+        using var host = new TracingTestHost(sqlServer);
         var client = host.Factory.CreateClient();
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
             "Bearer", AuthTestHelpers.CreateTokenWithScopes(ApiPolicies.CollectionsWriteScope));
@@ -421,7 +422,7 @@ public sealed class OpenTelemetryTracingTests
     [Fact]
     public async Task CollectionsEndpoint_WithValidScope_StillWorks_AndIsTraced()
     {
-        using var host = new TracingTestHost();
+        using var host = new TracingTestHost(sqlServer);
         var client = host.Factory.CreateClient();
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
             "Bearer", AuthTestHelpers.CreateTokenWithScopes(ApiPolicies.CollectionsWriteScope));

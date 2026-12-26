@@ -11,10 +11,10 @@ using QuotesApi.Data;
 
 namespace QuotesApi.Tests;
 
-public sealed class CustomWebApplicationFactory
+public sealed class CustomWebApplicationFactory(MsSqlContainerFixture sqlServer)
     : WebApplicationFactory<global::Program>
 {
-    private readonly IsolatedSqliteDatabase _database = new("QuotesTest");
+    private readonly IsolatedSqlServerDatabase _database = new(sqlServer);
 
     public FakeClock Clock { get; } =
         new(new DateTimeOffset(2026, 12, 8, 12, 0, 0, TimeSpan.Zero));

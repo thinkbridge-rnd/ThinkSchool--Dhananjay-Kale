@@ -127,7 +127,7 @@ public sealed class QuoteEndpointsIntegrationTests : IAsyncLifetime
     [Fact]
     public async Task CreateQuote_WithValidData_Returns201Created()
     {
-        // Arrange: real host, private SQLite database, real login.
+        // Arrange: real host, private SQL Server database, real login.
         var factory = _factory!;
         var (client, _) = await factory.CreateAuthenticatedClientAsync();
         using var disposeAtEnd = client;

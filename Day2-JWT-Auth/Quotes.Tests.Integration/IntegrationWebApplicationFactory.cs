@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
+using Quotes.Tests.Integration.Support;
 using QuotesApi.Abstractions;
 using QuotesApi.Auth;
 using QuotesApi.Data;
@@ -23,10 +24,12 @@ namespace Quotes.Tests.Integration;
 /// Boots the real QuotesApi (Program) against a dedicated SQL Server
 /// database supplied by Testcontainers.
 ///
-/// The production UseSqlServer branch and SQL Server migrations are used.
-/// CreateHost verifies the provider and database before any test runs.
+/// The production SQL Server configuration and migrations are used.
+/// A connection guard on ApplicationDbContext blocks any other database before
+/// startup migrations and seeding; CreateHost verifies the result again.
 ///
-/// Only IClock is replaced. Authentication, authorization, middleware,
+/// Only IClock is replaced, and Entra sign-in and trace export are not
+/// configured. Authentication, authorization, middleware,
 /// endpoints, migrations and database behaviour remain real.
 /// </summary>
 public sealed class IntegrationWebApplicationFactory
@@ -41,6 +44,7 @@ public sealed class IntegrationWebApplicationFactory
         "test-only-signing-key-that-is-at-least-256-bits-long";
 
     private readonly string _sqlServerConnectionString;
+    private readonly SqlServerTestDatabaseGuard _databaseGuard;
 
     public FakeClock Clock { get; } = new();
 
@@ -48,6 +52,7 @@ public sealed class IntegrationWebApplicationFactory
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sqlServerConnectionString);
         _sqlServerConnectionString = sqlServerConnectionString;
+        _databaseGuard = new SqlServerTestDatabaseGuard(sqlServerConnectionString);
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -56,6 +61,15 @@ public sealed class IntegrationWebApplicationFactory
         // the production database provider.
         builder.UseSetting("DatabaseProvider", "SqlServer");
         builder.UseSetting("ConnectionStrings:Quotes", _sqlServerConnectionString);
+
+        // Blank means "not configured", whatever user-secrets or environment
+        // variables contain: no Entra sign-in and no trace export.
+        builder.UseSetting("Entra:TenantId", string.Empty);
+        builder.UseSetting("Entra:Audience", string.Empty);
+        builder.UseSetting("OpenTelemetry:Otlp:Endpoint", string.Empty);
+        builder.UseSetting("OpenTelemetry:Otlp:Protocol", string.Empty);
+        builder.UseSetting("OTEL_EXPORTER_OTLP_ENDPOINT", string.Empty);
+        builder.UseSetting("OTEL_EXPORTER_OTLP_PROTOCOL", string.Empty);
 
         builder.ConfigureAppConfiguration((_, configuration) =>
         {
@@ -78,6 +92,11 @@ public sealed class IntegrationWebApplicationFactory
         {
             services.RemoveAll<IClock>();
             services.AddSingleton<IClock>(Clock);
+
+            // Adds to the application's own AddDbContext registration, so the
+            // guard is active before Program migrates and seeds the database.
+            services.AddDbContext<ApplicationDbContext>(options =>
+                options.AddInterceptors(_databaseGuard));
         });
     }
 

@@ -7,7 +7,7 @@ using QuotesApi.Contracts;
 namespace Quotes.Tests.Integration;
 
 /// <summary>
-/// POST /api/auth/refresh on SQLite (runs without Docker). Refresh-token times
+/// POST /api/auth/refresh on SQL Server (needs Docker). Refresh-token times
 /// come from IClock, so expiry is driven by the factory's FakeClock.
 /// The parallel-race case stays in RefreshTokenSqlServerTests.
 /// </summary>

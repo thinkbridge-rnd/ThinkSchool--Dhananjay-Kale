@@ -4,28 +4,24 @@ using QuotesApi.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddOpenApi();
+builder.AddInfrastructure(); // stops here if the database configuration is invalid
+
 // Load the SQL Server migrations assembly before EF Core needs it.
-var databaseProvider = builder.Configuration["DatabaseProvider"] ?? "Sqlite";
+var migrationsAssemblyPath = Path.Combine(
+    AppContext.BaseDirectory,
+    "QuotesApi.SqlServerMigrations.dll");
 
-if (databaseProvider.Equals("SqlServer", StringComparison.OrdinalIgnoreCase))
+if (!File.Exists(migrationsAssemblyPath))
 {
-    var migrationsAssemblyPath = Path.Combine(
-        AppContext.BaseDirectory,
-        "QuotesApi.SqlServerMigrations.dll");
-
-    if (!File.Exists(migrationsAssemblyPath))
-    {
-        throw new FileNotFoundException(
-            "SQL Server migrations assembly was not found.",
-            migrationsAssemblyPath);
-    }
-
-    AssemblyLoadContext.Default.LoadFromAssemblyPath(
+    throw new FileNotFoundException(
+        "SQL Server migrations assembly was not found.",
         migrationsAssemblyPath);
 }
 
-builder.Services.AddOpenApi();
-builder.AddInfrastructure();
+AssemblyLoadContext.Default.LoadFromAssemblyPath(
+    migrationsAssemblyPath);
+
 builder.AddJwtAuthentication();
 builder.AddSerilogLogging();
 builder.AddOpenTelemetryTracing();

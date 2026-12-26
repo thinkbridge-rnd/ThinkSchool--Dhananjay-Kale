@@ -31,11 +31,20 @@ jobs:
       - name: Build
         run: dotnet build ./Day4/ThinkSchool.sln --configuration Release --no-restore
 
+      # The SQL Server tests start mcr.microsoft.com/mssql/server:2022-latest through
+      # Testcontainers; ubuntu-latest ships a running Docker engine. Fail fast with a
+      # clear message if it is ever missing instead of a Testcontainers stack trace.
+      - name: Verify Docker for SQL Server Testcontainers
+        run: docker version && docker info --format 'Docker {{.ServerVersion}} ({{.OSType}})'
+
+      # QuotesApi.Tests and Quotes.Tests.Integration each start their own SQL Server
+      # container. -m:1 runs the test projects one at a time, so only one is up.
       - name: Test with coverage
         run: >
           dotnet test ./Day4/ThinkSchool.sln
           --configuration Release
           --no-build
+          -m:1
           --logger "trx;LogFileName=test-results.trx"
           --collect:"XPlat Code Coverage"
 

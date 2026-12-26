@@ -11,12 +11,15 @@ namespace QuotesApi.Tests;
 public sealed class CancellationWebApplicationFactory
     : WebApplicationFactory<global::Program>
 {
-    private readonly IsolatedSqliteDatabase _database = new("CancellationTest");
+    private readonly IsolatedSqlServerDatabase _database;
 
     public CancellationTestCollectionRepository Repository { get; }
 
-    public CancellationWebApplicationFactory(CancellationPoint cancellationPoint)
+    public CancellationWebApplicationFactory(
+        MsSqlContainerFixture sqlServer,
+        CancellationPoint cancellationPoint)
     {
+        _database = new IsolatedSqlServerDatabase(sqlServer);
         Repository = new CancellationTestCollectionRepository(cancellationPoint);
     }
 
