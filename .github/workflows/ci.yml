@@ -32,14 +32,9 @@ jobs:
       - name: Build
         run: dotnet build ./Day4/ThinkSchool.sln --configuration Release --no-restore
 
-      # The SQL Server tests start mcr.microsoft.com/mssql/server:2022-latest through
-      # Testcontainers; ubuntu-latest ships a running Docker engine. Fail fast with a
-      # clear message if it is ever missing instead of a Testcontainers stack trace.
       - name: Verify Docker for SQL Server Testcontainers
         run: docker version && docker info --format 'Docker {{.ServerVersion}} ({{.OSType}})'
 
-      # QuotesApi.Tests and Quotes.Tests.Integration each start their own SQL Server
-      # container. -m:1 runs the test projects one at a time, so only one is up.
       - name: Test with coverage
         run: >
           dotnet test ./Day4/ThinkSchool.sln
@@ -64,6 +59,7 @@ jobs:
           echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
 
       - name: Generate combined coverage report
+        id: coverage_report
         if: success()
         run: |
           "$HOME/.dotnet/tools/reportgenerator" \
@@ -73,22 +69,174 @@ jobs:
             "-targetdir:coverage-report" \
             "-reporttypes:Cobertura"
 
+      
       - name: Enforce 80 percent line coverage
         if: success()
+        shell: pwsh
         run: |
-          python3 - <<'PY'
-          import xml.etree.ElementTree as ET
+          [xml]$report = Get-Content "coverage-report/Cobertura.xml" -Raw
 
-          report = ET.parse("coverage-report/Cobertura.xml").getroot()
-          coverage = float(report.attrib["line-rate"]) * 100
+          $lineRate = $report.coverage.GetAttribute("line-rate")
+          $coverage = [double]::Parse(
+              $lineRate,
+              [Globalization.CultureInfo]::InvariantCulture
+          ) * 100
 
-          print(f"Total line coverage: {coverage:.2f}%")
+          Write-Host ("Total line coverage: {0:N2}%" -f $coverage)
 
-          if coverage < 80:
-              raise SystemExit("Coverage is below the required 80% threshold.")
+          if ($coverage -lt 80) {
+              throw "Coverage is below the required 80% threshold."
+          }
 
-          print("Coverage requirement passed.")
-          PY
+          Write-Host "Coverage requirement passed."
+
+      - name: Enforce 80 percent authentication line coverage
+        if: ${{ !cancelled() && steps.coverage_report.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          $threshold = 80
+
+          $scopes = [ordered]@{
+              "Day3/AuthorizationApi" = @(
+                  "Program.cs",
+                  "JwtConfiguration.cs",
+                  "Authorization/"
+              )
+              "Day2-JWT-Auth/QuotesApi" = @(
+                  "Auth/",
+                  "Contracts/AuthContracts.cs",
+                  "Endpoints/AuthEndpointExtensions.cs",
+                  "Infrastructure/AuthenticationExtensions.cs",
+                  "Infrastructure/DevelopmentUserSeeder.cs",
+                  "Models/RefreshToken.cs",
+                  "Models/User.cs"
+              )
+          }
+
+          [xml]$report = Get-Content "coverage-report/Cobertura.xml" -Raw
+
+          # Store unique source lines by file and line number.
+          $files = @{}
+
+          foreach ($class in $report.SelectNodes("//class")) {
+              $path = "/" + $class.GetAttribute("filename").Replace("\", "/")
+
+              if (-not $files.ContainsKey($path)) {
+                  $files[$path] = @{}
+              }
+
+              foreach ($line in $class.SelectNodes("./lines/line")) {
+                  $number = $line.GetAttribute("number")
+                  $hits = [int]$line.GetAttribute("hits")
+
+                  if (
+                      -not $files[$path].ContainsKey($number) -or
+                      $hits -gt $files[$path][$number]
+                  ) {
+                      $files[$path][$number] = $hits
+                  }
+              }
+          }
+
+          $summary = [System.Collections.Generic.List[string]]::new()
+          $summary.Add("## Authentication line coverage")
+          $summary.Add("")
+
+          $coverageErrors = @()
+
+          foreach ($project in $scopes.Keys) {
+              $covered = 0
+              $total = 0
+              $rows = @()
+
+              foreach ($entry in $scopes[$project]) {
+                  $marker = "/$project/$entry"
+
+                  $matchingPaths = @(
+                      $files.Keys | Where-Object {
+                          $hasLines = $files[$_].Count -gt 0
+
+                          $pathMatches = if ($entry.EndsWith("/")) {
+                              $_.Contains($marker)
+                          }
+                          else {
+                              $_.EndsWith($marker)
+                          }
+
+                          $hasLines -and $pathMatches
+                      }
+                  )
+
+                  if ($matchingPaths.Count -eq 0) {
+                      $coverageErrors += "${project}: no coverage data for $entry"
+                      continue
+                  }
+
+                  foreach ($path in $matchingPaths) {
+                      $lineHits = $files[$path]
+                      $fileCovered = 0
+                      $fileTotal = $lineHits.Count
+
+                      foreach ($hits in $lineHits.Values) {
+                          if ($hits -gt 0) {
+                              $fileCovered++
+                          }
+                      }
+
+                      $covered += $fileCovered
+                      $total += $fileTotal
+
+                      $name = $path.Substring(
+                          $path.IndexOf("/$project/") + $project.Length + 2
+                      )
+
+                      $filePercent = 100 * $fileCovered / $fileTotal
+
+                      $rows += "| $name | $fileCovered | $fileTotal | $($filePercent.ToString('N2'))% |"
+                  }
+              }
+
+              $percent = 0.0
+
+              if ($total -gt 0) {
+                  $percent = 100 * $covered / $total
+              }
+
+              $passed = $total -gt 0 -and ($covered * 100 -ge $threshold * $total)
+              $result = if ($passed) { "PASS" } else { "FAIL" }
+
+              if (-not $passed) {
+                  $coverageErrors += "${project}: $($percent.ToString('N2'))% is below $threshold%"
+              }
+
+              $resultLine = "$covered / $total = $($percent.ToString('N2'))% (threshold $threshold%): $result"
+
+              Write-Host "$project`: $resultLine"
+
+              $summary.Add("### $project")
+              $summary.Add("")
+              $summary.Add("**$resultLine**")
+              $summary.Add("")
+              $summary.Add("| File | Covered lines | Coverable lines | Coverage |")
+              $summary.Add("|---|---:|---:|---:|")
+
+              foreach ($row in $rows) {
+                  $summary.Add($row)
+              }
+
+              $summary.Add("")
+          }
+
+          foreach ($errorMessage in $coverageErrors) {
+              $summary.Add("- ERROR: $errorMessage")
+          }
+
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value ($summary -join "`n")
+
+          if ($coverageErrors.Count -gt 0) {
+              throw ($coverageErrors -join "`n")
+          }
+
 
       - name: Upload coverage reports
         if: always()
