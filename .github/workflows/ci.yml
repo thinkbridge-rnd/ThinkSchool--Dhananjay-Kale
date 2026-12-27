@@ -7,6 +7,7 @@ on:
   pull_request:
     branches:
       - main
+      - practice
 
 permissions:
   contents: read
@@ -53,7 +54,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-results
-          path: '**/TestResults/*.trx'
+          path: '**/TestResults/test-results.trx'
           if-no-files-found: warn
 
       - name: Install ReportGenerator
@@ -66,7 +67,7 @@ jobs:
         if: success()
         run: |
           "$HOME/.dotnet/tools/reportgenerator" \
-            "-reports:**/coverage.cobertura.xml" \
+            "-reports:**/TestResults/**/coverage.cobertura.xml" \
             "-assemblyfilters:+AuthorizationApi;+QuotesApi" \
             "-classfilters:-*.Migrations.*;-Microsoft.AspNetCore.OpenApi.Generated*;-Microsoft.Extensions.Validation.Generated*;-System.Runtime.CompilerServices.*" \
             "-targetdir:coverage-report" \
@@ -95,7 +96,7 @@ jobs:
         with:
           name: code-coverage
           path: |
-            **/coverage.cobertura.xml
+            **/TestResults/**/coverage.cobertura.xml
             coverage-report/
           if-no-files-found: warn
 
