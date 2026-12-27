@@ -69,14 +69,29 @@ jobs:
             "-targetdir:coverage-report" \
             "-reporttypes:Cobertura"
 
-      
       - name: Enforce 80 percent line coverage
         if: success()
         shell: pwsh
         run: |
-          [xml]$report = Get-Content "coverage-report/Cobertura.xml" -Raw
+          $coveragePath = "coverage-report/Cobertura.xml"
 
-          $lineRate = $report.coverage.GetAttribute("line-rate")
+          if (-not (Test-Path $coveragePath)) {
+              throw "Cobertura coverage report was not found."
+          }
+
+          [xml]$coverageXml = Get-Content -LiteralPath $coveragePath -Raw
+          $coverageRoot = $coverageXml.DocumentElement
+
+          if ($coverageRoot.LocalName -ne "coverage") {
+              throw "Unexpected Cobertura XML root element: $($coverageRoot.LocalName)"
+          }
+
+          $lineRate = $coverageRoot.GetAttribute("line-rate")
+
+          if ([string]::IsNullOrWhiteSpace($lineRate)) {
+              throw "The Cobertura report does not contain a line-rate attribute."
+          }
+
           $coverage = [double]::Parse(
               $lineRate,
               [Globalization.CultureInfo]::InvariantCulture
