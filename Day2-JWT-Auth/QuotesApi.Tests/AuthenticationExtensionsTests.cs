@@ -62,6 +62,37 @@ public sealed class AuthenticationExtensionsTests
         Assert.Equal("InternalJwt", selector(context));
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("Digest")]
+    public async Task NonBearerAuthorization_WithEntraConfiguration_UsesInternalSchemeAndStaysAnonymous(
+        string? authorizationScheme)
+    {
+        using var app = CreateApplication(includeEntraSettings: true);
+        using var scope = app.Services.CreateScope();
+        var context = new DefaultHttpContext { RequestServices = scope.ServiceProvider };
+
+        // "Digest " is as long as "Bearer ", so without the Bearer check the selector
+        // would read this Entra-issued token and route the request to Entra.
+        if (authorizationScheme is not null)
+        {
+            var entraToken = CreateReadableToken("https://sts.windows.net/test-tenant/");
+            context.Request.Headers.Authorization = $"{authorizationScheme} {entraToken}";
+        }
+
+        var selector = app.Services
+            .GetRequiredService<IOptionsMonitor<PolicySchemeOptions>>()
+            .Get("SmartJwt")
+            .ForwardDefaultSelector!;
+
+        Assert.Equal("InternalJwt", selector(context));
+
+        var result = await context.AuthenticateAsync();
+
+        Assert.True(result.None);
+        Assert.Null(result.Principal);
+    }
+
     [Fact]
     public async Task EntraOnTokenValidated_AddsIndividualScopesWithoutDuplicates()
     {
