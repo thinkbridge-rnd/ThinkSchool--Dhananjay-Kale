@@ -1,6 +1,7 @@
 using System.Runtime.Loader;
 using QuotesApi.Endpoints;
 using QuotesApi.Infrastructure;
+using QuotesApi.Telemetry;
 using Azure.Monitor.OpenTelemetry.AspNetCore;
 using Azure.Identity;
 using Azure.Extensions.AspNetCore.Configuration.Secrets;
@@ -15,6 +16,7 @@ if (!string.IsNullOrWhiteSpace(keyVaultUri))
         new DefaultAzureCredential());
 }
 builder.Services.AddOpenApi();
+builder.Services.AddUserTelemetry(); // must precede UseAzureMonitor
 builder.Services.AddOpenTelemetry().UseAzureMonitor(options =>
 {
     options.ConnectionString =
@@ -43,6 +45,7 @@ var app = builder.Build();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseAuthentication();
+app.UseUserTelemetry(); // needs the authenticated user
 app.UseAuthorization();
 
 if (app.Environment.IsDevelopment())
