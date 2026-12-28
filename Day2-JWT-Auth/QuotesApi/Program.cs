@@ -25,6 +25,7 @@ AssemblyLoadContext.Default.LoadFromAssemblyPath(
 builder.AddJwtAuthentication();
 builder.AddSerilogLogging();
 builder.AddOpenTelemetryTracing();
+builder.AddBackgroundJobs();
 
 var app = builder.Build();
 
@@ -45,6 +46,7 @@ await app.SeedDevelopmentUserAsync(app.Lifetime.ApplicationStopping);
 app.MapAuthEndpoints();
 app.MapQuoteEndpoints();
 app.MapCollectionEndpoints();
+app.MapBackgroundJobEndpoints();
 
 app.Run();
 
