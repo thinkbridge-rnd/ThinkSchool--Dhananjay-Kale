@@ -75,10 +75,14 @@ export class CreateQuoteForm {
   /** Screen-reader-only copy of a field error, used when focus is already on that field. */
   readonly fieldAnnouncement = signal('');
 
-  /** The message to show for a field, or '' while it is valid or not yet visited. */
+  /**
+   * The message to show for a field, or '' while it is valid or the user has not edited and left it.
+   * `touched` alone is not enough: after a successful save the emptied field can still have focus,
+   * and leaving it would report a missing value. `form.reset()` clears `dirty`, which prevents that.
+   */
   errorFor(field: FieldName): string {
     const control = this.form.controls[field];
-    return control.touched ? (control.getError('message') ?? '') : '';
+    return control.touched && control.dirty ? (control.getError('message') ?? '') : '';
   }
 
   /** Where the login page sends the user back to: the page this form is on. */
@@ -99,7 +103,9 @@ export class CreateQuoteForm {
     this.fieldAnnouncement.set('');
 
     if (this.form.invalid) {
+      // Submitting shows every error, including those of fields the user never edited.
       this.form.markAllAsTouched();
+      this.form.markAllAsDirty();
       this.focusFirstInvalidField();
       return;
     }

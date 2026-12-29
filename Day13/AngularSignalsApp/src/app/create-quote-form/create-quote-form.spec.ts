@@ -239,6 +239,56 @@ describe('CreateQuoteForm', () => {
     expect(button().getAttribute('aria-disabled')).toBe('false');
   });
 
+  describe('after a quote is created while a field keeps focus', () => {
+    const fields = { author, text };
+
+    async function createFrom(field: HTMLInputElement | HTMLTextAreaElement): Promise<void> {
+      await type(author(), 'Ada Lovelace');
+      await type(text(), 'A quote.');
+      field.focus();
+      await submit();
+      http
+        .expectOne('/api/quotes')
+        .flush(
+          { id: 9, author: 'Ada Lovelace', text: 'A quote.' },
+          { status: 201, statusText: 'Created' },
+        );
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(field);
+    }
+
+    it.each(['text', 'author'] as const)(
+      'shows no false required error when the reset %s field loses focus',
+      async (name) => {
+        const field = fields[name]();
+        await createFrom(field);
+        expect(author().value).toBe('');
+        expect(text().value).toBe('');
+        expect(content('[role="status"]')).toBe('Quote #9 by Ada Lovelace was created.');
+
+        field.blur();
+        await fixture.whenStable();
+
+        expect(el.querySelector('.field-error')).toBeNull();
+        expect(author().getAttribute('aria-invalid')).toBe('false');
+        expect(text().getAttribute('aria-invalid')).toBe('false');
+        expect(content('[role="status"]')).toBe('Quote #9 by Ada Lovelace was created.');
+      },
+    );
+
+    it('still validates the next draft on blur and on submit', async () => {
+      await createFrom(text());
+      await type(text(), 'Next');
+      await type(text(), '');
+      expect(content('#create-quote-text-error')).toBe('Quote text is required.');
+      expect(content('#create-quote-author-error')).toBe('');
+
+      await submit();
+      expect(content('#create-quote-author-error')).toBe('Author is required.');
+      expect(document.activeElement).toBe(author());
+    });
+  });
+
   it('does not blur the edited field on mousedown, so a new error cannot move the button mid-click', async () => {
     await type(author(), 'Ada');
     text().focus();
