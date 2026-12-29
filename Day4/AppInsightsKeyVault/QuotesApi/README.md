@@ -14,7 +14,7 @@ From the repository root:
 dotnet run --project Day_2/QuotesApi/QuotesApi.csproj --launch-profile http
 ```
 
-The application uses SQLite and applies EF Core migrations at startup. Its database path is configured in `appsettings.json`; OpenAPI is enabled in Development.
+The application uses SQL Server only and applies the EF Core migrations in `../QuotesApi.SqlServerMigrations` at startup. Set `ConnectionStrings:Quotes` with user-secrets (or the `ConnectionStrings__Quotes` environment variable); there is no fallback database. OpenAPI is enabled in Development.
 
 ## Authentication (JWT)
 
