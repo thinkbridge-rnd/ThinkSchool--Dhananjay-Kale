@@ -26,6 +26,7 @@ builder.AddJwtAuthentication();
 builder.AddSerilogLogging();
 builder.AddOpenTelemetryTracing();
 builder.AddBackgroundJobs();
+builder.AddServiceBusMessaging();
 
 var app = builder.Build();
 
@@ -47,6 +48,7 @@ app.MapAuthEndpoints();
 app.MapQuoteEndpoints();
 app.MapCollectionEndpoints();
 app.MapBackgroundJobEndpoints();
+app.MapMessagingEndpoints();
 
 app.Run();
 

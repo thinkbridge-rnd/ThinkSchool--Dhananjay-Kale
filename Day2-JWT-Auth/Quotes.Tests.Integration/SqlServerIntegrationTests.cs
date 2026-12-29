@@ -14,7 +14,8 @@ public sealed class SqlServerIntegrationTests
     // A deleted or renamed migration fails this test.
     private static readonly string[] ExpectedSqlServerMigrations =
     [
-        "20261209184550_InitialSqlServer"
+        "20261209184550_InitialSqlServer",
+        "20261229084820_AddProcessedMessages"
     ];
 
     private readonly MsSqlContainerFixture _fixture;
@@ -65,7 +66,7 @@ public sealed class SqlServerIntegrationTests
                     "SELECT TABLE_NAME AS Value FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE'")
                 .ToListAsync();
             Assert.Equal(
-                new[] { "__EFMigrationsHistory", "CollectionItems", "Collections", "Quotes", "RefreshTokens", "Users" }
+                new[] { "__EFMigrationsHistory", "CollectionItems", "Collections", "ProcessedMessages", "Quotes", "RefreshTokens", "Users" }
                     .Order(StringComparer.Ordinal),
                 tables.Order(StringComparer.Ordinal));
 

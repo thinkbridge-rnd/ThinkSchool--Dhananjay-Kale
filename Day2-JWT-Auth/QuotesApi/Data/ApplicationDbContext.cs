@@ -18,6 +18,8 @@ public sealed class ApplicationDbContext(
 
    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
+    public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<User>(entity =>
@@ -118,5 +120,35 @@ public sealed class ApplicationDbContext(
         .HasForeignKey(token => token.UserId)
         .OnDelete(DeleteBehavior.Cascade);
    });
+
+        // Service Bus idempotency records and handler results
+        modelBuilder.Entity<ProcessedMessage>(entity =>
+        {
+            entity.HasKey(message => message.Id);
+
+            entity.Property(message => message.ConsumerName)
+                .HasMaxLength(ProcessedMessage.MaxConsumerNameLength)
+                .IsRequired();
+
+            // Message IDs are case-sensitive. The binary collation is set here because
+            // the database default usually ignores case.
+            entity.Property(message => message.MessageId)
+                .HasMaxLength(ProcessedMessage.MaxMessageIdLength)
+                .UseCollation("Latin1_General_100_BIN2")
+                .IsRequired();
+
+            entity.Property(message => message.PayloadHash)
+                .HasMaxLength(ProcessedMessage.PayloadHashLength)
+                .IsFixedLength()
+                .IsRequired();
+
+            entity.Property(message => message.Result)
+                .HasMaxLength(ProcessedMessage.MaxResultLength)
+                .IsRequired();
+
+            // One record per consumer and message. This is what stops concurrent duplicates.
+            entity.HasIndex(message => new { message.ConsumerName, message.MessageId })
+                .IsUnique();
+        });
     }
 }
