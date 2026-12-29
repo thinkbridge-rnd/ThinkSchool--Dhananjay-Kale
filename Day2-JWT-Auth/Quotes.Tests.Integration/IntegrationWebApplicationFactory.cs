@@ -71,6 +71,9 @@ public sealed class IntegrationWebApplicationFactory
         builder.UseSetting("OTEL_EXPORTER_OTLP_ENDPOINT", string.Empty);
         builder.UseSetting("OTEL_EXPORTER_OTLP_PROTOCOL", string.Empty);
 
+        // Never connect to Azure Service Bus, even if user-secrets enable it.
+        builder.UseSetting("ServiceBus:Enabled", "false");
+
         builder.ConfigureAppConfiguration((_, configuration) =>
         {
             configuration.AddInMemoryCollection(new Dictionary<string, string?>

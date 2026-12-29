@@ -65,6 +65,9 @@ internal static class IsolatedSqlServerHostExtensions
         builder.UseSetting("OpenTelemetry:Otlp:Endpoint", string.Empty);
         builder.UseSetting("OpenTelemetry:Otlp:Protocol", string.Empty);
 
+        // Never connect to Azure Service Bus, even if user-secrets enable it.
+        builder.UseSetting("ServiceBus:Enabled", "false");
+
         // Adds to the application's own AddDbContext registration, so the guard also
         // covers the migrations and seeding that Program runs at startup.
         builder.ConfigureTestServices(services =>
