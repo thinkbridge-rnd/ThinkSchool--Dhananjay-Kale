@@ -3,6 +3,7 @@ using FluentAssertions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using QuotesApi.Abstractions.Messaging;
 using QuotesApi.Infrastructure;
 using QuotesApi.Messaging;
@@ -79,6 +80,8 @@ public class ServiceBusOptionsTests
         // Creating the client does not open a connection.
         services.GetRequiredService<ServiceBusClient>().FullyQualifiedNamespace.Should().Be(Namespace);
         services.GetRequiredService<IQuoteEventPublisher>().Should().BeOfType<ServiceBusMessagePublisher>();
+        services.GetRequiredService<IOutboxPublisher>().Should()
+            .BeSameAs(services.GetRequiredService<IQuoteEventPublisher>());
         (services.GetService<IPoisonMessagePublisher>() is not null).Should().Be(expectPoisonPublisher);
     }
 
@@ -89,10 +92,24 @@ public class ServiceBusOptionsTests
 
         services.GetService<ServiceBusClient>().Should().BeNull();
         services.GetRequiredService<IQuoteEventPublisher>().Should().BeOfType<DisabledMessagePublisher>();
+        services.GetRequiredService<IOutboxPublisher>().Should().BeOfType<DisabledMessagePublisher>();
         services.GetRequiredService<IPoisonMessagePublisher>().Should().BeOfType<DisabledMessagePublisher>();
     }
 
-    private static ServiceProvider BuildServices(string environment, string enabled)
+    [Theory]
+    [InlineData("true", true)]
+    [InlineData("false", false)]
+    [InlineData("not-a-bool", false)]
+    public void AddServiceBusMessaging_RegistersTheOutboxRelayOnlyWhenEnabled(string enabled, bool expected) =>
+        CreateBuilder("Production", enabled).Services
+            .Any(service => service.ServiceType == typeof(IHostedService)
+                && service.ImplementationType == typeof(OutboxRelayService))
+            .Should().Be(expected);
+
+    private static ServiceProvider BuildServices(string environment, string enabled) =>
+        CreateBuilder(environment, enabled).Services.BuildServiceProvider();
+
+    private static WebApplicationBuilder CreateBuilder(string environment, string enabled)
     {
         var builder = WebApplication.CreateEmptyBuilder(
             new WebApplicationOptions { EnvironmentName = environment });
@@ -101,7 +118,7 @@ public class ServiceBusOptionsTests
 
         builder.AddServiceBusMessaging();
 
-        return builder.Services.BuildServiceProvider();
+        return builder;
     }
 
     private static ServiceBusOptions Resolve(params (string Key, string? Value)[] overrides) =>

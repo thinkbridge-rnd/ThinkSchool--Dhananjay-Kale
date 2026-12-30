@@ -26,10 +26,16 @@ public static class MessagingExtensions
             services.AddSingleton<ServiceBusMessagePublisher>();
             services.AddSingleton<IQuoteEventPublisher>(
                 provider => provider.GetRequiredService<ServiceBusMessagePublisher>());
+            services.AddSingleton<IOutboxPublisher>(
+                provider => provider.GetRequiredService<ServiceBusMessagePublisher>());
+
+            // Only when enabled: otherwise outbox messages wait untouched in the database.
+            services.AddHostedService<OutboxRelayService>();
         }
         else
         {
             services.AddSingleton<IQuoteEventPublisher, DisabledMessagePublisher>();
+            services.AddSingleton<IOutboxPublisher, DisabledMessagePublisher>();
         }
 
         if (builder.Environment.IsDevelopment())
@@ -51,6 +57,8 @@ public static class MessagingExtensions
         services.AddKeyedScoped<IQuoteEventHandler, QuoteStatisticsHandler>(QuoteStatisticsHandler.ConsumerName);
 
         services.AddSingleton<QuoteEventMessageProcessor>();
+
+        services.AddScoped<IOutboxStore, OutboxStore>();
 
         // Also runs when messaging is disabled, to log the reason.
         services.AddHostedService<QuoteEventConsumerService>();

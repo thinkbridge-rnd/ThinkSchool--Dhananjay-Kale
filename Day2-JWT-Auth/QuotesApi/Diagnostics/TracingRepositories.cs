@@ -80,12 +80,13 @@ public sealed class TracingQuoteRepository(IQuoteRepository inner) : IQuoteRepos
             () => inner.GetByIdAsync(id, cancellationToken),
             (q, a) => q is null ? "not_found" : "found");
 
-    public Task<Quote> CreateAsync(Quote quote, CancellationToken cancellationToken) =>
+    public Task<Quote> CreateAsync(
+        Quote quote, string correlationId, CancellationToken cancellationToken) =>
         TracedOperation.RunAsync(
             "quotes.create",
             "create",
             null,
-            () => inner.CreateAsync(quote, cancellationToken),
+            () => inner.CreateAsync(quote, correlationId, cancellationToken),
             (created, a) =>
             {
                 a?.SetTag(QuotesApiTelemetry.QuoteIdTag, created.Id);

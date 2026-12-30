@@ -69,7 +69,11 @@ public static class QuoteEndpointExtensions
         .RequireAuthorization(ApiPolicies.QuotesWrite);
 
         quotes.MapPost("", async Task<Results<Created<QuoteResponse>, ValidationProblem>> (
-            CreateQuoteRequest request, IQuoteRepository repository, ILoggerFactory loggerFactory, CancellationToken cancellationToken) =>
+            CreateQuoteRequest request,
+            HttpContext httpContext,
+            IQuoteRepository repository,
+            ILoggerFactory loggerFactory,
+            CancellationToken cancellationToken) =>
         {
             var logger = loggerFactory.CreateLogger(CreateQuoteLoggerCategory);
             logger.LogInformation("Received create-quote request");
@@ -84,7 +88,8 @@ public static class QuoteEndpointExtensions
 
             logger.LogInformation("Quote passed domain validation");
 
-            var quote = await repository.CreateAsync(result.Value, cancellationToken);
+            var quote = await repository.CreateAsync(
+                result.Value, httpContext.TraceIdentifier, cancellationToken);
             logger.LogInformation("Quote {QuoteId} created", quote.Id);
             var response = ToResponse(quote);
             return TypedResults.Created($"/api/quotes/{quote.Id}", response);
