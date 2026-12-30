@@ -1,8 +1,10 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.Extensions.Options;
 using QuotesApi.Abstractions;
 using QuotesApi.Abstractions.BackgroundJobs;
 using QuotesApi.Auth;
+using QuotesApi.BackgroundJobs;
 using QuotesApi.Contracts;
 
 namespace QuotesApi.Endpoints;
@@ -10,7 +12,6 @@ namespace QuotesApi.Endpoints;
 public static class BackgroundJobEndpointExtensions
 {
     public const string QueuedStatus = "Queued";
-    public const int RetryAfterSeconds = 5;
 
     public static WebApplication MapBackgroundJobEndpoints(this WebApplication app)
     {
@@ -20,7 +21,8 @@ public static class BackgroundJobEndpointExtensions
 
         jobs.MapPost("/quote-report", Results<Accepted<BackgroundJobAcceptedResponse>, ProblemHttpResult> (
             HttpContext httpContext,
-            IBackgroundTaskQueue queue) =>
+            IBackgroundTaskQueue queue,
+            IOptionsSnapshot<BackgroundJobOptions> options) =>
         {
             var workItem = new BackgroundWorkItem(
                 Guid.NewGuid(),
@@ -32,7 +34,7 @@ public static class BackgroundJobEndpointExtensions
             if (!queue.TryEnqueue(workItem))
             {
                 httpContext.Response.Headers.RetryAfter =
-                    RetryAfterSeconds.ToString(CultureInfo.InvariantCulture);
+                    options.Value.RetryAfterSeconds.ToString(CultureInfo.InvariantCulture);
 
                 return TypedResults.Problem(
                     title: "Background queue unavailable.",

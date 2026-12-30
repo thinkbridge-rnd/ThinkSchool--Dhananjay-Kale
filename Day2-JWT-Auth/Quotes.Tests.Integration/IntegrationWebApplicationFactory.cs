@@ -71,6 +71,9 @@ public sealed class IntegrationWebApplicationFactory
         builder.UseSetting("OTEL_EXPORTER_OTLP_ENDPOINT", string.Empty);
         builder.UseSetting("OTEL_EXPORTER_OTLP_PROTOCOL", string.Empty);
 
+        // Never connect to Azure Key Vault, even when a test runs as Production.
+        builder.UseSetting("KeyVault:VaultUri", string.Empty);
+
         // Never connect to Azure Service Bus, even if user-secrets enable it.
         builder.UseSetting("ServiceBus:Enabled", "false");
 
@@ -83,7 +86,7 @@ public sealed class IntegrationWebApplicationFactory
                 ["Jwt:Issuer"] = JwtIssuer,
                 ["Jwt:Audience"] = JwtAudience,
                 ["Jwt:Key"] = JwtKey,
-                ["Jwt:AccessTokenMinutes"] = "15",
+                ["Jwt:AccessTokenLifetime"] = "00:15:00",
                 ["SeedUser:Email"] = TestEmail,
                 ["SeedUser:Password"] = TestPassword,
                 ["Serilog:MinimumLevel:Override:Microsoft.EntityFrameworkCore.Database.Command"] = "Warning",

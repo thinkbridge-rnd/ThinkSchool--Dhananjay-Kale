@@ -65,6 +65,9 @@ internal static class IsolatedSqlServerHostExtensions
         builder.UseSetting("OpenTelemetry:Otlp:Endpoint", string.Empty);
         builder.UseSetting("OpenTelemetry:Otlp:Protocol", string.Empty);
 
+        // Never connect to Azure Key Vault, even when a test runs as Production.
+        builder.UseSetting("KeyVault:VaultUri", string.Empty);
+
         // Never connect to Azure Service Bus, even if user-secrets enable it.
         builder.UseSetting("ServiceBus:Enabled", "false");
 

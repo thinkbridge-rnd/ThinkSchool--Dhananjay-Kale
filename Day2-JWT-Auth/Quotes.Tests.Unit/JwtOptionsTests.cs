@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Globalization;
 using FluentAssertions;
 using QuotesApi.Auth;
 
@@ -71,11 +72,13 @@ public class JwtOptionsTests
     }
 
     [Theory]
-    [InlineData(0, false)]
-    [InlineData(1, true)]
-    [InlineData(1440, true)]
-    [InlineData(1441, false)]
-    public void TryValidateObject_AccessTokenMinutesAroundRange_AcceptsOneTo1440(int minutes, bool expectedValid)
+    [InlineData("-00:15:00", false)]
+    [InlineData("00:00:59", false)]
+    [InlineData("00:01:00", true)]
+    [InlineData("1.00:00:00", true)]
+    [InlineData("1.00:00:01", false)]
+    [InlineData("15", false)] // 15 days, not 15 minutes
+    public void TryValidateObject_AccessTokenLifetimeAroundRange_AcceptsOneMinuteToOneDay(string lifetime, bool expectedValid)
     {
         // Arrange
         var options = new JwtOptions
@@ -83,7 +86,7 @@ public class JwtOptionsTests
             Issuer = "test-issuer",
             Audience = "test-audience",
             Key = new string('K', JwtOptions.MinimumKeyBytes),
-            AccessTokenMinutes = minutes
+            AccessTokenLifetime = TimeSpan.Parse(lifetime, CultureInfo.InvariantCulture)
         };
         var results = new List<ValidationResult>();
 
@@ -93,7 +96,7 @@ public class JwtOptionsTests
         // Assert
         isValid.Should().Be(expectedValid);
         if (!expectedValid)
-            results.Should().ContainSingle().Which.MemberNames.Should().Equal(nameof(JwtOptions.AccessTokenMinutes));
+            results.Should().ContainSingle().Which.MemberNames.Should().Equal(nameof(JwtOptions.AccessTokenLifetime));
     }
 
     [Theory]

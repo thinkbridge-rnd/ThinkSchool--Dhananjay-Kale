@@ -10,6 +10,7 @@ using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using QuotesApi.Auth;
 using QuotesApi.Infrastructure;
+using QuotesApi.Models;
 using System.Security.Principal;
 
 namespace QuotesApi.Tests;
@@ -132,7 +133,48 @@ public sealed class AuthenticationExtensionsTests
         Assert.Equal("quotes.read", Assert.Single(identity.FindAll("scope")).Value);
     }
 
-    private static WebApplication CreateApplication(bool includeEntraSettings)
+    [Fact]
+    public async Task ConfigurationReload_AfterFirstUse_DoesNotRotateJwtSigningKey()
+    {
+        using var app = CreateApplication(includeEntraSettings: false);
+        var tokens = app.Services.GetRequiredService<TokenService>();
+        var bearer = app.Services.GetRequiredService<IOptionsMonitor<JwtBearerOptions>>();
+        var user = new User("reload@example.com", "hash");
+        var before = tokens.Issue(user).AccessToken;
+        _ = bearer.Get("InternalJwt");
+
+        app.Configuration["Jwt:Key"] = "a-different-signing-key-that-is-also-long-enough";
+        ((IConfigurationRoot)app.Configuration).Reload();
+        var after = tokens.Issue(user).AccessToken;
+
+        var originalKey = new TokenValidationParameters
+        {
+            ValidIssuer = AuthTestHelpers.Issuer,
+            ValidAudience = AuthTestHelpers.Audience,
+            IssuerSigningKey = TokenService.CreateSigningKey(AuthTestHelpers.Key)
+        };
+        foreach (var parameters in new[] { originalKey, bearer.Get("InternalJwt").TokenValidationParameters })
+        {
+            Assert.True((await new JsonWebTokenHandler().ValidateTokenAsync(before, parameters)).IsValid);
+            Assert.True((await new JsonWebTokenHandler().ValidateTokenAsync(after, parameters)).IsValid);
+        }
+    }
+
+    [Fact]
+    public async Task ConfiguredAccessTokenLifetime_ReachesIssuedTokenAndBearerValidationAcceptsIt()
+    {
+        using var app = CreateApplication(includeEntraSettings: false, accessTokenLifetime: "00:07:00");
+        var tokens = app.Services.GetRequiredService<TokenService>().Issue(new User("lifetime@example.com", "hash"));
+        var parameters = app.Services.GetRequiredService<IOptionsMonitor<JwtBearerOptions>>()
+            .Get("InternalJwt").TokenValidationParameters;
+
+        var jwt = new JsonWebToken(tokens.AccessToken);
+        Assert.Equal(TimeSpan.FromMinutes(7), jwt.ValidTo - jwt.IssuedAt);
+        Assert.Equal(420, tokens.ExpiresInSeconds);
+        Assert.True((await new JsonWebTokenHandler().ValidateTokenAsync(tokens.AccessToken, parameters)).IsValid);
+    }
+
+    private static WebApplication CreateApplication(bool includeEntraSettings, string accessTokenLifetime = "00:15:00")
     {
         var builder = WebApplication.CreateBuilder();
         var settings = new Dictionary<string, string?>
@@ -140,6 +182,7 @@ public sealed class AuthenticationExtensionsTests
             ["Jwt:Issuer"] = AuthTestHelpers.Issuer,
             ["Jwt:Audience"] = AuthTestHelpers.Audience,
             ["Jwt:Key"] = AuthTestHelpers.Key,
+            ["Jwt:AccessTokenLifetime"] = accessTokenLifetime,
             ["Entra:TenantId"] = includeEntraSettings ? "test-tenant" : string.Empty,
             ["Entra:Audience"] = includeEntraSettings ? "api://quotes" : string.Empty
         };

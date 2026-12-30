@@ -97,7 +97,7 @@ public sealed class BackgroundJobEndpointsIntegrationTests : IAsyncLifetime
         var response = await client.PostAsync(Url, null).WaitAsync(Timeout);
 
         await response.AssertProblemAsync(HttpStatusCode.ServiceUnavailable);
-        Assert.True(response.Headers.RetryAfter?.Delta > TimeSpan.Zero);
+        Assert.Equal(TimeSpan.FromSeconds(5), response.Headers.RetryAfter?.Delta);
     }
 
     [Theory]

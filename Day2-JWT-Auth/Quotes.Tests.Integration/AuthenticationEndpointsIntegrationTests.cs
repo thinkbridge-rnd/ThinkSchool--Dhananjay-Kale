@@ -1,5 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Quotes.Tests.Integration.Support;
 using QuotesApi.Auth;
@@ -88,6 +90,33 @@ public sealed class AuthenticationEndpointsIntegrationTests : IAsyncLifetime
         Assert.True(BCrypt.Net.BCrypt.Verify(
             IntegrationWebApplicationFactory.TestPassword,
             passwordHash));
+    }
+
+    [Fact]
+    public async Task LoginAndRefresh_WithSevenMinuteLifetime_ReturnUsableTokensWithThatExpiry()
+    {
+        await using var app = _factory!.WithWebHostBuilder(builder =>
+            builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(
+                new Dictionary<string, string?> { ["Jwt:AccessTokenLifetime"] = "00:07:00" })));
+        using var client = app.CreateClient();
+
+        var login = await client.LoginAsync();
+        AssertSevenMinutes(login.AccessToken, login.ExpiresIn);
+
+        var response = await client.RefreshAsync(login.RefreshToken);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var refreshed = (await response.Content.ReadFromJsonAsync<RefreshResponse>())!;
+        AssertSevenMinutes(refreshed.AccessToken, refreshed.ExpiresIn);
+
+        // CreateQuoteAsync asserts that the protected endpoint accepts the token.
+        await client.UseBearer(refreshed.AccessToken).CreateQuoteAsync();
+
+        static void AssertSevenMinutes(string accessToken, int expiresIn)
+        {
+            var jwt = new JsonWebToken(accessToken);
+            Assert.Equal(TimeSpan.FromMinutes(7), jwt.ValidTo - jwt.IssuedAt);
+            Assert.Equal(420, expiresIn);
+        }
     }
 
     [Fact]

@@ -34,6 +34,10 @@ public static class AuthenticationExtensions
         builder.Services.AddOptions<JwtOptions>()
             .Bind(configuration.GetSection(JwtOptions.SectionName))
             .ValidateDataAnnotations()
+            // Without this check, an old setting would be ignored without a warning.
+            .Validate(
+                _ => string.IsNullOrWhiteSpace(configuration["Jwt:AccessTokenMinutes"]),
+                "Jwt:AccessTokenMinutes is no longer supported. Use Jwt:AccessTokenLifetime, for example 00:15:00.")
             .ValidateOnStart();
 
         builder.Services.AddSingleton<TokenService>();

@@ -21,11 +21,12 @@ public sealed class JwtOptions : IValidatableObject
     [Required]
     public string Key { get; init; } = string.Empty;
 
-    // Access tokens live 15 minutes (also set in appsettings.json). The range only
-    // guards against misconfiguration; short-lived access tokens are what make
-    // refresh-token rotation worthwhile.
-    [Range(1, 1440)]
-    public int AccessTokenMinutes { get; init; } = 15;
+    // Access tokens live 15 minutes (also set in appsettings.json). The range, one
+    // minute to one day, only guards against misconfiguration: for example, "15"
+    // means 15 days. Short-lived access tokens are what make refresh-token rotation
+    // worthwhile.
+    [Range(typeof(TimeSpan), "00:01:00", "1.00:00:00", ParseLimitsInInvariantCulture = true)]
+    public TimeSpan AccessTokenLifetime { get; init; } = TimeSpan.FromMinutes(15);
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
