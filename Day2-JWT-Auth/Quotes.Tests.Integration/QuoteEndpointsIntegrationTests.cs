@@ -318,6 +318,7 @@ public sealed class QuoteEndpointsIntegrationTests : IAsyncLifetime
         {
             var repository = new QuoteRepository(
                 db,
+                factory.Clock,
                 NullLogger<QuoteRepository>.Instance);
 
             var firstDelete = await repository.DeleteAsync(
@@ -355,6 +356,7 @@ public sealed class QuoteEndpointsIntegrationTests : IAsyncLifetime
         {
             var repository = new QuoteRepository(
                 db,
+                factory.Clock,
                 NullLogger<QuoteRepository>.Instance);
 
             return await repository.UpdateAuthorAsync(

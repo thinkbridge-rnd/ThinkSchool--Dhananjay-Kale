@@ -235,6 +235,29 @@ public sealed class MessagingEndpointsIntegrationTests(MsSqlContainerFixture fix
         Assert.Equal(2, (await StoredAsync(app)).Count);
     }
 
+    [Fact]
+    public async Task CreatedQuote_IsPublishedByTheOutboxRelay_AndProcessedOnceByBothConsumers()
+    {
+        var topic = new InMemoryServiceBusClient();
+        await using var app = CreateAppWithTopic(topic, withOutboxRelay: true);
+        using var client = await SignInAsync(app);
+
+        var quote = await client.CreateQuoteAsync(text: "One two three");
+        var published = await WaitForPublishedOutboxMessageAsync(app);
+        var receiver = Substitute.For<ServiceBusReceiver>();
+        await topic.DeliverToEverySubscriptionAsync(receiver);
+        await topic.DeliverToEverySubscriptionAsync(receiver); // redelivery
+
+        Assert.Equal(quote.Id, QuotePublishedEvent.Parse(published.Payload).QuoteId);
+        Assert.Equal(
+            [
+                ("audit", published.MessageId.ToString()),
+                ("statistics", published.MessageId.ToString())
+            ],
+            (await StoredAsync(app)).Select(row => (row.ConsumerName, row.MessageId)));
+        await receiver.ReceivedWithAnyArgs(4).CompleteMessageAsync(default!, default);
+    }
+
     private static string PublishUrl(int quoteId) => $"/api/messaging/quotes/{quoteId}/publish";
 
     private void PublishingSucceeds(bool succeeds)
@@ -256,8 +279,40 @@ public sealed class MessagingEndpointsIntegrationTests(MsSqlContainerFixture fix
             });
         });
 
-    private WebApplicationFactory<global::Program> CreateAppWithTopic(InMemoryServiceBusClient topic) =>
-        _factory.WithWebHostBuilder(builder => builder.UseInMemoryServiceBus(topic));
+    /// <summary>
+    /// The topic remembers only the last message. Without the relay, that is always the one
+    /// that the test sent itself.
+    /// </summary>
+    private WebApplicationFactory<global::Program> CreateAppWithTopic(
+        InMemoryServiceBusClient topic, bool withOutboxRelay = false) =>
+        _factory.WithWebHostBuilder(builder =>
+        {
+            builder.UseInMemoryServiceBus(topic);
+            if (!withOutboxRelay)
+            {
+                builder.ConfigureTestServices(services => services.Remove(
+                    services.Single(service => service.ImplementationType == typeof(OutboxRelayService))));
+            }
+        });
+
+    private static async Task<OutboxMessage> WaitForPublishedOutboxMessageAsync(
+        WebApplicationFactory<global::Program> app)
+    {
+        var deadline = DateTime.UtcNow + TimeSpan.FromSeconds(30);
+        while (true)
+        {
+            await using var scope = app.Services.CreateAsyncScope();
+            var message = await scope.ServiceProvider.GetRequiredService<ApplicationDbContext>()
+                .OutboxMessages.AsNoTracking().SingleAsync();
+            if (message.PublishedAt is not null)
+            {
+                return message;
+            }
+
+            Assert.True(DateTime.UtcNow < deadline, "The relay did not publish the message.");
+            await Task.Delay(50);
+        }
+    }
 
     private static async Task<HttpClient> SignInAsync(WebApplicationFactory<global::Program> app)
     {

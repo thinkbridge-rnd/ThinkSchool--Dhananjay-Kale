@@ -134,6 +134,21 @@ public sealed class TracingUnitTests : IDisposable
     }
 
     [Fact]
+    public async Task Decorator_Create_ForwardsTheCorrelationId_ButDoesNotTagIt()
+    {
+        const string correlationId = "correlation-decorator-create";
+        var inner = new StubQuoteRepository();
+        var quote = Quote.Create("Author", "Text").Value;
+
+        Assert.Same(quote, await new TracingQuoteRepository(inner)
+            .CreateAsync(quote, correlationId, CancellationToken.None));
+
+        Assert.Equal(correlationId, inner.CreatedWithCorrelationId);
+        Assert.Contains(_stopped, a => a.DisplayName == "quotes.create");
+        Assert.DoesNotContain(_stopped.SelectMany(a => a.TagObjects), t => Equals(t.Value, correlationId));
+    }
+
+    [Fact]
     public async Task Decorator_Failure_RethrowsSameException_AndSetsErrorStatus()
     {
         var failure = new TimeoutException("secret-detail");
@@ -205,7 +220,13 @@ public sealed class TracingUnitTests : IDisposable
         public Task<Quote?> GetByIdAsync(int id, CancellationToken cancellationToken) =>
             throwOnGet is null ? Task.FromResult<Quote?>(null) : Task.FromException<Quote?>(throwOnGet);
 
-        public Task<Quote> CreateAsync(Quote quote, CancellationToken cancellationToken) => Task.FromResult(quote);
+        public string? CreatedWithCorrelationId { get; private set; }
+
+        public Task<Quote> CreateAsync(Quote quote, string correlationId, CancellationToken cancellationToken)
+        {
+            CreatedWithCorrelationId = correlationId;
+            return Task.FromResult(quote);
+        }
 
         public Task<bool> DeleteAsync(int id, CancellationToken cancellationToken) => Task.FromResult(deleteResult);
 

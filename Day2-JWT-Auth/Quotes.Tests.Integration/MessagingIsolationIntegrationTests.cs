@@ -137,7 +137,11 @@ internal sealed class InMemoryServiceBusClient : ServiceBusClient
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(30);
 
     private readonly ConcurrentQueue<Processor> _processors = new();
+    private readonly ConcurrentQueue<ServiceBusMessage> _sentMessages = new();
     private volatile ServiceBusMessage? _lastSent;
+
+    /// <summary>Every accepted message, in the order in which they were sent.</summary>
+    public IReadOnlyList<ServiceBusMessage> SentMessages => _sentMessages.ToArray();
 
     /// <summary>Every send fails, as it does during an outage.</summary>
     public bool IsUnavailable { get; init; }
@@ -201,6 +205,7 @@ internal sealed class InMemoryServiceBusClient : ServiceBusClient
                 throw Unavailable();
             }
 
+            client._sentMessages.Enqueue(message);
             client._lastSent = message;
             return Task.CompletedTask;
         }

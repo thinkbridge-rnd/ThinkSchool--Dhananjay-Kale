@@ -6,7 +6,8 @@ namespace QuotesApi.Messaging;
 public sealed class ServiceBusMessagePublisher(
     ServiceBusClient client,
     ServiceBusOptions options,
-    ILogger<ServiceBusMessagePublisher> logger) : IQuoteEventPublisher, IPoisonMessagePublisher
+    ILogger<ServiceBusMessagePublisher> logger)
+    : IQuoteEventPublisher, IPoisonMessagePublisher, IOutboxPublisher
 {
     // One sender for all requests. The client closes it.
     private readonly ServiceBusSender _sender = client.CreateSender(options.TopicName);
@@ -25,15 +26,24 @@ public sealed class ServiceBusMessagePublisher(
         string messageId,
         string correlationId,
         CancellationToken cancellationToken) =>
-        SendAsync(quoteEvent.Serialize(), messageId, correlationId, cancellationToken);
+        SendAsync(QuotePublishedEvent.Subject, quoteEvent.Serialize(), messageId, correlationId, cancellationToken);
 
     public Task<bool> PublishPoisonMessageAsync(
         string messageId,
         string correlationId,
         CancellationToken cancellationToken) =>
-        SendAsync(PoisonBody.ToArray(), messageId, correlationId, cancellationToken);
+        SendAsync(QuotePublishedEvent.Subject, PoisonBody.ToArray(), messageId, correlationId, cancellationToken);
+
+    public Task<bool> PublishOutboxMessageAsync(
+        string eventType,
+        byte[] payload,
+        string messageId,
+        string correlationId,
+        CancellationToken cancellationToken) =>
+        SendAsync(eventType, payload, messageId, correlationId, cancellationToken);
 
     private async Task<bool> SendAsync(
+        string subject,
         byte[] body,
         string messageId,
         string correlationId,
@@ -44,7 +54,7 @@ public sealed class ServiceBusMessagePublisher(
         {
             MessageId = messageId,
             CorrelationId = correlationId,
-            Subject = QuotePublishedEvent.Subject,
+            Subject = subject,
             ContentType = "application/json"
         };
 

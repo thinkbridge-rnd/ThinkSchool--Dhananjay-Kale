@@ -20,6 +20,8 @@ public sealed class ApplicationDbContext(
 
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
 
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<User>(entity =>
@@ -149,6 +151,40 @@ public sealed class ApplicationDbContext(
             // One record per consumer and message. This is what stops concurrent duplicates.
             entity.HasIndex(message => new { message.ConsumerName, message.MessageId })
                 .IsUnique();
+        });
+
+        // Transactional outbox: events waiting to be published to Service Bus
+        modelBuilder.Entity<OutboxMessage>(entity =>
+        {
+            entity.HasKey(message => message.Id);
+
+            entity.Property(message => message.Id)
+                .ValueGeneratedOnAdd();
+
+            // Throw if anything tries to change the message ID or payload after the message
+            // has been saved: every attempt must send the same ID and the same bytes.
+            entity.Property(message => message.MessageId)
+                .Metadata.SetAfterSaveBehavior(PropertySaveBehavior.Throw);
+
+            entity.Property(message => message.EventType)
+                .HasMaxLength(OutboxMessage.MaxEventTypeLength)
+                .IsRequired();
+
+            entity.Property(message => message.Payload)
+                .IsRequired()
+                .Metadata.SetAfterSaveBehavior(PropertySaveBehavior.Throw);
+
+            entity.Property(message => message.CorrelationId)
+                .HasMaxLength(OutboxMessage.MaxCorrelationIdLength)
+                .IsRequired();
+
+            entity.HasIndex(message => message.MessageId)
+                .IsUnique();
+
+            // Finds the messages that are due. Published rows are not in the index, so it
+            // stays small while the table grows.
+            entity.HasIndex(message => new { message.NextAttemptAt, message.Id })
+                .HasFilter("[PublishedAt] IS NULL");
         });
     }
 }

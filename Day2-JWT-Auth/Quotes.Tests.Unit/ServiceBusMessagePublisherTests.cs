@@ -50,6 +50,59 @@ public class ServiceBusMessagePublisherTests
     }
 
     [Fact]
+    public async Task PublishOutbox_SendsTheStoredBytesAndIdsUnchanged()
+    {
+        // Not valid JSON or UTF-8, so parsing or serializing it again would fail or change it.
+        byte[] payload = [0x7B, 0x20, 0x0A, 0xFF, 0x00, 0x7D];
+
+        var published = await CreatePublisher().PublishOutboxMessageAsync(
+            "SomeOtherEvent", payload, "message-1", "correlation-1", CancellationToken.None);
+
+        published.Should().BeTrue();
+        var message = _sent.Should().ContainSingle().Which;
+        message.Body.ToArray().Should().Equal(0x7B, 0x20, 0x0A, 0xFF, 0x00, 0x7D);
+        message.MessageId.Should().Be("message-1");
+        message.CorrelationId.Should().Be("correlation-1");
+        message.Subject.Should().Be("SomeOtherEvent");
+        message.ContentType.Should().Be("application/json");
+    }
+
+    [Fact]
+    public async Task PublishOutbox_ReturnsOnlyAfterServiceBusAcceptedTheMessage()
+    {
+        var accepted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _sender.SendMessageAsync(default!, default).ReturnsForAnyArgs(accepted.Task);
+
+        var publishing = PublishOutboxAsync(CreatePublisher(), CancellationToken.None);
+        publishing.IsCompleted.Should().BeFalse();
+        accepted.SetResult();
+
+        (await publishing.WaitAsync(TimeSpan.FromSeconds(10))).Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task PublishOutbox_SendFails_ReturnsFalse()
+    {
+        _sender.SendMessageAsync(default!, default).ThrowsAsyncForAnyArgs(
+            new ServiceBusException("unavailable", ServiceBusFailureReason.ServiceCommunicationProblem));
+
+        (await PublishOutboxAsync(CreatePublisher(), CancellationToken.None)).Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task PublishOutbox_CallerCancels_CancelsTheSendAndThrows()
+    {
+        SendNeverFinishes();
+        using var shutdown = new CancellationTokenSource();
+
+        var publishing = PublishOutboxAsync(CreatePublisher(), shutdown.Token);
+        shutdown.Cancel();
+
+        await publishing.Awaiting(task => task.WaitAsync(TimeSpan.FromSeconds(10)))
+            .Should().ThrowAsync<OperationCanceledException>();
+    }
+
+    [Fact]
     public async Task SendFails_ReturnsFalse()
     {
         _sender.SendMessageAsync(default!, default).ThrowsAsyncForAnyArgs(
@@ -88,6 +141,7 @@ public class ServiceBusMessagePublisherTests
 
         (await publisher.PublishAsync(QuotePublishedEvent.ForQuote(5), "id", "c", default)).Should().BeFalse();
         (await publisher.PublishPoisonMessageAsync("id", "c", default)).Should().BeFalse();
+        (await publisher.PublishOutboxMessageAsync("type", [1], "id", "c", default)).Should().BeFalse();
     }
 
     private void SendNeverFinishes() =>
@@ -97,6 +151,11 @@ public class ServiceBusMessagePublisherTests
     private static Task<bool> PublishAsync(
         ServiceBusMessagePublisher publisher, CancellationToken cancellationToken) =>
         publisher.PublishAsync(QuotePublishedEvent.ForQuote(5), "message-1", "correlation-1", cancellationToken);
+
+    private static Task<bool> PublishOutboxAsync(
+        ServiceBusMessagePublisher publisher, CancellationToken cancellationToken) =>
+        publisher.PublishOutboxMessageAsync(
+            "QuotePublished", [1, 2, 3], "message-1", "correlation-1", cancellationToken);
 
     private ServiceBusMessagePublisher CreatePublisher(TimeSpan? sendTimeout = null)
     {
