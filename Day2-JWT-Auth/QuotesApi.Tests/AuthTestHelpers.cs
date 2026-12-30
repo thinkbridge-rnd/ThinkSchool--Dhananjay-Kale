@@ -23,7 +23,7 @@ public static class AuthTestHelpers
         ["Jwt:Issuer"] = Issuer,
         ["Jwt:Audience"] = Audience,
         ["Jwt:Key"] = Key,
-        ["Jwt:AccessTokenMinutes"] = "15"
+        ["Jwt:AccessTokenLifetime"] = "00:15:00"
     };
 
 public static string CreateTokenWithScopes(params string[] scopes)

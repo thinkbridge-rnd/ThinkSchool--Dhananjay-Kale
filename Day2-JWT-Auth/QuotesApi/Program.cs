@@ -1,8 +1,11 @@
 using System.Runtime.Loader;
+using QuotesApi.Configuration;
 using QuotesApi.Endpoints;
 using QuotesApi.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddKeyVaultConfiguration(); // first, so everything below can read its secrets
 
 builder.Services.AddOpenApi();
 builder.AddInfrastructure(); // stops here if the database configuration is invalid
@@ -29,6 +32,8 @@ builder.AddBackgroundJobs();
 builder.AddServiceBusMessaging();
 
 var app = builder.Build();
+
+app.ValidateStartupOptions(); // stops here, before any database work, if options are invalid
 
 app.UseCorrelatedRequestLogging();
 app.UseExceptionHandler();

@@ -9,13 +9,13 @@ namespace Quotes.Tests.Unit;
 
 public class TokenServiceTests
 {
-    private static TokenService CreateService() =>
+    private static TokenService CreateService(int minutes = 15) =>
         new(Options.Create(new JwtOptions
         {
             Issuer = "unit-tests",
             Audience = "unit-tests",
             Key = "unit-test-signing-key-that-is-at-least-256-bits",
-            AccessTokenMinutes = 15
+            AccessTokenLifetime = TimeSpan.FromMinutes(minutes)
         }));
 
     private static User CreateUser() => new("unit@example.com", "not-a-real-hash");
@@ -111,6 +111,22 @@ public class TokenServiceTests
         // Assert
         tokens.ExpiresInSeconds.Should().Be(900);
         (jwt.ValidTo - jwt.IssuedAt).Should().Be(TimeSpan.FromMinutes(15));
+    }
+
+    // 15 minutes is also the default, so only another value proves that the setting is used.
+    [Fact]
+    public void Issue_SevenMinuteOption_SetsTokenExpiryAndExpiresInSeconds()
+    {
+        // Arrange
+        var service = CreateService(7);
+
+        // Act
+        var tokens = service.Issue(CreateUser());
+        var jwt = new JsonWebTokenHandler().ReadJsonWebToken(tokens.AccessToken);
+
+        // Assert
+        tokens.ExpiresInSeconds.Should().Be(420);
+        (jwt.ValidTo - jwt.IssuedAt).Should().Be(TimeSpan.FromMinutes(7));
     }
 
     [Fact]

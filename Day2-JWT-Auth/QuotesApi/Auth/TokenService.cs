@@ -47,10 +47,10 @@ public sealed class TokenService(IOptions<JwtOptions> options)
         // times are server-side only and come from IClock in the endpoints.
         var now = DateTime.UtcNow;
 
-        // Jwt:AccessTokenMinutes is 15 by default and in appsettings.json. The
+        // Jwt:AccessTokenLifetime is 15 minutes by default and in appsettings.json. The
         // bearer handler validates lifetime with ClockSkew = 0 (AuthenticationExtensions),
         // so the access token is rejected exactly 15 minutes after it was issued.
-        var lifetime = TimeSpan.FromMinutes(_options.AccessTokenMinutes);
+        var lifetime = _options.AccessTokenLifetime;
 
         var descriptor = new SecurityTokenDescriptor
         {

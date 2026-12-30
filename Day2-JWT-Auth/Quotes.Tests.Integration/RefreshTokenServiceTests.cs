@@ -549,7 +549,7 @@ public sealed class RefreshTokenServiceTests(MsSqlContainerFixture sqlServer)
             Issuer = "unit-tests",
             Audience = "unit-tests",
             Key = "unit-test-signing-key-that-is-at-least-256-bits",
-            AccessTokenMinutes = 15
+            AccessTokenLifetime = TimeSpan.FromMinutes(15)
         }));
 
         securityLogger = Substitute.For<ILogger>();
