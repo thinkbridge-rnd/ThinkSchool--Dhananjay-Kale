@@ -9,6 +9,7 @@ builder.AddKeyVaultConfiguration(); // first, so everything below can read its s
 
 builder.Services.AddOpenApi();
 builder.AddInfrastructure(); // stops here if the database configuration is invalid
+builder.AddQuotePageCaching();
 
 // Load the SQL Server migrations assembly before EF Core needs it.
 var migrationsAssemblyPath = Path.Combine(
@@ -28,6 +29,7 @@ AssemblyLoadContext.Default.LoadFromAssemblyPath(
 builder.AddJwtAuthentication();
 builder.AddSerilogLogging();
 builder.AddOpenTelemetryTracing();
+builder.AddSqlCommandCounter();
 builder.AddBackgroundJobs();
 builder.AddServiceBusMessaging();
 
@@ -46,7 +48,11 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-await app.ApplyDatabaseMigrationsAsync(app.Lifetime.ApplicationStopping);
+if (app.Configuration.GetValue("Database:ApplyMigrationsOnStartup", defaultValue: true))
+{
+    await app.ApplyDatabaseMigrationsAsync(app.Lifetime.ApplicationStopping);
+}
+
 await app.SeedDevelopmentUserAsync(app.Lifetime.ApplicationStopping);
 
 app.MapAuthEndpoints();

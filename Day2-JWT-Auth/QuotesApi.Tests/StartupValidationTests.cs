@@ -54,6 +54,25 @@ public sealed class StartupValidationTests
     }
 
     [Fact]
+    public void Startup_InProductionWithMigrationsDisabled_DoesNotNeedTheDatabase()
+    {
+        var errors = StartAndGetErrors("Production", ("Database:ApplyMigrationsOnStartup", "false"));
+
+        Assert.Empty(errors);
+    }
+
+    [Fact]
+    public void Startup_WithUnreadableMigrationSetting_FailsBeforeDatabaseWork()
+    {
+        var errors = StartAndGetErrors("Production", ("Database:ApplyMigrationsOnStartup", "abc"));
+
+        Assert.Contains(errors, error =>
+            error is InvalidOperationException
+            && error.Message.Contains("Database:ApplyMigrationsOnStartup", StringComparison.Ordinal));
+        Assert.DoesNotContain(errors, error => error is SqlException);
+    }
+
+    [Fact]
     public void Startup_InProductionWithMalformedVaultUri_FailsBeforeInfrastructureIsRegistered()
     {
         // AddInfrastructure would reject the blank connection string if it ran first.
@@ -74,6 +93,7 @@ public sealed class StartupValidationTests
             builder.UseEnvironment(environment);
             builder.UseSetting("DatabaseProvider", "SqlServer");
             builder.UseSetting("ConnectionStrings:Quotes", UnreachableSqlServer);
+            builder.UseSetting("ConnectionStrings:Redis", string.Empty);
             builder.UseSetting("KeyVault:VaultUri", string.Empty);
             builder.UseSetting("ServiceBus:Enabled", "false");
             builder.UseSetting("OpenTelemetry:Otlp:Endpoint", string.Empty);
