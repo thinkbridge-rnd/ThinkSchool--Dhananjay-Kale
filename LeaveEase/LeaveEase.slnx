@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LeaveEase.Api/LeaveEase.Api.csproj" />
+    <Project Path="src/LeaveEase.Application/LeaveEase.Application.csproj" />
+    <Project Path="src/LeaveEase.Domain/LeaveEase.Domain.csproj" />
+    <Project Path="src/LeaveEase.Infrastructure/LeaveEase.Infrastructure.csproj" />
+  </Folder>
+</Solution>
