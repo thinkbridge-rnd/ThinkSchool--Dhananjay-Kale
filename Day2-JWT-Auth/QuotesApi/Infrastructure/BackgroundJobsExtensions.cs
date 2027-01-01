@@ -24,6 +24,7 @@ public static class BackgroundJobsExtensions
 
         // Scoped, because it uses the scoped IQuoteRepository.
         builder.Services.AddScoped<IQuoteReportJob, QuoteReportJob>();
+        builder.Services.AddQuoteReportDelivery(builder.Configuration);
 
         builder.Services.AddHostedService<QueuedBackgroundService>();
 

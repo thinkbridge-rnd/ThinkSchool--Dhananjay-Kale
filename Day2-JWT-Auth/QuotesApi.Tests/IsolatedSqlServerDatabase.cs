@@ -74,6 +74,9 @@ internal static class IsolatedSqlServerHostExtensions
         // Never connect to Azure Service Bus, even if user-secrets enable it.
         builder.UseSetting("ServiceBus:Enabled", "false");
 
+        // Never deliver quote reports to a real receiver, even if user-secrets configure one.
+        builder.UseSetting("QuoteReportDelivery:BaseUrl", string.Empty);
+
         // Adds to the application's own AddDbContext registration, so the guard also
         // covers the migrations and seeding that Program runs at startup.
         builder.ConfigureTestServices(services =>
