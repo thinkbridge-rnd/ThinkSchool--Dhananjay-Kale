@@ -28,4 +28,10 @@
     <ProjectReference Include="..\QuotesApi.SqlServerMigrations\QuotesApi.SqlServerMigrations.csproj" />
   </ItemGroup>
 
+  <!-- Test helpers owned by QuotesApi.Tests, compiled here from the same files. -->
+  <ItemGroup>
+    <Compile Include="..\QuotesApi.Tests\Logging\InMemoryLogSink.cs" Link="Support\InMemoryLogSink.cs" />
+    <Compile Include="..\QuotesApi.Tests\Resilience\StubReportServer.cs" Link="Support\StubReportServer.cs" />
+  </ItemGroup>
+
 </Project>
