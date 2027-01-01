@@ -64,9 +64,3 @@ When an employee submits a leave request:
 Approval and rejection will follow a similar event-driven notification flow.
 
 The Outbox pattern will help ensure that business changes and their corresponding events are recorded reliably.
-
-## 6. Future Implementation Direction
-
-Future stages will introduce SQL Server persistence, Azure Service Bus, a background worker, managed identity, Azure infrastructure as code, monitoring, and security controls.
-
-These integrations are intentionally documented rather than implemented in this initial scaffold.
