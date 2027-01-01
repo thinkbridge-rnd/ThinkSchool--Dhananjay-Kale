@@ -1,0 +1,5 @@
+@LeaveEase.Api_HostAddress = http://localhost:5249
+
+### Check the generated OpenAPI document
+GET {{LeaveEase.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
