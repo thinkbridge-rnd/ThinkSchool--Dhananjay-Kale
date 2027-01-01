@@ -1,6 +1,7 @@
 using OpenTelemetry.Exporter;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
+using QuotesApi.Data;
 using QuotesApi.Diagnostics;
 using QuotesApi.Repositories;
 
@@ -94,6 +95,17 @@ public static class TelemetryExtensions
                     });
                 }
             });
+
+        return builder;
+    }
+
+    // Adds to the ApplicationDbContext options that AddInfrastructure registers. The SQL
+    // Server provider and connection string stay as they are.
+    public static WebApplicationBuilder AddSqlCommandCounter(this WebApplicationBuilder builder)
+    {
+        builder.Services.AddSingleton<SqlCommandCounter>();
+        builder.Services.ConfigureDbContext<ApplicationDbContext>((provider, options) =>
+            options.AddInterceptors(provider.GetRequiredService<SqlCommandCounter>()));
 
         return builder;
     }

@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Data.Common;
 using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Headers;
@@ -7,7 +8,9 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using OpenTelemetry.Exporter;
 using OpenTelemetry.Trace;
 using QuotesApi.Auth;
@@ -282,6 +285,53 @@ public sealed class OpenTelemetryTracingTests(MsSqlContainerFixture sqlServer)
     }
 
     [Fact]
+    public async Task GetQuotes_CacheMissKeepsRequestContext_AndCacheHitRunsNoQuery()
+    {
+        const string url = "/api/quotes?page=1&size=7";
+        var probe = new LoggingCommandInterceptor();
+        using var host = new TracingTestHost(sqlServer, interceptor: probe);
+        var client = host.Factory.CreateClient();
+        probe.Logger = host.Factory.Services.GetRequiredService<ILoggerFactory>().CreateLogger("SqlProbe");
+
+        // Miss: the load runs inside this request's trace and log context.
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync(url)).StatusCode);
+        var miss = await host.WaitForServerSpanAsync("GET", "/api/quotes");
+        var repository = Assert.Single(host.SpansInTrace(miss.TraceId), s => s.DisplayName == "quotes.get_page");
+        Assert.Equal(miss.SpanId, repository.ParentSpanId);
+
+        var commands = SqlProbeEvents();
+        Assert.Equal(2, commands.Count); // COUNT and the page query
+        var missCorrelationId = CorrelationIdOf(miss);
+        Assert.False(string.IsNullOrEmpty(missCorrelationId));
+        Assert.All(commands, e =>
+        {
+            Assert.Equal(miss.TraceId.ToHexString(), e.TraceId?.ToHexString());
+            Assert.Equal(missCorrelationId,
+                InMemoryLogSink.GetString(e, CorrelationIdLoggingMiddleware.CorrelationIdPropertyName));
+        });
+
+        // Hit: a new trace and CorrelationId, but no repository call and no SQL command.
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync(url)).StatusCode);
+        var hit = await host.WaitForSpanAsync(s =>
+            s.Kind == ActivityKind.Server
+            && s.TraceId != miss.TraceId
+            && TracingTestHost.Tag(s, "url.path") == "/api/quotes");
+        Assert.NotEqual(missCorrelationId, CorrelationIdOf(hit));
+        Assert.Equal(hit.SpanId, Assert.Single(host.SpansInTrace(hit.TraceId)).SpanId);
+        Assert.Single(host.Processor.Spans, s => s.DisplayName == "quotes.get_page");
+        Assert.Equal(2, SqlProbeEvents().Count);
+
+        List<LogEvent> SqlProbeEvents() =>
+            host.Sink.Events.Where(e => InMemoryLogSink.SourceContext(e) == "SqlProbe").ToList();
+
+        string? CorrelationIdOf(Activity server) => InMemoryLogSink.GetString(
+            Assert.Single(host.Sink.Events, e =>
+                InMemoryLogSink.SourceContext(e) == typeof(CorrelationIdLoggingMiddleware).FullName
+                && e.TraceId?.ToHexString() == server.TraceId.ToHexString()),
+            CorrelationIdLoggingMiddleware.CorrelationIdPropertyName);
+    }
+
+    [Fact]
     public async Task TwoRequests_HaveDistinctTraceIds_InSpansAndLogs()
     {
         using var host = new TracingTestHost(sqlServer);
@@ -437,6 +487,20 @@ public sealed class OpenTelemetryTracingTests(MsSqlContainerFixture sqlServer)
         // Owner id (a user identifier) and collection name are not tagged.
         Assert.DoesNotContain(add.TagObjects, t => t.Key.Contains("owner", StringComparison.OrdinalIgnoreCase));
         Assert.DoesNotContain(add.TagObjects, t => Convert.ToString(t.Value)!.Contains("traced collection", StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>Writes a log event from inside each EF Core query once a logger is set.</summary>
+    private sealed class LoggingCommandInterceptor : DbCommandInterceptor
+    {
+        public volatile ILogger? Logger;
+
+        public override ValueTask<InterceptionResult<DbDataReader>> ReaderExecutingAsync(
+            DbCommand command, CommandEventData eventData, InterceptionResult<DbDataReader> result,
+            CancellationToken cancellationToken = default)
+        {
+            Logger?.LogWarning("SQL command started");
+            return ValueTask.FromResult(result);
+        }
     }
 
     private static async Task<DownstreamServer> StartDownstreamAsync()

@@ -68,6 +68,9 @@ internal static class IsolatedSqlServerHostExtensions
         // Never connect to Azure Key Vault, even when a test runs as Production.
         builder.UseSetting("KeyVault:VaultUri", string.Empty);
 
+        // Never use a developer's Redis: pages are cached in memory only.
+        builder.UseSetting("ConnectionStrings:Redis", string.Empty);
+
         // Never connect to Azure Service Bus, even if user-secrets enable it.
         builder.UseSetting("ServiceBus:Enabled", "false");
 

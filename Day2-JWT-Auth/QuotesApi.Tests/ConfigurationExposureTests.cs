@@ -99,15 +99,18 @@ public sealed class ConfigurationExposureTests
         builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
         {
             ["DatabaseProvider"] = "SqlServer",
+            ["ConnectionStrings:Redis"] = string.Empty,
             ["ServiceBus:Enabled"] = "false",
             ["OpenTelemetry:Otlp:Endpoint"] = string.Empty,
             ["OTEL_EXPORTER_OTLP_ENDPOINT"] = string.Empty
         });
 
         builder.AddInfrastructure();
+        builder.AddQuotePageCaching();
         builder.AddJwtAuthentication();
         builder.AddSerilogLogging();
         builder.AddOpenTelemetryTracing();
+        builder.AddSqlCommandCounter();
         builder.AddBackgroundJobs();
         builder.AddServiceBusMessaging();
 

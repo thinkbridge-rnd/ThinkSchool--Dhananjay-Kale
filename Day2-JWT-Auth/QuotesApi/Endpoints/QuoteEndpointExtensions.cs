@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using QuotesApi.Models;
 using QuotesApi.Repositories;
 using QuotesApi.Auth;
+using QuotesApi.Caching;
 
 
 namespace QuotesApi.Endpoints;
@@ -16,7 +17,11 @@ public static class QuoteEndpointExtensions
         var quotes = app.MapGroup("/api/quotes").WithTags("Quotes");
 
         quotes.MapGet("", async Task<Results<Ok<QuotePageResponse>, ValidationProblem>> (
-            int? page, int? size, IQuoteRepository repository, CancellationToken cancellationToken) =>
+            int? page,
+            int? size,
+            IQuoteRepository repository,
+            QuotePageCache pageCache,
+            CancellationToken cancellationToken) =>
         {
             var currentPage = page ?? 1;
             var pageSize = size ?? 20;
@@ -34,9 +39,16 @@ public static class QuoteEndpointExtensions
                 return TypedResults.ValidationProblem(errors);
             }
 
-            var result = await repository.GetPageAsync(currentPage, pageSize, cancellationToken);
-            var response = new QuotePageResponse(
-                result.Items.Select(ToResponse).ToArray(), currentPage, pageSize, result.TotalCount);
+            var response = await pageCache.GetPageAsync(
+                currentPage,
+                pageSize,
+                async loadToken =>
+                {
+                    var result = await repository.GetPageAsync(currentPage, pageSize, loadToken);
+                    return new QuotePageResponse(
+                        result.Items.Select(ToResponse).ToArray(), currentPage, pageSize, result.TotalCount);
+                },
+                cancellationToken);
             return TypedResults.Ok(response);
         })
         .WithName("GetQuotes")
@@ -48,6 +60,7 @@ public static class QuoteEndpointExtensions
             int id,
             UpdateQuoteRequest request,
             IQuoteRepository repository,
+            QuotePageCache pageCache,
             CancellationToken cancellationToken) =>
         {
             var result = await repository.UpdateAuthorAsync(
@@ -60,9 +73,13 @@ public static class QuoteEndpointExtensions
                 return TypedResults.NotFound();
             }
 
-            return result.IsSuccess
-                ? TypedResults.NoContent()
-                : ToValidationProblem(result.Error!);
+            if (!result.IsSuccess)
+            {
+                return ToValidationProblem(result.Error!);
+            }
+
+            pageCache.Invalidate();
+            return TypedResults.NoContent();
         })
         .WithName("UpdateQuote")
         .WithSummary("Update a quote's author by ID (Text cannot be changed)")
@@ -72,6 +89,7 @@ public static class QuoteEndpointExtensions
             CreateQuoteRequest request,
             HttpContext httpContext,
             IQuoteRepository repository,
+            QuotePageCache pageCache,
             ILoggerFactory loggerFactory,
             CancellationToken cancellationToken) =>
         {
@@ -90,6 +108,7 @@ public static class QuoteEndpointExtensions
 
             var quote = await repository.CreateAsync(
                 result.Value, httpContext.TraceIdentifier, cancellationToken);
+            pageCache.Invalidate();
             logger.LogInformation("Quote {QuoteId} created", quote.Id);
             var response = ToResponse(quote);
             return TypedResults.Created($"/api/quotes/{quote.Id}", response);
@@ -111,10 +130,19 @@ public static class QuoteEndpointExtensions
         .WithSummary("Get a quote by ID");
 
         quotes.MapDelete("/{id:int}", async Task<Results<NoContent, NotFound>> (
-            int id, IQuoteRepository repository, CancellationToken cancellationToken) =>
+            int id,
+            IQuoteRepository repository,
+            QuotePageCache pageCache,
+            CancellationToken cancellationToken) =>
         {
             var deleted = await repository.DeleteAsync(id, cancellationToken);
-            return deleted ? TypedResults.NoContent() : TypedResults.NotFound();
+            if (!deleted)
+            {
+                return TypedResults.NotFound();
+            }
+
+            pageCache.Invalidate();
+            return TypedResults.NoContent();
         })
         .WithName("DeleteQuote")
         .WithSummary("Soft-delete a quote by ID")
