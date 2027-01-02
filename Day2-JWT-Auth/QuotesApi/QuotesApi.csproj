@@ -6,6 +6,18 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>8ae2218d-5b72-41e4-9d3b-725c03563b9b</UserSecretsId>
   </PropertyGroup>
+
+  <!-- Container image (see "Run in a container" in README.md). The SDK picks the standard
+       aspnet:10.0 base image. Do not use Alpine: SqlClient fails in its globalization-invariant
+       mode. Never add secrets as ContainerEnvironmentVariable: they would be stored in the image. -->
+  <PropertyGroup>
+    <ContainerRepository>thinkschool/quotes-api</ContainerRepository>
+    <ContainerImageTag>dev</ContainerImageTag>
+    <ContainerRuntimeIdentifier>linux-x64</ContainerRuntimeIdentifier>
+    <!-- Otherwise the SDK may detect another local container store and Docker never gets the image. -->
+    <LocalRegistry>Docker</LocalRegistry>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets" Version="1.5.2" />
     <PackageReference Include="Azure.Identity" Version="1.21.0" />
@@ -41,16 +53,19 @@
     <MSBuild
       Projects="$(MSBuildProjectDirectory)\..\QuotesApi.SqlServerMigrations\QuotesApi.SqlServerMigrations.csproj"
       Targets="Build"
-      Properties="Configuration=$(Configuration);TargetFramework=$(TargetFramework);BuildProjectReferences=false" />
+      Properties="Configuration=$(Configuration);TargetFramework=$(TargetFramework);BuildProjectReferences=false">
+      <!-- The real output path: a runtime identifier (-r, or the os and arch options) adds a folder to it. -->
+      <Output TaskParameter="TargetOutputs" ItemName="_SqlServerMigrationsAssembly" />
+    </MSBuild>
 
     <Copy
-      SourceFiles="$(MSBuildProjectDirectory)\..\QuotesApi.SqlServerMigrations\bin\$(Configuration)\net10.0\QuotesApi.SqlServerMigrations.dll"
+      SourceFiles="@(_SqlServerMigrationsAssembly)"
       DestinationFolder="$(TargetDir)" />
   </Target>
 
   <Target Name="CopySqlServerMigrationsAssemblyToPublish" AfterTargets="Publish">
     <Copy
-      SourceFiles="$(MSBuildProjectDirectory)\..\QuotesApi.SqlServerMigrations\bin\$(Configuration)\net10.0\QuotesApi.SqlServerMigrations.dll"
+      SourceFiles="$(TargetDir)QuotesApi.SqlServerMigrations.dll"
       DestinationFolder="$(PublishDir)" />
   </Target>
 

@@ -32,7 +32,7 @@ public static class TelemetryExtensions
     public const string StandardProtocolVariable = "OTEL_EXPORTER_OTLP_PROTOCOL";
 
     // Adds OpenTelemetry distributed tracing to the existing QuotesApi host:
-    //  - ASP.NET Core server spans (OpenAPI document requests filtered out),
+    //  - ASP.NET Core server spans (OpenAPI document and health requests filtered out),
     //  - EF Core client spans (parameterised SQL only, parameter values never recorded),
     //  - HttpClient client spans (query strings redacted by the instrumentation),
     //  - custom spans from the "QuotesApi" ActivitySource (repository decorators).
@@ -79,7 +79,8 @@ public static class TelemetryExtensions
                         // exception handler logs them (with the same TraceId) instead.
                         options.RecordException = false;
                         options.Filter = context =>
-                            !context.Request.Path.StartsWithSegments("/openapi");
+                            !context.Request.Path.StartsWithSegments("/openapi")
+                            && !context.Request.Path.StartsWithSegments(HealthCheckExtensions.PathPrefix);
                     })
                     .AddHttpClientInstrumentation(options => options.RecordException = false)
                     // Query parameter values are not captured: the instrumentation's

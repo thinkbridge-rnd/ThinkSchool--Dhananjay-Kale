@@ -113,6 +113,7 @@ public sealed class ConfigurationExposureTests
         builder.AddSqlCommandCounter();
         builder.AddBackgroundJobs();
         builder.AddServiceBusMessaging();
+        builder.AddApiHealthChecks();
 
         var app = builder.Build();
         app.UseCorrelatedRequestLogging();
@@ -126,6 +127,7 @@ public sealed class ConfigurationExposureTests
         app.MapCollectionEndpoints();
         app.MapBackgroundJobEndpoints();
         app.MapMessagingEndpoints();
+        app.MapHealthEndpoints();
         return app;
     }
 }
