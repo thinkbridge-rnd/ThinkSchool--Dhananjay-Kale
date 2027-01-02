@@ -32,6 +32,7 @@ builder.AddOpenTelemetryTracing();
 builder.AddSqlCommandCounter();
 builder.AddBackgroundJobs();
 builder.AddServiceBusMessaging();
+builder.AddApiHealthChecks();
 
 var app = builder.Build();
 
@@ -60,6 +61,7 @@ app.MapQuoteEndpoints();
 app.MapCollectionEndpoints();
 app.MapBackgroundJobEndpoints();
 app.MapMessagingEndpoints();
+app.MapHealthEndpoints();
 
 app.Run();
 
